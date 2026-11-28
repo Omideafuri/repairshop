@@ -1,0 +1,51 @@
+---
+import { getTranslations, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section id="services" class="section-pad bg-[var(--bg-dark)] text-[#F7F5F0]">
+  <div class="container-editorial space-y-6 md:space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal-up">
+      <div class="space-y-2.5">
+        <PillLabel text={t.services.pill} dark />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl">
+          {t.services.headline}
+        </h2>
+      </div>
+    </div>
+
+    <div class="divide-y divide-white/15 border-y border-white/15">
+      {t.services.items.map((service, idx) => (
+        <a
+          href={service.slug}
+          class="group py-6 md:py-9 grid grid-cols-1 md:grid-cols-12 gap-5 items-center hover:bg-white/[0.03] transition-colors px-2 md:px-4 rounded-2xl reveal-up"
+        >
+          <div class="md:col-span-1 text-sm font-display font-bold text-[var(--accent)]">
+            0{idx + 1}
+          </div>
+          <div class="md:col-span-5">
+            <h3 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.95] group-hover:text-[var(--accent)] transition-colors">
+              <span class="block">{service.titleLine1}</span>
+              <span class="block">{service.titleLine2}</span>
+            </h3>
+          </div>
+          <div class="md:col-span-4">
+            <p class="text-white/75 text-base leading-relaxed">{service.desc}</p>
+          </div>
+          <div class="md:col-span-2 flex md:justify-end">
+            <span class="min-h-[48px] inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold group-hover:bg-[var(--accent)] group-hover:text-[#0F0F10] group-hover:border-[var(--accent)] transition-colors">
+              {service.cta} →
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

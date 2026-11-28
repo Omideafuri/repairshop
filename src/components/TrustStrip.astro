@@ -1,0 +1,44 @@
+---
+import { siteConfig } from '../site.config';
+import { getTranslations, type Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="border-y border-[var(--border-subtle)] bg-white/70">
+  <div class="container-editorial py-8">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      <div class="space-y-1">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
+          ★ {siteConfig.RATING}
+        </p>
+        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">
+          {t.trust.ratingLabel} ({siteConfig.REVIEW_COUNT}+ {t.trust.reviewsSuffix})
+        </p>
+      </div>
+      <div class="space-y-1">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
+          {siteConfig.YEARS_IN_BUSINESS}+
+        </p>
+        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.yearsLabel}</p>
+      </div>
+      <div class="space-y-1">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
+          {siteConfig.DEVICES_REPAIRED}
+        </p>
+        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.repairedLabel}</p>
+      </div>
+      <div class="space-y-1">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#C2410C]">
+          {siteConfig.WARRANTY_DAYS} {t.trust.days}
+        </p>
+        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.warrantyLabel}</p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getTranslations, routeMap } from '../i18n/utils';
+import { siteConfig } from '../site.config';
+
+const t = getTranslations('tr');
+---
+
+<BaseLayout title={`404 | ${siteConfig.SHOP_NAME}`} description={t.notFound.desc} locale="tr" noIndex>
+  <section class="section-pad">
+    <div class="container-editorial max-w-2xl text-center space-y-6">
+      <p class="font-display font-extrabold text-7xl text-[#C2410C]">{t.notFound.code}</p>
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl">{t.notFound.headline}</h1>
+      <p class="text-[var(--text-muted)]">{t.notFound.desc}</p>
+      <a
+        href={routeMap.home.tr}
+        class="min-h-[48px] inline-flex items-center rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-7 py-3"
+      >
+        {t.notFound.backHome}
+      </a>
+    </div>
+  </section>
+</BaseLayout>

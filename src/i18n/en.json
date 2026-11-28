@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "homeTitle": "{SHOP_NAME} — Phone, Laptop & Appliance Repair in {DISTRICT}, {CITY}",
+    "homeDesc": "Same-day phone screen repair, laptop motherboard micro-soldering, and home appliance service in {DISTRICT}, {CITY}. Free diagnosis and {WARRANTY_DAYS}-day real warranty.",
+    "siteName": "{SHOP_NAME}"
+  },
+  "nav": {
+    "services": "Services",
+    "repairs": "Repairs",
+    "tracker": "Track Repair",
+    "blog": "Guides",
+    "about": "About",
+    "contact": "Contact",
+    "letsTalk": "Let's Talk"
+  },
+  "cta": {
+    "whatsapp": "Message on WhatsApp",
+    "call": "Call now",
+    "letsTalk": "Let's Talk",
+    "getQuote": "Get a Quote",
+    "sendMessage": "Send Message",
+    "viewAll": "View All",
+    "trackRepair": "Track My Device"
+  },
+  "hero": {
+    "badge": "{DISTRICT}, {CITY} • Same-Day Repair",
+    "headlineLine1": "Broken today.",
+    "headlineLine2": "Fixed today.",
+    "subline": "Phones, laptops and home appliances. Fast repair, upfront price, real warranty.",
+    "descriptor1": "Free Diagnosis",
+    "descriptor2": "{WARRANTY_DAYS}-Day Warranty",
+    "descriptor3": "No Surprise Bills"
+  },
+  "trust": {
+    "ratingLabel": "Google Rating",
+    "reviewsSuffix": "reviews",
+    "yearsLabel": "Years Experience",
+    "repairedLabel": "Devices Repaired",
+    "warrantyLabel": "Parts & Labor Warranty",
+    "days": "Days"
+  },
+  "marquee": "FREE DIAGNOSIS • WARRANTY INCLUDED • SAME-DAY REPAIR • GENUINE QUALITY PARTS",
+  "about": {
+    "pill": "A Bit About Us",
+    "headline": "Repair is built on trust. We don't gamble with your devices.",
+    "body": "For years we have been rescuing devices across {DISTRICT} and {CITY} from ending up in a drawer. No unnecessary part swaps, no 'come back next week' excuses. We diagnose for free, give you an upfront quote, and hand it back fixed the same day.",
+    "trait1": "Obsessed with details",
+    "trait2": "Allergic to cheap parts",
+    "trait3": "No surprise bills",
+    "moreLink": "Read our story"
+  },
+  "services": {
+    "pill": "What We Fix",
+    "headline": "Three crafts, one workshop.",
+    "items": [
+      {
+        "slug": "/en/phone-repair",
+        "titleLine1": "Phone",
+        "titleLine2": "Repair",
+        "desc": "Cracked OLED screens, tired batteries, charging ports, and liquid damage. Most jobs done in 45 minutes.",
+        "cta": "Explore Phone Repair"
+      },
+      {
+        "slug": "/en/laptop-repair",
+        "titleLine1": "Laptop",
+        "titleLine2": "Repair",
+        "desc": "Motherboard micro-soldering, SSD/RAM upgrades, thermal cleaning, and panel swaps. Your data stays untouched.",
+        "cta": "Explore Laptop Repair"
+      },
+      {
+        "slug": "/en/appliance-repair",
+        "titleLine1": "Appliance",
+        "titleLine2": "Service",
+        "desc": "Washing machines, dishwashers, fridges, and combi boilers. Same-day on-site diagnosis at your home.",
+        "cta": "Explore Appliance Service"
+      }
+    ]
+  },
+  "commonRepairs": {
+    "pill": "Common Repairs",
+    "headline": "Most frequent fixes and starting prices.",
+    "from": "starting from",
+    "whatsappPrefill": "Hi, I'd like a quote and turnaround time for {title}."
+  },
+  "steps": {
+    "pill": "How It Works",
+    "headline": "Back in working order in four simple steps.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Tell us what's wrong",
+        "desc": "Message us on WhatsApp, call, or drop by with your device model and symptoms."
+      },
+      {
+        "num": "02",
+        "title": "Free diagnosis",
+        "desc": "We inspect the hardware and pinpoint the real fault. Zero diagnostic fee, ever."
+      },
+      {
+        "num": "03",
+        "title": "You approve the price",
+        "desc": "You get an exact quote and timeline. Say no, and you take your device back with zero charge."
+      },
+      {
+        "num": "04",
+        "title": "We fix it, you pick it up",
+        "desc": "Repaired with a {WARRANTY_DAYS}-day warranty, tested in front of you, and ready to go."
+      }
+    ]
+  },
+  "brands": {
+    "pill": "Brands We Service",
+    "headline": "Regular guests on our workbench"
+  },
+  "beforeAfter": {
+    "pill": "Recent Repairs",
+    "headline": "Clean work speaks louder than ads.",
+    "before": "Before",
+    "after": "After",
+    "duration": "Turnaround"
+  },
+  "estimator": {
+    "pill": "Instant Price Estimator",
+    "headline": "See an honest estimate right now.",
+    "subline": "Final pricing is confirmed after our free inspection, but you deserve a realistic range upfront.",
+    "categoryLabel": "Device Type",
+    "issueLabel": "What's the Issue?",
+    "tierLabel": "Part Quality",
+    "tierStandard": "A+ Grade Replacement",
+    "tierOriginal": "Original / OEM",
+    "estimatedRange": "Estimated Price Range",
+    "estimatedTime": "Estimated Time",
+    "warrantyIncluded": "{WARRANTY_DAYS}-day warranty included",
+    "bookWhatsapp": "Book This Repair on WhatsApp"
+  },
+  "reviews": {
+    "pill": "Customer Reviews",
+    "headline": "What locals say after picking up their gear."
+  },
+  "faq": {
+    "pill": "FAQ",
+    "headline": "Straight answers to the questions everyone asks."
+  },
+  "location": {
+    "pill": "Find Us",
+    "headline": "Fresh tea is always brewing. Broken gadgets welcome too.",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening Hours",
+    "phoneLabel": "Phone",
+    "openMaps": "Open in Google Maps",
+    "loadMap": "Load Interactive Map",
+    "mapPrivacyNote": "For your privacy and speed, the map loads only when you click."
+  },
+  "closing": {
+    "headline": "Okay, enough scrolling. Send us a message.",
+    "subline": "Your device is one quick message away from working again."
+  },
+  "overlay": {
+    "headlineLine1": "something",
+    "headlineLine2": "broken?",
+    "headlineLine3": "tell us.",
+    "close": "Close",
+    "directTitle": "Direct Channels",
+    "formTitle": "Or Send a Quick Request",
+    "socialTitle": "Follow Us"
+  },
+  "form": {
+    "name": "Full Name",
+    "namePlaceholder": "e.g. Alex Carter",
+    "phone": "Mobile Number",
+    "phonePlaceholder": "05XX XXX XX XX",
+    "email": "Email (optional)",
+    "emailPlaceholder": "you@example.com",
+    "deviceType": "Device Type",
+    "deviceOptions": ["Phone", "Laptop / PC", "Home Appliance", "Other"],
+    "brandModel": "Brand & Model",
+    "brandModelPlaceholder": "e.g. iPhone 14 Pro / Bosch WGA142X0TR",
+    "problem": "Describe the Issue",
+    "problemPlaceholder": "e.g. Cracked screen, touch not responding...",
+    "photo": "Photo of the issue (optional, max 4MB)",
+    "kvkk": "I have read the KVKK Privacy Notice and consent to being contacted.",
+    "kvkkLinkText": "KVKK Privacy Notice",
+    "submit": "Request Free Quote",
+    "submitting": "Sending...",
+    "successTitle": "Message received!",
+    "successDesc": "Our technician team will call or message you on WhatsApp shortly (usually within 15 minutes).",
+    "errorTitle": "Something went wrong.",
+    "errorDesc": "Could not submit the form right now. Please message us directly on WhatsApp instead.",
+    "invalidPhone": "Please enter a valid Turkish mobile number (05XX XXX XX XX).",
+    "requiredField": "This field is required.",
+    "kvkkRequired": "Please accept the privacy notice to continue."
+  },
+  "tracker": {
+    "pill": "Live Repair Tracker",
+    "headline": "Where is your device right now?",
+    "subline": "Enter the tracking code on your receipt (Sample codes: TR-1042, TR-1043, TR-1044).",
+    "placeholder": "Tracking Code (e.g. TR-1042)",
+    "button": "Check Status",
+    "notFound": "No repair found with that code. Double-check your receipt or ping us on WhatsApp.",
+    "steps": {
+      "received": "Received",
+      "diagnosing": "Diagnosing",
+      "repairing": "Repairing",
+      "ready": "Ready for Pickup"
+    },
+    "deviceLabel": "Device",
+    "issueLabel": "Service",
+    "etaLabel": "Estimated Ready",
+    "notesLabel": "Technician Note"
+  },
+  "footer": {
+    "handmade": "Crafted in Istanbul with strong tea and fresh solder.",
+    "mascotNote": "Chief Workshop Mascot: Mr. Screwdriver",
+    "rights": "All rights reserved.",
+    "kvkk": "Privacy Notice (KVKK)",
+    "cookies": "Cookie Policy"
+  },
+  "cookie": {
+    "text": "We use essential cookies to keep the site running. Analytics load only if you consent.",
+    "accept": "Accept",
+    "decline": "Essential Only",
+    "policy": "Cookie Policy"
+  },
+  "notFound": {
+    "code": "404",
+    "headline": "Looks like this page broke too.",
+    "desc": "Good news: we fix phones much faster than missing URLs.",
+    "backHome": "Back to Home"
+  }
+}

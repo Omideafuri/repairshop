@@ -1,0 +1,59 @@
+---
+import { siteConfig } from '../site.config';
+import { getTranslations, routeMap, type Locale } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+export interface Props {
+  locale: Locale;
+  trUrl: string;
+  enUrl: string;
+}
+
+const { locale, trUrl, enUrl } = Astro.props;
+const t = getTranslations(locale);
+const hours = locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN;
+const homeHref = routeMap.home[locale];
+const servicesHref = `${homeHref}#services`;
+const trackerHref = routeMap.tracker[locale];
+const blogHref = routeMap.blog[locale];
+---
+
+<header class="sticky top-0 z-40 bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
+  <div class="container-editorial h-16 md:h-20 flex items-center justify-between gap-4">
+    <!-- Logo Left -->
+    <a href={homeHref} class="flex items-center gap-2.5 group min-h-[48px]">
+      <span class="w-9 h-9 rounded-xl bg-[var(--bg-dark)] text-[var(--accent)] flex items-center justify-center font-display font-extrabold text-lg transition-transform duration-300 group-hover:-rotate-6">
+        T
+      </span>
+      <span class="font-display font-extrabold text-xl tracking-tight text-[var(--text-primary)]">
+        {siteConfig.SHOP_NAME}
+      </span>
+    </a>
+
+    <!-- Center Nav Links (Desktop) -->
+    <nav aria-label={locale === 'tr' ? 'Ana Menü' : 'Primary Navigation'} class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[var(--text-primary)]">
+      <a href={servicesHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.services}</a>
+      <a href={trackerHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.tracker}</a>
+      <a href={blogHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.blog}</a>
+      <a href={routeMap.about[locale]} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.about}</a>
+    </nav>
+
+    <!-- Right: Hours + Language Switcher + Pill Let's Talk -->
+    <div class="flex items-center gap-3 md:gap-4">
+      <span class="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] bg-white/70 px-3 py-1.5 rounded-full border border-[var(--border-subtle)]">
+        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+        {hours}
+      </span>
+
+      <LanguageSwitcher locale={locale} trUrl={trUrl} enUrl={enUrl} />
+
+      <button
+        type="button"
+        data-open-contact
+        class="min-h-[48px] px-5 py-2.5 rounded-full bg-[var(--bg-dark)] text-white text-sm font-semibold hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors duration-200 cursor-pointer"
+      >
+        {t.nav.letsTalk}
+      </button>
+    </div>
+  </div>
+</header>

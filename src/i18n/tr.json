@@ -1,0 +1,230 @@
+{
+  "meta": {
+    "homeTitle": "{SHOP_NAME} — {DISTRICT} Telefon, Laptop ve Beyaz Eşya Tamiri",
+    "homeDesc": "{DISTRICT}, {CITY} bölgesinde aynı gün telefon ekran değişimi, laptop anakart onarımı ve beyaz eşya servisi. Ücretsiz arıza tespiti ve {WARRANTY_DAYS} gün gerçek garanti.",
+    "siteName": "{SHOP_NAME}"
+  },
+  "nav": {
+    "services": "Hizmetler",
+    "repairs": "Onarımlar",
+    "tracker": "Tamir Takip",
+    "blog": "Rehber",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "letsTalk": "Bize Yazın"
+  },
+  "cta": {
+    "whatsapp": "WhatsApp'tan Yaz",
+    "call": "Hemen Ara",
+    "letsTalk": "Bize Yazın",
+    "getQuote": "Fiyat Al",
+    "sendMessage": "Mesaj Gönder",
+    "viewAll": "Tümünü Gör",
+    "trackRepair": "Cihazımı Takip Et"
+  },
+  "hero": {
+    "badge": "{DISTRICT}, {CITY} • Aynı Gün Servis",
+    "headlineLine1": "Bugün bozuldu,",
+    "headlineLine2": "bugün düzeldi.",
+    "subline": "Telefon, laptop ve beyaz eşya. Hızlı onarım, net fiyat, gerçek garanti.",
+    "descriptor1": "Ücretsiz Arıza Tespiti",
+    "descriptor2": "{WARRANTY_DAYS} Gün Garanti",
+    "descriptor3": "Sürpriz Fatura Yok"
+  },
+  "trust": {
+    "ratingLabel": "Google Puanı",
+    "reviewsSuffix": "yorum",
+    "yearsLabel": "Yıllık Tecrübe",
+    "repairedLabel": "Onarılan Cihaz",
+    "warrantyLabel": "Parça & İşçilik Garantisi",
+    "days": "Gün"
+  },
+  "marquee": "ÜCRETSİZ ARIZA TESPİTİ • GARANTİ DAHİL • AYNI GÜN TESLİM • ORİJİNAL KALİTE PARÇA",
+  "about": {
+    "pill": "Biraz Bizden",
+    "headline": "Tamir işi güven işidir. Biz de işimizi şansa bırakmıyoruz.",
+    "body": "Yıllardır {DISTRICT} ve çevresinde cihazları çöpe gitmekten kurtarıyoruz. Ne gereksiz parça değiştiriyoruz ne de 'yarın gel' deyip oyalıyoruz. Önce ücretsiz bakıyor, net fiyatı söylüyor, onayınızla aynı gün teslim ediyoruz.",
+    "trait1": "Detay takıntılı",
+    "trait2": "Ucuz parçaya alerjik",
+    "trait3": "Sürpriz fatura yok",
+    "moreLink": "Hikayemizi oku"
+  },
+  "services": {
+    "pill": "Neleri Tamir Ediyoruz?",
+    "headline": "Üç uzmanlık, tek adres.",
+    "items": [
+      {
+        "slug": "/telefon-tamiri",
+        "titleLine1": "Telefon",
+        "titleLine2": "Tamiri",
+        "desc": "Kırık ekran, bitik batarya, şarj soketi ve sıvı teması. Çoğu işlem 45 dakikada hazır.",
+        "cta": "Telefon Tamiri Detayları"
+      },
+      {
+        "slug": "/laptop-tamiri",
+        "titleLine1": "Laptop",
+        "titleLine2": "Onarımı",
+        "desc": "Anakart mikro-lehimleme, SSD/RAM yükseltme, fan bakımı ve ekran değişimi. Verileriniz güvende.",
+        "cta": "Laptop Onarımı Detayları"
+      },
+      {
+        "slug": "/beyaz-esya-tamiri",
+        "titleLine1": "Beyaz Eşya",
+        "titleLine2": "Servisi",
+        "desc": "Çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi. Aynı gün yerinde arıza tespiti.",
+        "cta": "Beyaz Eşya Detayları"
+      }
+    ]
+  },
+  "commonRepairs": {
+    "pill": "Sık Yapılan İşlemler",
+    "headline": "En çok gelen arızalar ve başlangıç fiyatları.",
+    "from": "başlayan fiyatlarla",
+    "whatsappPrefill": "Merhaba, {title} için fiyat ve süre bilgisi almak istiyorum."
+  },
+  "steps": {
+    "pill": "Nasıl Çalışır?",
+    "headline": "Dört adımda cihazınız eski haline döner.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Sorunu anlatın",
+        "desc": "WhatsApp'tan yazın, arayın ya da uğrayın. Cihazın modelini ve derdini paylaşın."
+      },
+      {
+        "num": "02",
+        "title": "Ücretsiz tespit",
+        "desc": "Cihazı inceliyor, arızanın gerçek kaynağını buluyoruz. Tek kuruş tespit ücreti almıyoruz."
+      },
+      {
+        "num": "03",
+        "title": "Fiyatı onaylayın",
+        "desc": "Size net tutar ve teslim süresi veriyoruz. Onaylamazsanız cihazı olduğu gibi teslim alırsınız."
+      },
+      {
+        "num": "04",
+        "title": "Biz tamir edelim, siz teslim alın",
+        "desc": "{WARRANTY_DAYS} gün garantili onarım sonrası cihazınızı test edip teslim alırsınız."
+      }
+    ]
+  },
+  "brands": {
+    "pill": "Desteklenen Markalar",
+    "headline": "Masamıza en sık konuk olanlar"
+  },
+  "beforeAfter": {
+    "pill": "Son Yaptıklarımız",
+    "headline": "Laf değil, işçilik konuşur.",
+    "before": "Önce",
+    "after": "Sonra",
+    "duration": "Süre"
+  },
+  "estimator": {
+    "pill": "Hızlı Fiyat Hesaplayıcı",
+    "headline": "Tahmini tutarı anında görün.",
+    "subline": "Kesin fiyat ücretsiz arıza tespiti sonrası netleşir, ama sürpriz yaşamamanız için aralığı şimdiden görün.",
+    "categoryLabel": "Cihaz Türü",
+    "issueLabel": "Sorun Nedir?",
+    "tierLabel": "Parça Tercihi",
+    "tierStandard": "A+ Kalite Muadil",
+    "tierOriginal": "Orijinal / OEM",
+    "estimatedRange": "Tahmini Fiyat Aralığı",
+    "estimatedTime": "Tahmini Süre",
+    "warrantyIncluded": "{WARRANTY_DAYS} gün garanti dahil",
+    "bookWhatsapp": "Bu Fiyatla WhatsApp'tan Randevu Al"
+  },
+  "reviews": {
+    "pill": "Müşteri Yorumları",
+    "headline": "Bizim hakkımızda ne diyorlar?"
+  },
+  "faq": {
+    "pill": "Sık Sorulanlar",
+    "headline": "Aklınızdaki sorulara dürüst cevaplar."
+  },
+  "location": {
+    "pill": "Bize Ulaşın",
+    "headline": "Çayımız her zaman taze. Arızalı cihazla da bekleriz.",
+    "addressLabel": "Adres",
+    "hoursLabel": "Çalışma Saatleri",
+    "phoneLabel": "Telefon",
+    "openMaps": "Google Haritalar'da Aç",
+    "loadMap": "Haritayı Yükle",
+    "mapPrivacyNote": "Gizliliğiniz için harita sadece tıkladığınızda yüklenir."
+  },
+  "closing": {
+    "headline": "Tamam, yeterince gezdiniz. Bize bir mesaj atın.",
+    "subline": "Cihazınızı kurtarmak için bir mesaj uzağınızdayız."
+  },
+  "overlay": {
+    "headlineLine1": "bir şey",
+    "headlineLine2": "mi bozuldu?",
+    "headlineLine3": "bize yazın.",
+    "close": "Kapat",
+    "directTitle": "Hızlı Kanallar",
+    "formTitle": "Veya Formu Doldurun",
+    "socialTitle": "Takip Edin"
+  },
+  "form": {
+    "name": "Adınız Soyadınız",
+    "namePlaceholder": "Örn. Ahmet Yılmaz",
+    "phone": "Cep Telefonunuz",
+    "phonePlaceholder": "05XX XXX XX XX",
+    "email": "E-posta (isteğe bağlı)",
+    "emailPlaceholder": "ornek@eposta.com",
+    "deviceType": "Cihaz Türü",
+    "deviceOptions": ["Telefon", "Laptop / Bilgisayar", "Beyaz Eşya", "Diğer"],
+    "brandModel": "Marka ve Model",
+    "brandModelPlaceholder": "Örn. iPhone 14 Pro / Bosch WGA142X0TR",
+    "problem": "Sorunu Kısaca Anlatın",
+    "problemPlaceholder": "Örn. Ekran çatladı, dokunmatik basmıyor...",
+    "photo": "Arıza Fotoğrafı (isteğe bağlı, maks. 4MB)",
+    "kvkk": "KVKK Aydınlatma Metni'ni okudum ve iletişim kurulmasını onaylıyorum.",
+    "kvkkLinkText": "KVKK Aydınlatma Metni",
+    "submit": "Ücretsiz Teklif İste",
+    "submitting": "Gönderiliyor...",
+    "successTitle": "Mesajınız elimize ulaştı!",
+    "successDesc": "Ekibimiz en kısa sürede (genelde 15 dakika içinde) sizi arayacak veya WhatsApp'tan dönüş yapacak.",
+    "errorTitle": "Bir aksilik oldu.",
+    "errorDesc": "Form şu an gönderilemedi. Beklemeden doğrudan WhatsApp'tan yazabilirsiniz.",
+    "invalidPhone": "Lütfen geçerli bir Türkiye cep numarası girin (05XX XXX XX XX).",
+    "requiredField": "Bu alan zorunludur.",
+    "kvkkRequired": "Devam etmek için KVKK onayını işaretlemelisiniz."
+  },
+  "tracker": {
+    "pill": "Canlı Tamir Takibi",
+    "headline": "Cihazınız şu an ne aşamada?",
+    "subline": "Teslim fişinizdeki takip kodunu girin (Örnek kodlar: TR-1042, TR-1043, TR-1044).",
+    "placeholder": "Takip Kodu (örn. TR-1042)",
+    "button": "Sorgula",
+    "notFound": "Bu koda ait bir kayıt bulunamadı. Kodu kontrol edin veya WhatsApp'tan sorun.",
+    "steps": {
+      "received": "Teslim Alındı",
+      "diagnosing": "Arıza Tespiti",
+      "repairing": "Onarımda",
+      "ready": "Teslime Hazır"
+    },
+    "deviceLabel": "Cihaz",
+    "issueLabel": "İşlem",
+    "etaLabel": "Tahmini Teslim",
+    "notesLabel": "Teknisyen Notu"
+  },
+  "footer": {
+    "handmade": "İstanbul'da kahve ve lehim kokusu eşliğinde özenle yapıldı.",
+    "mascotNote": "Atölyemizin baş teknisyeni: Tornavida Bey",
+    "rights": "Tüm hakları saklıdır.",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "cookies": "Çerez Politikası"
+  },
+  "cookie": {
+    "text": "Deneyiminizi iyileştirmek için temel çerezler kullanıyoruz. Analitik çerezler sadece onayınızla yüklenir.",
+    "accept": "Kabul Et",
+    "decline": "Sadece Gerekli",
+    "policy": "Çerez Politikası"
+  },
+  "notFound": {
+    "code": "404",
+    "headline": "Bu sayfa da bozulmuş gibi.",
+    "desc": "Ama merak etmeyin, telefonunuzu bu sayfadan daha hızlı tamir ediyoruz.",
+    "backHome": "Ana Sayfaya Dön"
+  }
+}

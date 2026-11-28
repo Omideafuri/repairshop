@@ -1,0 +1,19 @@
+---
+export interface Props {
+  text: string;
+  dark?: boolean;
+}
+const { text, dark = false } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider border',
+    dark
+      ? 'bg-white/10 text-white/90 border-white/15'
+      : 'bg-white text-[var(--text-primary)] border-[var(--border-subtle)]',
+  ]}
+>
+  <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+  {text}
+</span>

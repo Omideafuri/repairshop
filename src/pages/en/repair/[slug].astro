@@ -1,0 +1,14 @@
+---
+import ProgrammaticRepairPage, { type RepairItem } from '../../../components/templates/ProgrammaticRepairPage.astro';
+import repairsData from '../../../data/repairs.json';
+
+export function getStaticPaths() {
+  return (repairsData as RepairItem[]).map((repair) => ({
+    params: { slug: repair.slugEn },
+    props: { repair },
+  }));
+}
+
+const { repair } = Astro.props as { repair: RepairItem };
+---
+<ProgrammaticRepairPage locale="en" repair={repair} />

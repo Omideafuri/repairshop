@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutCollage from '../AboutCollage.astro';
+import TrustStrip from '../TrustStrip.astro';
+import ClosingCTA from '../ClosingCTA.astro';
+import { siteConfig } from '../../site.config';
+import { getTranslations, type Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<BaseLayout
+  title={`${t.nav.about} | ${siteConfig.SHOP_NAME}`}
+  description={t.about.headline}
+  locale={locale}
+>
+  <section class="pt-12 md:pt-20">
+    <div class="container-editorial max-w-4xl">
+      <h1 class="font-display font-extrabold text-4xl sm:text-6xl leading-[0.98] uppercase-tr">
+        {locale === 'tr' ? 'Biz Kimiz?' : 'About Our Workshop'}
+      </h1>
+    </div>
+  </section>
+  <AboutCollage locale={locale} />
+  <TrustStrip locale={locale} />
+  <ClosingCTA locale={locale} />
+</BaseLayout>

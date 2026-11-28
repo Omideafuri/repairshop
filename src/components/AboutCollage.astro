@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import collage1 from '../assets/images/workshop-collage-1.jpg';
+import collage2 from '../assets/images/workshop-collage-2.jpg';
+import phoneRepair from '../assets/images/phone-repair.jpg';
+import { getTranslations, routeMap, tFormat, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="section-pad">
+  <div class="container-editorial">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left Copy + 3 Quirky Traits -->
+      <div class="lg:col-span-6 space-y-4 reveal-up">
+        <PillLabel text={t.about.pill} />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+          {t.about.headline}
+        </h2>
+        <p class="text-[var(--text-muted)] text-base md:text-lg leading-relaxed">
+          {tFormat(t.about.body)}
+        </p>
+
+        <ul class="space-y-2.5 pt-1">
+          {[t.about.trait1, t.about.trait2, t.about.trait3].map((trait) => (
+            <li class="flex items-center gap-3 font-display font-bold text-lg text-[var(--text-primary)]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true"></span>
+              {trait}
+            </li>
+          ))}
+        </ul>
+
+        <div class="pt-3">
+          <a
+            href={routeMap.about[locale]}
+            class="inline-flex items-center gap-2 font-semibold text-sm text-[var(--text-primary)] underline underline-offset-4 hover:text-[#C2410C]"
+          >
+            {t.about.moreLink} →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Collage Grid -->
+      <div class="lg:col-span-6 grid grid-cols-2 gap-4 reveal-up">
+        <div class="rounded-3xl overflow-hidden border border-[var(--border-subtle)] aspect-square bg-white">
+          <Image
+            src={collage1}
+            alt={locale === 'tr' ? 'Hassas tornavida ve multimetre tezgahı' : 'Precision screwdrivers and multimeter workbench'}
+            widths={[360, 600]}
+            sizes="(max-width: 768px) 48vw, 24vw"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="rounded-3xl overflow-hidden border border-[var(--border-subtle)] aspect-square bg-white mt-6">
+          <Image
+            src={collage2}
+            alt={locale === 'tr' ? 'Orijinal kalite yedek batarya ve ekran bileşenleri' : 'Genuine quality replacement battery and OLED flex parts'}
+            widths={[360, 600]}
+            sizes="(max-width: 768px) 48vw, 24vw"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        <div class="col-span-2 rounded-3xl overflow-hidden border border-[var(--border-subtle)] aspect-[16/9] bg-white">
+          <Image
+            src={phoneRepair}
+            alt={locale === 'tr' ? 'ESD bileklikle telefon ekran montajı' : 'Technician installing smartphone OLED screen with ESD protection'}
+            widths={[480, 800]}
+            sizes="(max-width: 768px) 96vw, 48vw"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

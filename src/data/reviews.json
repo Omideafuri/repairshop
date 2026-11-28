@@ -1,0 +1,35 @@
+[
+  {
+    "name": "Emre K.",
+    "roleTr": "iPhone 14 Pro Kullanıcısı",
+    "roleEn": "iPhone 14 Pro Owner",
+    "avatar": "customer-1",
+    "headlineTr": "45 dakikada ekranı kurtardılar.",
+    "headlineEn": "Saved my screen in 45 minutes.",
+    "quoteTr": "Öğle arasında bıraktım, kahvemi bitiremeden cihaz hazırdı. True Tone çalışıyor, fiyat da başta ne dedilerse o çıktı.",
+    "quoteEn": "Dropped it off at lunch and it was ready before I finished my coffee. True Tone works and the price matched the quote to the lira.",
+    "rating": 5
+  },
+  {
+    "name": "Zeynep A.",
+    "roleTr": "Mimar • MacBook Pro",
+    "roleEn": "Architect • MacBook Pro",
+    "avatar": "customer-2",
+    "headlineTr": "Verilerim silinmeden anakartı onardılar.",
+    "headlineEn": "Fixed the logic board without wiping my files.",
+    "quoteTr": "Başka bir yer komple anakart değişecek deyip korkunç bir fiyat çıkardı. Burada mikro-lehimle iki günde tertemiz çözüldü.",
+    "quoteEn": "Another shop quoted a full motherboard replacement. Here they micro-soldered the fault in two days and saved my project files.",
+    "rating": 5
+  },
+  {
+    "name": "Murat T.",
+    "roleTr": "Kafe İşletmecisi • Bosch Çamaşır Makinesi",
+    "roleEn": "Cafe Owner • Bosch Washer",
+    "avatar": "customer-3",
+    "headlineTr": "Aynı gün geldiler, ekstra masraf çıkarmadılar.",
+    "headlineEn": "Same-day home visit, zero upselling.",
+    "quoteTr": "Makine su boşaltmıyordu. Pompa temizliği ve küçük bir parça değişimiyle hallettiler, sıfır makine aldırmaya çalışmadılar.",
+    "quoteEn": "Machine wouldn't drain. They cleared the pump, swapped a worn part, and never tried to push an expensive replacement.",
+    "rating": 5
+  }
+]

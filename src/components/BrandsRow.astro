@@ -1,0 +1,30 @@
+---
+import { getTranslations, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const brands = [
+  'Apple', 'Samsung', 'Xiaomi', 'Huawei', 'Lenovo', 'Asus', 'Dell', 'HP', 'Bosch', 'Siemens', 'Arçelik', 'Beko', 'Vaillant'
+];
+---
+
+<section class="py-12 md:py-16 border-b border-[var(--border-subtle)]">
+  <div class="container-editorial space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <PillLabel text={t.brands.pill} />
+      <p class="text-sm font-semibold text-[var(--text-muted)]">{t.brands.headline}</p>
+    </div>
+    <div class="flex flex-wrap gap-2.5">
+      {brands.map((brand) => (
+        <span class="px-4 py-2 rounded-full bg-white border border-[var(--border-subtle)] font-display font-bold text-sm text-[var(--text-primary)]">
+          {brand}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

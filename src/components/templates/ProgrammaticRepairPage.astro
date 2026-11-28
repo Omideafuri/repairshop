@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillLabel from '../PillLabel.astro';
+import ClosingCTA from '../ClosingCTA.astro';
+import FaqAccordion from '../islands/FaqAccordion';
+import { siteConfig } from '../../site.config';
+import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../../i18n/utils';
+
+export interface RepairItem {
+  id: string;
+  category: string;
+  brand: string;
+  device: string;
+  slugTr: string;
+  slugEn: string;
+  titleTr: string;
+  titleEn: string;
+  issueTr: string;
+  issueEn: string;
+  priceMin: number;
+  priceMax: number;
+  durationTr: string;
+  durationEn: string;
+  introTr: string;
+  introEn: string;
+  faqTr: { q: string; a: string }[];
+  faqEn: { q: string; a: string }[];
+}
+
+export interface Props {
+  locale: Locale;
+  repair: RepairItem;
+}
+
+const { locale, repair } = Astro.props;
+const t = getTranslations(locale);
+
+const title = locale === 'tr' ? repair.titleTr : repair.titleEn;
+const issue = locale === 'tr' ? repair.issueTr : repair.issueEn;
+const duration = locale === 'tr' ? repair.durationTr : repair.durationEn;
+const intro = tFormat(locale === 'tr' ? repair.introTr : repair.introEn);
+const faqs = (locale === 'tr' ? repair.faqTr : repair.faqEn).map((f) => ({
+  q: f.q,
+  a: tFormat(f.a),
+}));
+
+const alternateUrl = locale === 'tr' ? `/en/repair/${repair.slugEn}` : `/tamir/${repair.slugTr}`;
+const waMessage = locale === 'tr'
+  ? `Merhaba, ${title} için fiyat almak istiyorum.`
+  : `Hi, I'd like a quote for ${title}.`;
+const waUrl = buildWhatsAppUrl(waMessage);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  description: intro,
+  provider: {
+    '@type': 'LocalBusiness',
+    name: siteConfig.SHOP_NAME,
+    telephone: siteConfig.PHONE,
+  },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'TRY',
+    lowPrice: repair.priceMin,
+    highPrice: repair.priceMax,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: siteConfig.SHOP_NAME, item: siteConfig.SITE_URL },
+    { '@type': 'ListItem', position: 2, name: title, item: new URL(Astro.url.pathname, siteConfig.SITE_URL).toString() },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${title} — ${siteConfig.DISTRICT} | ${siteConfig.SHOP_NAME}`}
+  description={intro}
+  locale={locale}
+  alternateUrl={alternateUrl}
+  schemas={[serviceSchema, breadcrumbSchema, faqSchema]}
+>
+  <section class="section-pad">
+    <div class="container-editorial max-w-4xl space-y-8">
+      <PillLabel text={`${repair.brand} • ${repair.device}`} />
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98] uppercase-tr">
+        {title}
+      </h1>
+      <p class="text-lg text-[var(--text-muted)] leading-relaxed">{intro}</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white border border-[var(--border-subtle)] rounded-3xl p-6">
+        <div>
+          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
+            {locale === 'tr' ? 'Fiyat Aralığı' : 'Price Range'}
+          </span>
+          <p class="font-display font-extrabold text-2xl text-[#C2410C] mt-1">
+            {formatTL(repair.priceMin)} – {formatTL(repair.priceMax)}
+          </p>
+        </div>
+        <div>
+          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
+            {locale === 'tr' ? 'Teslim Süresi' : 'Turnaround'}
+          </span>
+          <p class="font-display font-extrabold text-2xl mt-1">{duration}</p>
+        </div>
+        <div>
+          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
+            {locale === 'tr' ? 'Garanti' : 'Warranty'}
+          </span>
+          <p class="font-display font-extrabold text-2xl mt-1">
+            {siteConfig.WARRANTY_DAYS} {t.trust.days}
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-[var(--bg-primary)] border border-[var(--border-subtle)] rounded-2xl p-5 text-sm">
+        <strong>{locale === 'tr' ? 'Tipik Belirti:' : 'Typical Symptom:'}</strong> {issue}
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="whatsapp_click_programmatic"
+          class="min-h-[52px] inline-flex items-center rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-sm px-7 py-3.5"
+        >
+          {t.cta.whatsapp}
+        </a>
+        <a
+          href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`}
+          data-track="phone_click_programmatic"
+          class="min-h-[52px] inline-flex items-center rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-7 py-3.5"
+        >
+          {t.cta.call} ({siteConfig.PHONE_DISPLAY})
+        </a>
+      </div>
+
+      <div class="pt-8 space-y-6">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">{t.faq.headline}</h2>
+        <FaqAccordion client:visible items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <ClosingCTA locale={locale} />
+</BaseLayout>

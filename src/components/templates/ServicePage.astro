@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import phoneImg from '../../assets/images/phone-repair.jpg';
+import laptopImg from '../../assets/images/laptop-repair.jpg';
+import applianceImg from '../../assets/images/appliance-repair.jpg';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillLabel from '../PillLabel.astro';
+import HowItWorks from '../HowItWorks.astro';
+import ClosingCTA from '../ClosingCTA.astro';
+import FaqAccordion from '../islands/FaqAccordion';
+import repairsData from '../../data/repairs.json';
+import faqsData from '../../data/faqs.json';
+import { siteConfig } from '../../site.config';
+import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+  category: 'phone' | 'laptop' | 'appliance';
+}
+
+const { locale, category } = Astro.props;
+const t = getTranslations(locale);
+
+const metaByCategory = {
+  phone: {
+    img: phoneImg,
+    titleTr: `${siteConfig.DISTRICT} Telefon Tamiri — Ekran & Batarya Değişimi | ${siteConfig.SHOP_NAME}`,
+    titleEn: `Phone Repair in ${siteConfig.DISTRICT}, ${siteConfig.CITY} | ${siteConfig.SHOP_NAME}`,
+    descTr: `${siteConfig.DISTRICT} bölgesinde iPhone, Samsung, Xiaomi ekran ve batarya değişimi. 45 dakikada teslim, ${siteConfig.WARRANTY_DAYS} gün garanti.`,
+    descEn: `Fast iPhone, Samsung, and Xiaomi screen & battery repair in ${siteConfig.DISTRICT}. 45-minute turnaround and ${siteConfig.WARRANTY_DAYS}-day warranty.`,
+    h1Tr: 'Telefon Tamiri',
+    h1En: 'Phone Repair',
+    subTr: 'Kırık ekran, şişmiş batarya, sıvı teması veya şarj soketi. Verileriniz silinmeden 45 dakikada teslim.',
+    subEn: 'Cracked screens, tired batteries, liquid spills, or charging ports. Fixed in 45 minutes with your data intact.',
+    problemsTr: ['OLED / LCD Ekran Değişimi', 'Orijinal & A+ Batarya Değişimi', 'Şarj Soketi & Mikrofon Onarımı', 'Sıvı Teması & Anakart Kurtarma', 'Arka Cam & Kamera Lensi Değişimi'],
+    problemsEn: ['OLED / LCD Screen Replacement', 'Battery Replacement', 'Charging Port & Mic Repair', 'Liquid Damage Recovery', 'Back Glass & Camera Lens Swap'],
+  },
+  laptop: {
+    img: laptopImg,
+    titleTr: `${siteConfig.DISTRICT} Laptop Tamiri & Anakart Onarımı | ${siteConfig.SHOP_NAME}`,
+    titleEn: `Laptop & MacBook Repair in ${siteConfig.DISTRICT} | ${siteConfig.SHOP_NAME}`,
+    descTr: `MacBook, Lenovo, Asus, Dell ve HP için anakart mikro-lehimleme, ekran değişimi, SSD yükseltme ve termal bakım.`,
+    descEn: `Motherboard micro-soldering, Retina/LCD panel swaps, SSD upgrades, and thermal service for MacBook, Lenovo, Asus, Dell & HP.`,
+    h1Tr: 'Laptop Onarımı',
+    h1En: 'Laptop Repair',
+    subTr: 'Açılmayan anakartlar, ısınan fanlar, kırık paneller ve sıvı dökülmeleri. Gereksiz parça değişimi yok.',
+    subEn: 'Dead logic boards, overheating fans, cracked panels, and coffee spills. Component-level repair, no inflated quotes.',
+    problemsTr: ['Anakart Mikro-Lehimleme', 'Retina & IPS Panel Değişimi', 'Fan Temizliği & Termal Macun', 'SSD & RAM Hızlandırma', 'Türkçe Q Klavye & Menteşe Tamiri'],
+    problemsEn: ['Motherboard Micro-Soldering', 'Retina & IPS Screen Swap', 'Fan Cleaning & Thermal Repaste', 'SSD & RAM Upgrades', 'Keyboard & Hinge Repair'],
+  },
+  appliance: {
+    img: applianceImg,
+    titleTr: `${siteConfig.DISTRICT} Beyaz Eşya & Kombi Servisi | ${siteConfig.SHOP_NAME}`,
+    titleEn: `Home Appliance Repair in ${siteConfig.DISTRICT} | ${siteConfig.SHOP_NAME}`,
+    descTr: `Bosch, Siemens, Arçelik, Beko çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi tamiri. Aynı gün yerinde servis.`,
+    descEn: `Same-day on-site repair for Bosch, Siemens, Arçelik, and Beko washing machines, dishwashers, fridges, and combi boilers.`,
+    h1Tr: 'Beyaz Eşya Servisi',
+    h1En: 'Appliance Service',
+    subTr: 'Çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi arızalarında aynı gün evinize geliyoruz.',
+    subEn: 'Same-day on-site home visits for washing machines, dishwashers, refrigerators, and combi boilers.',
+    problemsTr: ['Çamaşır Makinesi Su Boşaltma & Kart', 'Buzdolabı Soğutmama & Fan', 'Bulaşık Makinesi E15 & Isıtma', 'Kombi Bakımı & Sıcak Su Arızası', 'Kurutma Makinesi & Fırın Servisi'],
+    problemsEn: ['Washing Machine Drain & PCB', 'Fridge Cooling & Defrost Faults', 'Dishwasher E15 & Heater Repair', 'Combi Boiler Service & Ignition', 'Dryer & Oven Diagnostics'],
+  },
+}[category];
+
+const matchingRepairs = repairsData.filter((r) => r.category === category);
+const faqItems = faqsData.slice(0, 4).map((f) => ({
+  q: locale === 'tr' ? f.qTr : f.qEn,
+  a: tFormat(locale === 'tr' ? f.aTr : f.aEn),
+}));
+
+const waUrl = buildWhatsAppUrl(
+  locale === 'tr'
+    ? `Merhaba, ${metaByCategory.h1Tr} hakkında fiyat almak istiyorum.`
+    : `Hi, I'd like a quote for ${metaByCategory.h1En}.`
+);
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: locale === 'tr' ? metaByCategory.h1Tr : metaByCategory.h1En,
+  provider: {
+    '@type': 'LocalBusiness',
+    name: siteConfig.SHOP_NAME,
+    telephone: siteConfig.PHONE,
+  },
+  areaServed: `${siteConfig.DISTRICT}, ${siteConfig.CITY}`,
+};
+---
+
+<BaseLayout
+  title={locale === 'tr' ? metaByCategory.titleTr : metaByCategory.titleEn}
+  description={locale === 'tr' ? metaByCategory.descTr : metaByCategory.descEn}
+  locale={locale}
+  schemas={[serviceSchema]}
+>
+  <section class="section-pad">
+    <div class="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <PillLabel text={`${siteConfig.DISTRICT}, ${siteConfig.CITY}`} />
+        <h1 class="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl leading-[0.95] uppercase-tr">
+          {locale === 'tr' ? metaByCategory.h1Tr : metaByCategory.h1En}
+        </h1>
+        <p class="text-lg text-[var(--text-muted)] max-w-xl leading-relaxed">
+          {locale === 'tr' ? metaByCategory.subTr : metaByCategory.subEn}
+        </p>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+          {(locale === 'tr' ? metaByCategory.problemsTr : metaByCategory.problemsEn).map((prob) => (
+            <li class="flex items-center gap-2 text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              {prob}
+            </li>
+          ))}
+        </ul>
+
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp_click_service"
+            class="min-h-[52px] inline-flex items-center rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-sm px-7 py-3.5"
+          >
+            {t.cta.whatsapp}
+          </a>
+          <button
+            type="button"
+            data-open-contact
+            data-prefill-device={locale === 'tr' ? metaByCategory.h1Tr : metaByCategory.h1En}
+            class="min-h-[52px] inline-flex items-center rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-7 py-3.5 cursor-pointer"
+          >
+            {t.cta.getQuote}
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl overflow-hidden border border-[var(--border-subtle)] aspect-[4/3]">
+          <Image
+            src={metaByCategory.img}
+            alt={locale === 'tr' ? metaByCategory.h1Tr : metaByCategory.h1En}
+            widths={[480, 800]}
+            sizes="(max-width: 1024px) 100vw, 42vw"
+            loading="eager"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Price List -->
+  <section class="section-pad bg-white border-y border-[var(--border-subtle)]">
+    <div class="container-editorial space-y-8">
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
+        {locale === 'tr' ? 'Örnek İşlemler ve Başlangıç Fiyatları' : 'Sample Repairs & Starting Prices'}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {matchingRepairs.map((item) => {
+          const title = locale === 'tr' ? item.titleTr : item.titleEn;
+          const slug = locale === 'tr' ? `/tamir/${item.slugTr}` : `/en/repair/${item.slugEn}`;
+          return (
+            <div class="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] p-6 flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <a href={slug} class="font-display font-bold text-xl hover:text-[#C2410C]">{title}</a>
+                <p class="text-xs text-[var(--text-muted)]">{locale === 'tr' ? item.issueTr : item.issueEn}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-display font-extrabold text-lg text-[#C2410C]">
+                  {formatTL(item.priceMin)} – {formatTL(item.priceMax)}
+                </p>
+                <p class="text-xs text-[var(--text-muted)]">{locale === 'tr' ? item.durationTr : item.durationEn}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <HowItWorks locale={locale} />
+
+  <section class="section-pad">
+    <div class="container-editorial max-w-4xl space-y-8">
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl">{t.faq.headline}</h2>
+      <FaqAccordion client:visible items={faqItems} />
+    </div>
+  </section>
+
+  <ClosingCTA locale={locale} />
+</BaseLayout>

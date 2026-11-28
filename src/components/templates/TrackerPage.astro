@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillLabel from '../PillLabel.astro';
+import RepairTracker, { type TrackerEntry } from '../islands/RepairTracker';
+import trackerMock from '../../data/tracker-mock.json';
+import { siteConfig } from '../../site.config';
+import { getTranslations, type Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const entries = trackerMock as TrackerEntry[];
+---
+
+<BaseLayout
+  title={`${t.nav.tracker} | ${siteConfig.SHOP_NAME}`}
+  description={t.tracker.subline}
+  locale={locale}
+>
+  <section class="section-pad">
+    <div class="container-editorial max-w-3xl space-y-8">
+      <div class="space-y-4">
+        <PillLabel text={t.tracker.pill} />
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98]">
+          {t.tracker.headline}
+        </h1>
+        <p class="text-[var(--text-muted)] text-base md:text-lg">{t.tracker.subline}</p>
+      </div>
+
+      <RepairTracker client:load locale={locale} t={t} entries={entries} />
+    </div>
+  </section>
+</BaseLayout>

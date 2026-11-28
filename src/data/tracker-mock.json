@@ -1,0 +1,35 @@
+[
+  {
+    "code": "TR-1042",
+    "device": "iPhone 14 Pro",
+    "serviceTr": "OLED Ekran Değişimi",
+    "serviceEn": "OLED Screen Replacement",
+    "status": "ready",
+    "etaTr": "Bugün 16:30'dan itibaren teslim alabilirsiniz",
+    "etaEn": "Ready for pickup today after 16:30",
+    "noteTr": "True Tone aktarıldı, kasa sızdırmazlık bandı yenilendi ve tüm testlerden geçti.",
+    "noteEn": "True Tone transferred, perimeter gasket resealed, all QA checks passed."
+  },
+  {
+    "code": "TR-1043",
+    "device": "MacBook Air M1",
+    "serviceTr": "Anakart Güç Entegresi Onarımı",
+    "serviceEn": "Logic Board Power IC Repair",
+    "status": "repairing",
+    "etaTr": "Yarın 14:00",
+    "etaEn": "Tomorrow 14:00",
+    "noteTr": "Kısa devre yapan kapasitör ve şarj entegresi değiştiriliyor. Verileriniz güvende.",
+    "noteEn": "Replacing shorted capacitor and charging IC under microscope. Data untouched."
+  },
+  {
+    "code": "TR-1044",
+    "device": "Bosch WGA142X0TR Çamaşır Makinesi",
+    "serviceTr": "Tahliye Pompası Değişimi",
+    "serviceEn": "Drain Pump Replacement",
+    "status": "diagnosing",
+    "etaTr": "Bugün 18:00",
+    "etaEn": "Today 18:00",
+    "noteTr": "Teknisyenimiz adreste pompa ve kart akım testini tamamlıyor.",
+    "noteEn": "Technician on-site completing pump and control board diagnostics."
+  }
+]

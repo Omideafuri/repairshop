@@ -1,0 +1,40 @@
+---
+import type { Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+  trUrl: string;
+  enUrl: string;
+}
+
+const { locale, trUrl, enUrl } = Astro.props;
+---
+
+<div
+  class="inline-flex items-center rounded-full bg-white border border-[var(--border-subtle)] p-1 text-xs font-semibold"
+  role="group"
+  aria-label={locale === 'tr' ? 'Dil seçimi' : 'Language switcher'}
+>
+  <a
+    href={trUrl}
+    hreflang="tr"
+    aria-current={locale === 'tr' ? 'page' : undefined}
+    class:list={[
+      'px-2.5 py-1.5 rounded-full transition-colors min-h-[36px] inline-flex items-center',
+      locale === 'tr' ? 'bg-[var(--bg-dark)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+    ]}
+  >
+    TR
+  </a>
+  <a
+    href={enUrl}
+    hreflang="en"
+    aria-current={locale === 'en' ? 'page' : undefined}
+    class:list={[
+      'px-2.5 py-1.5 rounded-full transition-colors min-h-[36px] inline-flex items-center',
+      locale === 'en' ? 'bg-[var(--bg-dark)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+    ]}
+  >
+    EN
+  </a>
+</div>

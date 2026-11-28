@@ -1,0 +1,101 @@
+---
+import { siteConfig } from '../site.config';
+import { buildMailtoUrl, buildWhatsAppUrl, getTranslations, routeMap, type Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const hours = locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN;
+const waUrl = buildWhatsAppUrl(locale === 'tr' ? 'Merhaba, tamir hakkında bilgi almak istiyorum.' : 'Hi, I have a question about a repair.');
+const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquiry');
+---
+
+<footer class="bg-[var(--bg-dark)] text-[#F7F5F0] relative overflow-hidden">
+  <!-- Subtle dot texture -->
+  <div
+    class="absolute inset-0 opacity-[0.04] pointer-events-none"
+    style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="container-editorial relative py-12 md:py-16">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <!-- Brand + Mascot -->
+      <div class="md:col-span-5 space-y-5">
+        <a href={routeMap.home[locale]} class="inline-flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-[var(--accent)] text-[#0F0F10] flex items-center justify-center font-display font-extrabold text-xl">
+            T
+          </span>
+          <span class="font-display font-extrabold text-2xl tracking-tight">{siteConfig.SHOP_NAME}</span>
+        </a>
+        <p class="text-white/75 text-sm max-w-sm leading-relaxed">
+          {locale === 'tr' ? siteConfig.TAGLINE_TR : siteConfig.TAGLINE_EN}
+        </p>
+
+        <!-- Playful Mascot Detail ("Tornavida Bey" / "Mr. Screwdriver") -->
+        <div class="inline-flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect x="13" y="3" width="6" height="12" rx="3" fill="#F97316"/>
+            <path d="M16 15V26M14 26H18L17 29H15L14 26Z" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="15" cy="8" r="1" fill="#0B1220"/>
+            <circle cx="17" cy="8" r="1" fill="#0B1220"/>
+            <path d="M14.5 11C15.5 11.8 16.5 11.8 17.5 11" stroke="#0B1220" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+          <span class="text-xs text-white/80 font-medium">{t.footer.mascotNote}</span>
+        </div>
+      </div>
+
+      <!-- Services & Pages -->
+      <div class="md:col-span-3 space-y-3">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white/60">
+          {t.nav.services}
+        </h3>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href={routeMap.phone[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Telefon Tamiri' : 'Phone Repair'}</a></li>
+          <li><a href={routeMap.laptop[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Laptop Onarımı' : 'Laptop Repair'}</a></li>
+          <li><a href={routeMap.appliance[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Beyaz Eşya Servisi' : 'Appliance Service'}</a></li>
+          <li><a href={routeMap.tracker[locale]} class="hover:text-[var(--accent)] transition-colors">{t.nav.tracker}</a></li>
+          <li><a href={routeMap.blog[locale]} class="hover:text-[var(--accent)] transition-colors">{t.nav.blog}</a></li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="md:col-span-4 space-y-3">
+        <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white/60">
+          {t.nav.contact}
+        </h3>
+        <ul class="space-y-2.5 text-sm text-white/85">
+          <li>
+            <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} data-track="phone_click" class="hover:text-[var(--accent)] transition-colors font-semibold">
+              {siteConfig.PHONE_DISPLAY}
+            </a>
+          </li>
+          <li>
+            <a href={waUrl} target="_blank" rel="noopener noreferrer" data-track="whatsapp_click" class="hover:text-[#25D366] transition-colors">
+              WhatsApp: +{siteConfig.WHATSAPP_NUMBER}
+            </a>
+          </li>
+          <li>
+            <a href={mailUrl} data-track="email_click" class="hover:text-[var(--accent)] transition-colors">
+              {siteConfig.EMAIL}
+            </a>
+          </li>
+          <li class="text-white/65">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</li>
+          <li class="text-white/65">{hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
+      <p>{t.footer.handmade}</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href={routeMap.kvkk[locale]} class="hover:text-white transition-colors">{t.footer.kvkk}</a>
+        <a href={routeMap.cookies[locale]} class="hover:text-white transition-colors">{t.footer.cookies}</a>
+        <span>© {new Date().getFullYear()} {siteConfig.SHOP_NAME}. {t.footer.rights}</span>
+      </div>
+    </div>
+  </div>
+</footer>

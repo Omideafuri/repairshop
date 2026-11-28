@@ -1,0 +1,26 @@
+---
+import { getTranslations, type Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const items = Array.from({ length: 4 }, () => t.marquee);
+---
+
+<div class="bg-[var(--bg-dark)] text-[#F7F5F0] py-4 overflow-hidden border-y border-white/10" aria-hidden="true">
+  <div class="marquee-track">
+    {items.map((text) => (
+      <span class="font-display font-extrabold text-sm md:text-base tracking-widest uppercase-tr px-6 whitespace-nowrap">
+        {text} •
+      </span>
+    ))}
+    {items.map((text) => (
+      <span class="font-display font-extrabold text-sm md:text-base tracking-widest uppercase-tr px-6 whitespace-nowrap">
+        {text} •
+      </span>
+    ))}
+  </div>
+</div>

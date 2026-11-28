@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PillLabel from '../PillLabel.astro';
+import { siteConfig } from '../../site.config';
+import { getTranslations, type Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const posts = (await getCollection('blog'))
+  .filter((p) => p.data.lang === locale)
+  .sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
+---
+
+<BaseLayout
+  title={`${t.nav.blog} | ${siteConfig.SHOP_NAME}`}
+  description={locale === 'tr' ? 'Telefon, laptop ve beyaz eşya bakım rehberleri.' : 'Repair guides for phones, laptops, and home appliances.'}
+  locale={locale}
+>
+  <section class="section-pad">
+    <div class="container-editorial space-y-12">
+      <div class="max-w-2xl space-y-4">
+        <PillLabel text={t.nav.blog} />
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98]">
+          {locale === 'tr' ? 'Atölyeden Notlar & Rehberler' : 'Workshop Notes & Repair Guides'}
+        </h1>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {posts.map((post) => {
+          const cleanSlug = post.id.replace(/^(tr|en)\//, '').replace(/\.md$/, '');
+          const href = locale === 'tr' ? `/blog/${cleanSlug}` : `/en/blog/${cleanSlug}`;
+          return (
+            <article class="bg-white border border-[var(--border-subtle)] rounded-3xl p-6 flex flex-col justify-between gap-6 hover:-translate-y-1 transition-transform">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-xs text-[var(--text-muted)] font-semibold">
+                  <span>{post.data.category}</span>
+                  <span>{post.data.readTime}</span>
+                </div>
+                <h2 class="font-display font-bold text-xl leading-snug">
+                  <a href={href} class="hover:text-[#C2410C]">{post.data.title}</a>
+                </h2>
+                <p class="text-sm text-[var(--text-muted)]">{post.data.description}</p>
+              </div>
+              <a href={href} class="text-xs font-bold underline underline-offset-4 hover:text-[#C2410C]">
+                {locale === 'tr' ? 'Yazıyı Oku →' : 'Read Guide →'}
+              </a>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

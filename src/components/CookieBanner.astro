@@ -1,0 +1,57 @@
+---
+import { getTranslations, routeMap, type Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<aside
+  id="cookie-banner"
+  hidden
+  aria-label={locale === 'tr' ? 'Çerez bildirimi' : 'Cookie notice'}
+  class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto md:max-w-md z-40 bg-white border border-[var(--border-subtle)] rounded-2xl p-4 shadow-xl"
+>
+  <p class="text-xs text-[var(--text-primary)] leading-relaxed mb-3">
+    {t.cookie.text}{' '}
+    <a href={routeMap.cookies[locale]} class="underline font-semibold hover:text-[#C2410C]">
+      {t.cookie.policy}
+    </a>
+  </p>
+  <div class="flex items-center gap-2">
+    <button
+      type="button"
+      id="cookie-accept"
+      class="min-h-[40px] px-4 py-1.5 rounded-full bg-[var(--bg-dark)] text-white text-xs font-semibold hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors cursor-pointer"
+    >
+      {t.cookie.accept}
+    </button>
+    <button
+      type="button"
+      id="cookie-decline"
+      class="min-h-[40px] px-4 py-1.5 rounded-full border border-[var(--border-subtle)] text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
+    >
+      {t.cookie.decline}
+    </button>
+  </div>
+</aside>
+
+<script is:inline>
+  (function () {
+    const banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    const saved = localStorage.getItem('cookie_consent');
+    if (!saved) {
+      banner.hidden = false;
+    }
+    const closeWith = (val) => {
+      localStorage.setItem('cookie_consent', val);
+      banner.hidden = true;
+    };
+    document.getElementById('cookie-accept')?.addEventListener('click', () => closeWith('accepted'));
+    document.getElementById('cookie-decline')?.addEventListener('click', () => closeWith('essential'));
+  })();
+</script>

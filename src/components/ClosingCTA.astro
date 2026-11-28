@@ -1,0 +1,44 @@
+---
+import { buildWhatsAppUrl, getTranslations, type Locale } from '../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const waUrl = buildWhatsAppUrl(
+  locale === 'tr'
+    ? 'Merhaba, cihazım için bilgi almak istiyorum.'
+    : 'Hi, I would like to ask about a repair.'
+);
+---
+
+<section class="section-pad bg-[var(--accent)] text-[#0F0F10]">
+  <div class="container-editorial text-center max-w-3xl space-y-6 reveal-up">
+    <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98] tracking-tight">
+      {t.closing.headline}
+    </h2>
+    <p class="text-base md:text-lg font-medium text-[#0F0F10]/80">
+      {t.closing.subline}
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <a
+        href={waUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="whatsapp_click_closing"
+        class="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-[#0B1220] text-white font-bold text-sm md:text-base px-8 py-3.5 hover:bg-white hover:text-[#0F0F10] transition-colors"
+      >
+        {t.cta.whatsapp}
+      </a>
+      <button
+        type="button"
+        data-open-contact
+        class="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-white text-[#0F0F10] font-bold text-sm md:text-base px-8 py-3.5 hover:bg-[#0B1220] hover:text-white transition-colors cursor-pointer"
+      >
+        {t.cta.letsTalk}
+      </button>
+    </div>
+  </div>
+</section>

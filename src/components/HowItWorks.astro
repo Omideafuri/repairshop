@@ -1,0 +1,34 @@
+---
+import { getTranslations, tFormat, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+---
+
+<section class="section-pad bg-white border-y border-[var(--border-subtle)]">
+  <div class="container-editorial space-y-6 md:space-y-8">
+    <div class="max-w-2xl space-y-2.5 reveal-up">
+      <PillLabel text={t.steps.pill} />
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+        {t.steps.headline}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {t.steps.items.map((step) => (
+        <div class="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] p-6 space-y-4 reveal-up">
+          <span class="inline-flex w-10 h-10 rounded-full bg-[var(--bg-dark)] text-[var(--accent)] font-display font-extrabold text-sm items-center justify-center">
+            {step.num}
+          </span>
+          <h3 class="font-display font-bold text-xl">{step.title}</h3>
+          <p class="text-sm text-[var(--text-muted)] leading-relaxed">{tFormat(step.desc)}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

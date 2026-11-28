@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteConfig } from '../../site.config';
+import type { Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+  type: 'kvkk' | 'cookies';
+}
+
+const { locale, type } = Astro.props;
+const isKvkk = type === 'kvkk';
+
+const title = isKvkk
+  ? (locale === 'tr' ? 'KVKK Aydınlatma Metni' : 'KVKK Privacy Notice')
+  : (locale === 'tr' ? 'Çerez Politikası' : 'Cookie Policy');
+---
+
+<BaseLayout
+  title={`${title} | ${siteConfig.SHOP_NAME}`}
+  description={title}
+  locale={locale}
+>
+  <section class="section-pad">
+    <div class="container-editorial max-w-3xl space-y-6">
+      <h1 class="font-display font-extrabold text-3xl sm:text-5xl">{title}</h1>
+      {isKvkk ? (
+        <div class="space-y-4 text-sm md:text-base text-[var(--text-muted)] leading-relaxed">
+          <p>
+            {locale === 'tr'
+              ? `6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) uyarınca, ${siteConfig.SHOP_NAME} olarak iletişim formları ve WhatsApp üzerinden paylaştığınız ad, telefon numarası, e-posta ve cihaz arıza bilgileri yalnızca size arıza tespiti ve tamir hizmeti sunmak amacıyla işlenmektedir.`
+              : `Under Turkish Personal Data Protection Law No. 6698 (KVKK), ${siteConfig.SHOP_NAME} processes your name, phone number, email, and device details solely to provide repair diagnostics, quotes, and service updates.`}
+          </p>
+          <p>
+            {locale === 'tr'
+              ? `Verileriniz üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için ${siteConfig.EMAIL} adresinden bize ulaşabilirsiniz.`
+              : `Your data is never sold or shared for marketing. Contact ${siteConfig.EMAIL} for data access or deletion requests.`}
+          </p>
+        </div>
+      ) : (
+        <div class="space-y-4 text-sm md:text-base text-[var(--text-muted)] leading-relaxed">
+          <p>
+            {locale === 'tr'
+              ? `Bu web sitesi dil tercihinizi ve çerez onayınızı hatırlamak için zorunlu tarayıcı depolaması kullanır. Analitik çerezler yalnızca onay vermeniz halinde etkinleştirilir.`
+              : `This website uses essential storage to remember your language preference and consent choice. Analytics scripts load only after you click Accept.`}
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

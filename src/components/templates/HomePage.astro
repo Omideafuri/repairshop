@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import TrustStrip from '../TrustStrip.astro';
+import Marquee from '../Marquee.astro';
+import AboutCollage from '../AboutCollage.astro';
+import ServicesStack from '../ServicesStack.astro';
+import CommonRepairsGrid from '../CommonRepairsGrid.astro';
+import HowItWorks from '../HowItWorks.astro';
+import BrandsRow from '../BrandsRow.astro';
+import BeforeAfterGallery from '../BeforeAfterGallery.astro';
+import ReviewsSection from '../ReviewsSection.astro';
+import LocationHours from '../LocationHours.astro';
+import ClosingCTA from '../ClosingCTA.astro';
+import PillLabel from '../PillLabel.astro';
+import PriceEstimator from '../islands/PriceEstimator';
+import FaqAccordion from '../islands/FaqAccordion';
+import faqsData from '../../data/faqs.json';
+import reviewsData from '../../data/reviews.json';
+import { siteConfig } from '../../site.config';
+import { getTranslations, tFormat, type Locale } from '../../i18n/utils';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const faqItems = faqsData.map((f) => ({
+  q: locale === 'tr' ? f.qTr : f.qEn,
+  a: tFormat(locale === 'tr' ? f.aTr : f.aEn),
+}));
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.SHOP_NAME,
+  telephone: siteConfig.PHONE,
+  email: siteConfig.EMAIL,
+  priceRange: siteConfig.PRICE_RANGE,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.ADDRESS,
+    addressLocality: siteConfig.DISTRICT,
+    addressRegion: siteConfig.CITY,
+    addressCountry: 'TR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.GEO.LAT,
+    longitude: siteConfig.GEO.LNG,
+  },
+  openingHours: siteConfig.HOURS.SCHEMA,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.RATING,
+    reviewCount: siteConfig.REVIEW_COUNT,
+  },
+  review: reviewsData.map((r) => ({
+    '@type': 'Review',
+    author: { '@type': 'Person', name: r.name },
+    reviewRating: { '@type': 'Rating', ratingValue: r.rating },
+    reviewBody: locale === 'tr' ? r.quoteTr : r.quoteEn,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<BaseLayout
+  title={tFormat(t.meta.homeTitle)}
+  description={tFormat(t.meta.homeDesc)}
+  locale={locale}
+  schemas={[localBusinessSchema, faqSchema]}
+>
+  <Hero locale={locale} />
+  <TrustStrip locale={locale} />
+  <Marquee locale={locale} />
+  <AboutCollage locale={locale} />
+  <ServicesStack locale={locale} />
+  <CommonRepairsGrid locale={locale} />
+  <HowItWorks locale={locale} />
+  <BrandsRow locale={locale} />
+  <BeforeAfterGallery locale={locale} />
+
+  <!-- Price Estimator Section -->
+  <section class="section-pad bg-[var(--bg-primary)]">
+    <div class="container-editorial space-y-6 md:space-y-8">
+      <div class="max-w-2xl space-y-2.5 reveal-up">
+        <PillLabel text={t.estimator.pill} />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+          {t.estimator.headline}
+        </h2>
+        <p class="text-[var(--text-muted)]">{t.estimator.subline}</p>
+      </div>
+      <PriceEstimator
+        client:visible
+        locale={locale}
+        t={{ estimator: t.estimator }}
+        whatsappNumber={siteConfig.WHATSAPP_NUMBER}
+        warrantyDays={siteConfig.WARRANTY_DAYS}
+      />
+    </div>
+  </section>
+
+  <ReviewsSection locale={locale} />
+
+  <!-- FAQ Section -->
+  <section class="section-pad bg-[var(--bg-primary)]">
+    <div class="container-editorial max-w-4xl space-y-6 md:space-y-8">
+      <div class="space-y-2.5 reveal-up">
+        <PillLabel text={t.faq.pill} />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+          {t.faq.headline}
+        </h2>
+      </div>
+      <FaqAccordion client:visible items={faqItems} />
+    </div>
+  </section>
+
+  <LocationHours locale={locale} />
+  <ClosingCTA locale={locale} />
+</BaseLayout>

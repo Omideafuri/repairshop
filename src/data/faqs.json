@@ -1,0 +1,32 @@
+[
+  {
+    "qTr": "Arıza tespiti gerçekten ücretsiz mi?",
+    "aTr": "Evet. Cihazınızı inceliyoruz, sorunu ve net fiyatı söylüyoruz. Onaylamazsanız tek kuruş ödemeden cihazınızı geri alırsınız. (Sadece yerinde beyaz eşya servisinde onarım onaylanmazsa sembolik yol ücreti uygulanabilir, bunu da önceden söyleriz.)",
+    "qEn": "Is diagnosis really free?",
+    "aEn": "Yes. We inspect your device and give you an exact quote. If you decline, you take it back for zero charge. (For on-site home appliance visits, a small call-out fee only applies if you decline the repair—and we tell you upfront.)"
+  },
+  {
+    "qTr": "Tamir sırasında telefonumdaki veya bilgisayarımdaki veriler silinir mi?",
+    "aTr": "Hayır. Ekran, batarya, soket veya donanım onarımlarında cihazı sıfırlamıyoruz. Yine de yazılım kaynaklı nadir durumlara karşı mümkünse yedek almanızı öneririz.",
+    "qEn": "Will my photos or files be erased during repair?",
+    "aEn": "No. Screen, battery, port, and board repairs do not touch your storage. Still, keeping a backup before any hardware service is always smart."
+  },
+  {
+    "qTr": "Orijinal parça mı yoksa muadil mi kullanıyorsunuz?",
+    "aTr": "İkisini de şeffaf şekilde sunuyoruz. Bazı müşterimiz orijinal servis ekranı ister, bazısı bütçe dostu A+ OLED tercih eder. Hangisini taktığımızı faturanıza yazarız.",
+    "qEn": "Do you use original or aftermarket parts?",
+    "aEn": "We offer both transparently and write the exact grade on your receipt. Want OEM original? Done. Prefer a high-grade A+ OLED to save money? Also available."
+  },
+  {
+    "qTr": "Garanti neleri kapsıyor?",
+    "aTr": "Değiştirdiğimiz parça ve işçilik {WARRANTY_DAYS} gün garantilidir. Dokunmatik hassasiyeti, ölü piksel veya parça kaynaklı arızalarda ücretsiz değişim yaparız. Tekrar düşürme ve sıvı teması hariçtir (malum, yer çekimine karşı garantimiz yok).",
+    "qEn": "What does the warranty cover?",
+    "aEn": "Our parts and labor are covered for {WARRANTY_DAYS} days—touch issues, dead pixels, or component defects are replaced free. Dropping it again or swimming with it isn't covered (we can't beat gravity)."
+  },
+  {
+    "qTr": "Beyaz eşya için eve aynı gün gelebiliyor musunuz?",
+    "aTr": "Evet. Saat 15:00'e kadar gelen taleplerin büyük çoğunluğuna aynı gün içinde yerinde servis veriyoruz.",
+    "qEn": "Can you do same-day home visits for appliances?",
+    "aEn": "Yes. Most requests received before 15:00 get a same-day technician visit."
+  }
+]

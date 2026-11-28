@@ -1,0 +1,314 @@
+[
+  {
+    "id": "iphone-14-screen",
+    "category": "phone",
+    "brand": "Apple",
+    "device": "iPhone 14",
+    "slugTr": "iphone-14-ekran-degisimi",
+    "slugEn": "iphone-14-screen-replacement",
+    "titleTr": "iPhone 14 Ekran Değişimi",
+    "titleEn": "iPhone 14 Screen Replacement",
+    "issueTr": "Kırık veya dokunmatiği çalışmayan OLED ekran",
+    "issueEn": "Cracked or unresponsive OLED display",
+    "priceMin": 3200,
+    "priceMax": 5400,
+    "durationTr": "45 dakika",
+    "durationEn": "45 minutes",
+    "introTr": "{DISTRICT} içinde iPhone 14 ekranınız çatladıysa veya görüntü gittiyse, True Tone ve Face ID verilerinizi koruyarak aynı gün OLED ekran değişimi yapıyoruz.",
+    "introEn": "Cracked your iPhone 14 screen in {DISTRICT}? We replace your OLED panel the same day while preserving True Tone and Face ID functionality.",
+    "faqTr": [
+      { "q": "True Tone özelliği kaybolur mu?", "a": "Hayır. Eski ekranınızdaki seri bilgisini yeni ekrana aktararak True Tone'u koruyoruz." },
+      { "q": "Verilerim silinir mi?", "a": "Kesinlikle hayır. Ekran değişimi sırasında cihaz sıfırlanmaz." }
+    ],
+    "faqEn": [
+      { "q": "Will True Tone stop working?", "a": "No. We transfer your original display serial data so True Tone keeps working." },
+      { "q": "Will my data be erased?", "a": "Never. A screen replacement does not touch your storage." }
+    ]
+  },
+  {
+    "id": "iphone-13-battery",
+    "category": "phone",
+    "brand": "Apple",
+    "device": "iPhone 13",
+    "slugTr": "iphone-13-batarya-degisimi",
+    "slugEn": "iphone-13-battery-replacement",
+    "titleTr": "iPhone 13 Batarya Değişimi",
+    "titleEn": "iPhone 13 Battery Replacement",
+    "issueTr": "%80 altı pil sağlığı ve hızlı şarj tükenmesi",
+    "issueEn": "Battery health below 80% and rapid drain",
+    "priceMin": 1450,
+    "priceMax": 2200,
+    "durationTr": "30 dakika",
+    "durationEn": "30 minutes",
+    "introTr": "Öğlene varmadan şarjınız bitiyorsa 30 dakikada sıfır döngülü, yüksek kapasiteli batarya değişimi ile iPhone 13'ünüzü ilk günkü performansına döndürüyoruz.",
+    "introEn": "If your iPhone 13 dies before lunch, we install a zero-cycle high-capacity battery in 30 minutes with full adhesive sealing.",
+    "faqTr": [
+      { "q": "Pil sağlığı %100 görünür mü?", "a": "Evet, uygun BMS programlaması veya orijinal servis pili ile pil sağlığı doğru okunur." },
+      { "q": "Suya dayanıklılık bandı yenileniyor mu?", "a": "Evet, her açılan iPhone'da kasa sızdırmazlık bandı mutlaka yenilenir." }
+    ],
+    "faqEn": [
+      { "q": "Will battery health show 100%?", "a": "Yes, with proper BMS calibration or genuine service cells, battery health reads accurately." },
+      { "q": "Do you reseal the water-resistant gasket?", "a": "Always. Every opened phone gets a fresh perimeter adhesive seal." }
+    ]
+  },
+  {
+    "id": "samsung-s23-screen",
+    "category": "phone",
+    "brand": "Samsung",
+    "device": "Galaxy S23",
+    "slugTr": "samsung-s23-ekran-degisimi",
+    "slugEn": "samsung-galaxy-s23-screen-replacement",
+    "titleTr": "Samsung Galaxy S23 Ekran Değişimi",
+    "titleEn": "Samsung Galaxy S23 Screen Replacement",
+    "issueTr": "AMOLED ekran kırılması ve yeşil çizgi sorunu",
+    "issueEn": "Shattered AMOLED glass or green line fault",
+    "priceMin": 4500,
+    "priceMax": 6800,
+    "durationTr": "60 dakika",
+    "durationEn": "60 minutes",
+    "introTr": "Dynamic AMOLED 2X ekranlı Samsung Galaxy S23 cihazınız için çıtalı orijinal servis ekran değişimi. Parmak izi okuyucu tam uyumlu çalışır.",
+    "introEn": "Original service-pack AMOLED display replacement with frame for Samsung Galaxy S23. Ultrasonic fingerprint sensor calibrated and tested.",
+    "faqTr": [
+      { "q": "Ekrandan parmak izi çalışmaya devam eder mi?", "a": "Evet, orijinal servis ekranı kullanıldığı için ultrasonik parmak izi sorunsuz çalışır." },
+      { "q": "İşlem ne kadar sürer?", "a": "Stok durumuna göre ortalama 1 saat içinde teslim edilir." }
+    ],
+    "faqEn": [
+      { "q": "Does the in-display fingerprint sensor still work?", "a": "Yes, using original service-pack panels ensures full ultrasonic sensor compatibility." },
+      { "q": "How long does it take?", "a": "Usually completed within 60 minutes when in stock." }
+    ]
+  },
+  {
+    "id": "xiaomi-redmi-note-12-charging",
+    "category": "phone",
+    "brand": "Xiaomi",
+    "device": "Redmi Note 12",
+    "slugTr": "xiaomi-redmi-note-12-sarj-soketi",
+    "slugEn": "xiaomi-redmi-note-12-charging-port",
+    "titleTr": "Xiaomi Redmi Note 12 Şarj Soketi Değişimi",
+    "titleEn": "Xiaomi Redmi Note 12 Charging Port Repair",
+    "issueTr": "Temassızlık, yavaş şarj veya hiç şarj almama",
+    "issueEn": "Loose cable, slow charging, or no power",
+    "priceMin": 750,
+    "priceMax": 1200,
+    "durationTr": "40 dakika",
+    "durationEn": "40 minutes",
+    "introTr": "Kabloyu oynatmadan şarj olmuyorsa ya da hızlı şarj devreye girmiyorsa, önce mikroskop altında temizlik kontrolü yapıyor, gerekirse alt bordu değiştiriyoruz.",
+    "introEn": "If you have to wiggle the cable to charge, we first inspect and clean under a microscope, then replace the sub-board if needed.",
+    "faqTr": [
+      { "q": "Bazen sadece temizlik yeterli oluyor mu?", "a": "Evet! Soket içi toz sıkışması varsa temizleyip çok daha düşük bir ücretle çözüyoruz." },
+      { "q": "Turbo şarj devam eder mi?", "a": "Evet, orijinal destekli alt bord ile hızlı şarj aktif kalır." }
+    ],
+    "faqEn": [
+      { "q": "Could it just need cleaning?", "a": "Often yes! If lint is compacted inside, we clean it out for a fraction of the replacement cost." },
+      { "q": "Will fast charging still work?", "a": "Yes, our OEM sub-boards preserve full Turbo Charge speeds." }
+    ]
+  },
+  {
+    "id": "macbook-air-m1-screen",
+    "category": "laptop",
+    "brand": "Apple",
+    "device": "MacBook Air M1",
+    "slugTr": "macbook-air-m1-ekran-degisimi",
+    "slugEn": "macbook-air-m1-screen-replacement",
+    "titleTr": "MacBook Air M1 Ekran Değişimi",
+    "titleEn": "MacBook Air M1 Screen Replacement",
+    "issueTr": "Kırık Retina LCD panel veya dikey çizgiler",
+    "issueEn": "Cracked Retina LCD or vertical display lines",
+    "priceMin": 6800,
+    "priceMax": 9500,
+    "durationTr": "2–3 saat",
+    "durationEn": "2–3 hours",
+    "introTr": "MacBook Air M1 (A2337) cihazınızın Retina ekranını komple üst kapak veya sadece iç LCD panel olarak temiz odada değiştiriyoruz.",
+    "introEn": "Clean-room Retina display replacement for MacBook Air M1 (A2337), restoring factory brightness and color accuracy in 2–3 hours.",
+    "faqTr": [
+      { "q": "Sadece iç panel mi, komple kapak mı değişiyor?", "a": "Kasa darbe almadıysa daha ekonomik olan iç LCD değişimini de sunuyoruz." },
+      { "q": "Kamera ve True Tone çalışır mı?", "a": "Evet, kamera modülü ve sensörler eksiksiz test edilir." }
+    ],
+    "faqEn": [
+      { "q": "Do you replace just the LCD or the full lid?", "a": "If the aluminum lid isn't bent, we offer cost-effective LCD-only replacement too." },
+      { "q": "Will the webcam still work?", "a": "Yes, webcam and brightness sensors are fully tested before pickup." }
+    ]
+  },
+  {
+    "id": "lenovo-thinkpad-keyboard",
+    "category": "laptop",
+    "brand": "Lenovo",
+    "device": "ThinkPad / IdeaPad",
+    "slugTr": "lenovo-laptop-klavye-degisimi",
+    "slugEn": "lenovo-laptop-keyboard-replacement",
+    "titleTr": "Lenovo Laptop Klavye Değişimi",
+    "titleEn": "Lenovo Laptop Keyboard Replacement",
+    "issueTr": "Sıvı teması sonrası basmayan veya takılan tuşlar",
+    "issueEn": "Spill damage or unresponsive keys",
+    "priceMin": 1200,
+    "priceMax": 2400,
+    "durationTr": "1–2 saat",
+    "durationEn": "1–2 hours",
+    "introTr": "Kahve dökülmesi veya yıpranma sonucu çalışmayan Lenovo Türkçe Q klavyelerinizi birebir ışıklı/ışıksız orijinal parça ile değiştiriyoruz.",
+    "introEn": "Spilled coffee on your Lenovo? We replace damaged Turkish Q or US keyboards with exact-fit backlit or standard OEM units.",
+    "faqTr": [
+      { "q": "Sıvı anakarta da inmiş olabilir mi?", "a": "Klavye değişimi sırasında anakartı da ücretsiz kontrol edip oksitlenme varsa temizliyoruz." },
+      { "q": "Aynı gün biter mi?", "a": "Yaygın modellerin klavyesi stokta hazır, aynı gün teslim ediyoruz." }
+    ],
+    "faqEn": [
+      { "q": "Could liquid have reached the motherboard?", "a": "We inspect the motherboard for free during the swap and clean any corrosion found." },
+      { "q": "Is same-day turnaround possible?", "a": "Yes, common models are in stock for same-day pickup." }
+    ]
+  },
+  {
+    "id": "gaming-laptop-thermal-paste",
+    "category": "laptop",
+    "brand": "Asus / MSI / Monster",
+    "device": "Gaming Laptop",
+    "slugTr": "laptop-fan-temizligi-termal-macun",
+    "slugEn": "laptop-fan-cleaning-thermal-paste",
+    "titleTr": "Laptop Fan Temizliği & Termal Macun Bakımı",
+    "titleEn": "Laptop Fan Cleaning & Thermal Repaste",
+    "issueTr": "Aşırı ısınma, yüksek fan sesi ve FPS düşüşü",
+    "issueEn": "Overheating, loud fans, and thermal throttling",
+    "priceMin": 850,
+    "priceMax": 1400,
+    "durationTr": "60 dakika",
+    "durationEn": "60 minutes",
+    "introTr": "Oyun veya render sırasında 95°C'yi gören laptoplar için PTM7950 / yüksek iletkenlikli termal macun ve detaylı fan blok temizliği.",
+    "introEn": "Running at 95°C under load? We clear dust-clogged heatsinks and apply high-conductivity thermal compound for cooler, quieter performance.",
+    "faqTr": [
+      { "q": "Sıcaklık ne kadar düşer?", "a": "Genelde yük altında 10°C ile 20°C arası net düşüş gözlemlenir." },
+      { "q": "Sıvı metal uygulaması yapıyor musunuz?", "a": "Fabrikasyon sıvı metal kullanan Asus ROG gibi cihazlarda özel bakım yapıyoruz." }
+    ],
+    "faqEn": [
+      { "q": "How much cooler will it run?", "a": "Typically 10°C to 20°C lower under sustained load." },
+      { "q": "Do you handle factory liquid metal laptops?", "a": "Yes, we safely service liquid-metal cooled Asus ROG and similar laptops." }
+    ]
+  },
+  {
+    "id": "laptop-motherboard-repair",
+    "category": "laptop",
+    "brand": "Dell / HP / Apple",
+    "device": "Laptop Anakart",
+    "slugTr": "laptop-anakart-tamiri",
+    "slugEn": "laptop-motherboard-repair",
+    "titleTr": "Laptop Anakart Mikro-Lehimleme",
+    "titleEn": "Laptop Motherboard Micro-Soldering",
+    "issueTr": "Hiç açılmama, şarj almama veya kısa devre",
+    "issueEn": "No power, dead charging rail, or short circuit",
+    "priceMin": 2200,
+    "priceMax": 4800,
+    "durationTr": "1–3 iş günü",
+    "durationEn": "1–3 business days",
+    "introTr": "Yetkili servislerin 'komple anakart değişecek' dediği arızalarda, mikroskop altında yanmış MOSFET, entegre ve güç hatlarını onarıyoruz.",
+    "introEn": "When others quote a full motherboard swap, we trace short circuits under a microscope and replace only the failed ICs or MOSFETs.",
+    "faqTr": [
+      { "q": "Tamir olmazsa ücret öder miyim?", "a": "Hayır. Onarılamayan cihazlardan arıza tespit ücreti almıyoruz." },
+      { "q": "Diskimdeki dosyalar korunur mu?", "a": "Evet, SSD'nize dokunulmaz." }
+    ],
+    "faqEn": [
+      { "q": "Do I pay if it can't be fixed?", "a": "No. No fix, no diagnostic fee." },
+      { "q": "Are my files safe?", "a": "Yes, your SSD remains untouched." }
+    ]
+  },
+  {
+    "id": "bosch-washing-machine",
+    "category": "appliance",
+    "brand": "Bosch",
+    "device": "Çamaşır Makinesi",
+    "slugTr": "bosch-camasir-makinesi-tamiri",
+    "slugEn": "bosch-washing-machine-repair",
+    "titleTr": "Bosch Çamaşır Makinesi Tamiri",
+    "titleEn": "Bosch Washing Machine Repair",
+    "issueTr": "Su boşaltmama, sıkma yapmama veya E18/F21 hatası",
+    "issueEn": "Not draining, won't spin, or E18/F21 error",
+    "priceMin": 900,
+    "priceMax": 2400,
+    "durationTr": "Aynı gün yerinde",
+    "durationEn": "Same-day on-site",
+    "introTr": "Bosch çamaşır makineniz su boşaltmıyor, kazan dönmüyor ya da hata kodu veriyorsa {DISTRICT} içinde aynı gün evinize gelip yerinde onarıyoruz.",
+    "introEn": "Bosch washer stuck mid-cycle or showing E18? We come to your home in {DISTRICT} the same day for on-site diagnosis and repair.",
+    "faqTr": [
+      { "q": "Makineyi atölyeye götürmeniz gerekir mi?", "a": "Vakaların %90'ında pompa, kömür, rezistans ve kart arızalarını evde çözüyoruz." },
+      { "q": "Servis ücreti ne zaman alınır?", "a": "Onarımı onaylarsanız ekstra tespit ücreti alınmaz." }
+    ],
+    "faqEn": [
+      { "q": "Do you need to haul the machine away?", "a": "In 90% of cases—pumps, brushes, heaters, boards—we fix it right in your home." },
+      { "q": "How does the call-out fee work?", "a": "Diagnostic fee is waived when you proceed with the repair." }
+    ]
+  },
+  {
+    "id": "arcelik-fridge-cooling",
+    "category": "appliance",
+    "brand": "Arçelik / Beko",
+    "device": "Buzdolabı",
+    "slugTr": "arcelik-buzdolabi-sogutmama-tamiri",
+    "slugEn": "arcelik-fridge-not-cooling-repair",
+    "titleTr": "Arçelik Buzdolabı Soğutmama Tamiri",
+    "titleEn": "Arçelik Fridge Not Cooling Repair",
+    "issueTr": "Alt bölme soğutmuyor, karlanma veya sesli çalışma",
+    "issueEn": "Fresh food section warm, frost buildup, or loud fan",
+    "priceMin": 1100,
+    "priceMax": 2800,
+    "durationTr": "Aynı gün yerinde",
+    "durationEn": "Same-day on-site",
+    "introTr": "Buzluğunuz donduruyor ama alt taraf ılık mı? No-Frost sensör, fan motoru veya gaz devresi arızasını yiyecekleriniz bozulmadan hızla çözüyoruz.",
+    "introEn": "Freezer cold but fridge warm? We fix No-Frost sensors, evaporator fans, and defrost heaters before your groceries spoil.",
+    "faqTr": [
+      { "q": "Ne kadar hızlı gelebilirsiniz?", "a": "Buzdolabı arızalarına öncelik veriyoruz; çoğu zaman 2–4 saat içinde adresteyiz." },
+      { "q": "Değişen parça garantili mi?", "a": "Evet, {WARRANTY_DAYS} gün parça ve işçilik garantisi veriyoruz." }
+    ],
+    "faqEn": [
+      { "q": "How fast can you arrive?", "a": "Fridge calls get priority dispatch—usually at your door within 2–4 hours." },
+      { "q": "Are replacement parts covered?", "a": "Yes, backed by our {WARRANTY_DAYS}-day parts and labor warranty." }
+    ]
+  },
+  {
+    "id": "siemens-dishwasher-drain",
+    "category": "appliance",
+    "brand": "Siemens",
+    "device": "Bulaşık Makinesi",
+    "slugTr": "siemens-bulasik-makinesi-tamiri",
+    "slugEn": "siemens-dishwasher-repair",
+    "titleTr": "Siemens Bulaşık Makinesi Tamiri",
+    "titleEn": "Siemens Dishwasher Repair",
+    "issueTr": "E15 su kaçağı uyarısı, ısıtmama veya kirli yıkama",
+    "issueEn": "E15 leak error, cold wash, or poor cleaning",
+    "priceMin": 950,
+    "priceMax": 2500,
+    "durationTr": "Aynı gün yerinde",
+    "durationEn": "Same-day on-site",
+    "introTr": "Siemens bulaşık makinesinde sık görülen E15 alt taban su kaçağı, ısıtıcı pompa ve tahliye sorunlarını kalıcı conta ve parça değişimiyle çözüyoruz.",
+    "introEn": "Fixing classic Siemens E15 base-pan leak alerts, circulation heaters, and drain pumps with durable OEM seals.",
+    "faqTr": [
+      { "q": "E15 hatası tekrarlar mı?", "a": "Sadece suyu kurulayıp bırakmıyoruz; sızdıran contayı veya hortumu değiştirerek kalıcı çözüyoruz." },
+      { "q": "Hafta sonu servisiniz var mı?", "a": "Cumartesi günleri tam gün hizmet veriyoruz." }
+    ],
+    "faqEn": [
+      { "q": "Will the E15 error come back?", "a": "We don't just dry the tray—we replace the leaking sump gasket or hose permanently." },
+      { "q": "Do you work Saturdays?", "a": "Yes, full service hours Monday through Saturday." }
+    ]
+  },
+  {
+    "id": "combi-boiler-maintenance",
+    "category": "appliance",
+    "brand": "Vaillant / Demirdöküm / ECA",
+    "device": "Kombi",
+    "slugTr": "kombi-bakimi-ve-tamiri",
+    "slugEn": "combi-boiler-repair-maintenance",
+    "titleTr": "Kombi Bakımı ve Arıza Onarımı",
+    "titleEn": "Combi Boiler Repair & Maintenance",
+    "issueTr": "Sıcak su vermeme, basınç düşmesi veya F28/F22 hatası",
+    "issueEn": "No hot water, pressure drop, or ignition error",
+    "priceMin": 800,
+    "priceMax": 2100,
+    "durationTr": "Aynı gün yerinde",
+    "durationEn": "Same-day on-site",
+    "introTr": "Duşta aniden soğuyan su ya da ısınmayan petekler için üç yollu vana, genleşme tankı, plaka eşanjör ve elektronik kart onarımı.",
+    "introEn": "Sudden cold showers or lukewarm radiators? We service three-way valves, expansion vessels, heat exchangers, and control PCBs.",
+    "faqTr": [
+      { "q": "Yıllık kombi bakımında neler yapılıyor?", "a": "Yanma odası temizliği, genleşme tankı hava ayarı, filtre temizliği ve gaz sızdırmazlık kontrolü." },
+      { "q": "Kışın acil servisiniz var mı?", "a": "Evet, ısıtma arızalarında aynı gün randevu oluşturuyoruz." }
+    ],
+    "faqEn": [
+      { "q": "What's included in annual boiler service?", "a": "Burner cleaning, expansion vessel pressurizing, filter flush, and gas safety checks." },
+      { "q": "Do you offer same-day winter callouts?", "a": "Yes, heating failures get same-day dispatch." }
+    ]
+  }
+]

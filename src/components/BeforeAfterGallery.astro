@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import beforeAfterPhone from '../assets/images/before-after-phone.jpg';
+import laptopRepair from '../assets/images/laptop-repair.jpg';
+import applianceRepair from '../assets/images/appliance-repair.jpg';
+import { getTranslations, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+
+const cases = [
+  {
+    img: beforeAfterPhone,
+    titleTr: 'iPhone 14 Pro — Parçalanmış OLED',
+    titleEn: 'iPhone 14 Pro — Shattered OLED',
+    beforeTr: 'Görüntü yok, dokunmatik ölü',
+    beforeEn: 'Black screen, dead touch',
+    afterTr: 'Orijinal kalibrasyon + True Tone aktif',
+    afterEn: 'OEM calibration + True Tone restored',
+    timeTr: '45 dk',
+    timeEn: '45 mins',
+  },
+  {
+    img: laptopRepair,
+    titleTr: 'MacBook Air M1 — Sıvı Teması',
+    titleEn: 'MacBook Air M1 — Coffee Spill',
+    beforeTr: 'Kısa devre, hiç açılmıyor',
+    beforeEn: 'Shorted power rail, no boot',
+    afterTr: 'Ultrasonik temizlik + IC değişimi',
+    afterEn: 'Ultrasonic clean + Power IC swap',
+    timeTr: '1 gün',
+    timeEn: '1 day',
+  },
+  {
+    img: applianceRepair,
+    titleTr: 'Bosch Çamaşır Makinesi — E18',
+    titleEn: 'Bosch Washer — E18 Drain Fault',
+    beforeTr: 'Kazan su dolu, kapak kilitli',
+    beforeEn: 'Drum full of water, door locked',
+    afterTr: 'Yeni tahliye pompası, evde çözüm',
+    afterEn: 'New drain pump, fixed on-site',
+    timeTr: '50 dk',
+    timeEn: '50 mins',
+  },
+];
+---
+
+<section class="section-pad bg-white border-y border-[var(--border-subtle)]">
+  <div class="container-editorial space-y-6 md:space-y-8">
+    <div class="max-w-2xl space-y-2.5 reveal-up">
+      <PillLabel text={t.beforeAfter.pill} />
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+        {t.beforeAfter.headline}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {cases.map((c) => (
+        <article class="bg-white border border-[var(--border-subtle)] rounded-3xl overflow-hidden flex flex-col reveal-up">
+          <div class="aspect-[4/3] overflow-hidden bg-[var(--bg-dark)]">
+            <Image
+              src={c.img}
+              alt={locale === 'tr' ? c.titleTr : c.titleEn}
+              widths={[400, 720]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              class="w-full h-full object-cover"
+            />
+          </div>
+          <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+            <h3 class="font-display font-bold text-xl">{locale === 'tr' ? c.titleTr : c.titleEn}</h3>
+            <div class="space-y-2 text-xs">
+              <div class="flex items-start justify-between gap-2 bg-red-50 text-red-900 rounded-xl px-3 py-2">
+                <span class="font-bold uppercase">{t.beforeAfter.before}</span>
+                <span class="text-right">{locale === 'tr' ? c.beforeTr : c.beforeEn}</span>
+              </div>
+              <div class="flex items-start justify-between gap-2 bg-emerald-50 text-emerald-900 rounded-xl px-3 py-2">
+                <span class="font-bold uppercase">{t.beforeAfter.after}</span>
+                <span class="text-right">{locale === 'tr' ? c.afterTr : c.afterEn}</span>
+              </div>
+            </div>
+            <p class="text-xs font-semibold text-[var(--text-muted)]">
+              {t.beforeAfter.duration}: <span class="text-[var(--text-primary)]">{locale === 'tr' ? c.timeTr : c.timeEn}</span>
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

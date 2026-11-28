@@ -1,0 +1,85 @@
+---
+import { siteConfig } from '../site.config';
+import { getTranslations, type Locale } from '../i18n/utils';
+import PillLabel from './PillLabel.astro';
+
+export interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslations(locale);
+const hours = locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN;
+const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteConfig.GEO.LNG}&z=15&output=embed`;
+---
+
+<section class="section-pad bg-white border-t border-[var(--border-subtle)]">
+  <div class="container-editorial">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-5 space-y-4 reveal-up">
+        <PillLabel text={t.location.pill} />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.08]">
+          {t.location.headline}
+        </h2>
+
+        <dl class="space-y-4 text-sm">
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">{t.location.addressLabel}</dt>
+            <dd class="font-semibold text-base mt-0.5">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">{t.location.hoursLabel}</dt>
+            <dd class="font-semibold text-base mt-0.5">{hours}</dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">{t.location.phoneLabel}</dt>
+            <dd class="mt-0.5">
+              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-xl text-[#C2410C] hover:underline">
+                {siteConfig.PHONE_DISPLAY}
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <a
+          href={siteConfig.GOOGLE_MAPS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-6 py-3 hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors"
+        >
+          {t.location.openMaps} ↗
+        </a>
+      </div>
+
+      <!-- Click-to-load Map (0KB third-party JS/iframe until clicked) -->
+      <div class="lg:col-span-7 reveal-up">
+        <div
+          id="map-placeholder"
+          data-map-src={mapEmbedSrc}
+          class="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-8 md:p-10 aspect-[16/10] flex flex-col items-center justify-center text-center gap-4"
+        >
+          <p class="font-display font-bold text-xl">{siteConfig.DISTRICT}, {siteConfig.CITY}</p>
+          <p class="text-xs text-[var(--text-muted)] max-w-sm">{t.location.mapPrivacyNote}</p>
+          <button
+            type="button"
+            id="load-map-btn"
+            class="min-h-[48px] px-6 py-3 rounded-full bg-[var(--bg-dark)] text-white text-sm font-semibold hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors cursor-pointer"
+          >
+            {t.location.loadMap}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  document.getElementById('load-map-btn')?.addEventListener('click', function () {
+    const container = document.getElementById('map-placeholder');
+    if (!container) return;
+    const src = container.getAttribute('data-map-src');
+    container.innerHTML = `<iframe src="${src}" title="Location Map" class="w-full h-full rounded-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    container.classList.remove('p-8', 'md:p-12', 'items-center', 'justify-center');
+    container.classList.add('overflow-hidden', 'p-0');
+  });
+</script>
