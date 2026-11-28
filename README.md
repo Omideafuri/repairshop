@@ -36,6 +36,20 @@ Update `SHOP_NAME`, `PHONE`, `WHATSAPP_NUMBER` (format: `905XXXXXXXXX` without `
 2. Use `t.<section>.<key>` inside Astro components or pass `t` to React islands.
 3. For dynamic placeholders (like `{DISTRICT}` or `{WARRANTY_DAYS}`), wrap the string with `tFormat(...)` from `src/i18n/utils.ts`.
 
+## Deploying to Vercel
+
+1. Import `https://github.com/Omideafuri/repairshop` in [Vercel](https://vercel.com/new).
+2. `vercel.json` is preconfigured with:
+   - **Framework Preset**: `Astro`
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+3. Add Environment Variables in **Project Settings → Environment Variables** for `/api/contact` ([api/contact.ts](api/contact.ts)):
+   - `RESEND_API_KEY`
+   - `SHOP_EMAIL`
+   - `FROM_EMAIL` (verified sender domain in Resend)
+   - `TURNSTILE_SECRET_KEY` (matching `TURNSTILE_SITE_KEY` in `src/site.config.ts`)
+4. Update `SITE_URL` in `src/site.config.ts` and `public/robots.txt` to your production Vercel domain.
+
 ## Deploying to Cloudflare Pages
 
 1. Push the repository to GitHub/GitLab.
