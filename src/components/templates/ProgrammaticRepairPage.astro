@@ -108,7 +108,7 @@ const faqSchema = {
           <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
             {locale === 'tr' ? 'Fiyat Aralığı' : 'Price Range'}
           </span>
-          <p class="font-display font-extrabold text-2xl text-[#C2410C] mt-1">
+          <p class="font-display font-extrabold text-2xl text-[#1D5FD6] tabular-nums mt-1">
             {formatTL(repair.priceMin)} – {formatTL(repair.priceMax)}
           </p>
         </div>
@@ -138,7 +138,7 @@ const faqSchema = {
           target="_blank"
           rel="noopener noreferrer"
           data-track="whatsapp_click_programmatic"
-          class="min-h-[52px] inline-flex items-center rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-sm px-7 py-3.5"
+          class="min-h-[52px] inline-flex items-center rounded-full bg-[#0F172A] hover:bg-[#1D5FD6] text-white font-semibold text-sm px-7 py-3.5 transition-colors"
         >
           {t.cta.whatsapp}
         </a>

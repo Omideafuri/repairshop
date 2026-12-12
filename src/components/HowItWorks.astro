@@ -22,7 +22,7 @@ const t = getTranslations(locale);
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {t.steps.items.map((step) => (
         <div class="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] p-6 space-y-4 reveal-up">
-          <span class="inline-flex w-10 h-10 rounded-full bg-[var(--bg-dark)] text-[var(--accent)] font-display font-extrabold text-sm items-center justify-center">
+          <span class="inline-flex w-10 h-10 rounded-full bg-[#F4F7FA] border border-slate-900/8 text-[#1D5FD6] font-mono font-bold text-sm items-center justify-center tabular-nums">
             {step.num}
           </span>
           <h3 class="font-display font-bold text-xl">{step.title}</h3>

@@ -42,11 +42,11 @@ const posts = (await getCollection('blog'))
                   <span>{post.data.readTime}</span>
                 </div>
                 <h2 class="font-display font-bold text-xl leading-snug">
-                  <a href={href} class="hover:text-[#C2410C]">{post.data.title}</a>
+                  <a href={href} class="hover:text-[#1D5FD6] transition-colors">{post.data.title}</a>
                 </h2>
                 <p class="text-sm text-[var(--text-muted)]">{post.data.description}</p>
               </div>
-              <a href={href} class="text-xs font-bold underline underline-offset-4 hover:text-[#C2410C]">
+              <a href={href} class="text-xs font-bold underline underline-offset-4 hover:text-[#1D5FD6] transition-colors">
                 {locale === 'tr' ? 'Yazıyı Oku →' : 'Read Guide →'}
               </a>
             </article>

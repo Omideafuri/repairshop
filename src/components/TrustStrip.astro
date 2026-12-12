@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../site.config';
+import { siteConfig } from '../config/site';
 import { getTranslations, type Locale } from '../i18n/utils';
 
 export interface Props {
@@ -10,34 +10,34 @@ const { locale } = Astro.props;
 const t = getTranslations(locale);
 ---
 
-<section class="border-y border-[var(--border-subtle)] bg-white/70">
+<section class="bg-white border-y border-slate-900/8">
   <div class="container-editorial py-8">
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
       <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
-          ★ {siteConfig.RATING}
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
+          <span class="text-[#1D5FD6]">★</span> {siteConfig.RATING}
         </p>
-        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">
+        <p class="text-xs md:text-sm text-[#475569] font-medium">
           {t.trust.ratingLabel} ({siteConfig.REVIEW_COUNT}+ {t.trust.reviewsSuffix})
         </p>
       </div>
       <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
           {siteConfig.YEARS_IN_BUSINESS}+
         </p>
-        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.yearsLabel}</p>
+        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.yearsLabel}</p>
       </div>
       <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[var(--text-primary)]">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
           {siteConfig.DEVICES_REPAIRED}
         </p>
-        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.repairedLabel}</p>
+        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.repairedLabel}</p>
       </div>
       <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#1554D1]">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#1D5FD6] tabular-nums">
           {siteConfig.WARRANTY_DAYS} {t.trust.days}
         </p>
-        <p class="text-xs md:text-sm text-[var(--text-muted)] font-medium">{t.trust.warrantyLabel}</p>
+        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.warrantyLabel}</p>
       </div>
     </div>
   </div>

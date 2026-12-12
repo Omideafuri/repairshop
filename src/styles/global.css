@@ -3,28 +3,29 @@
 @theme {
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --color-bg-warm: #F4F7FC;
+  --color-bg-warm: #F4F7FA;
   --color-surface: #FFFFFF;
-  --color-dark: #101D35;
-  --color-ink: #152238;
-  --color-ink-muted: #64748B;
-  --color-accent: #246BFD;
-  --color-accent-hover: #1554D1;
-  --color-accent-accessible: #1554D1;
-  --color-whatsapp: #25D366;
-  --color-whatsapp-dark: #15803D;
+  --color-dark: #0F172A;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-accent: #1D5FD6;
+  --color-accent-hover: #174EB5;
+  --color-accent-accessible: #1D5FD6;
+  --color-whatsapp: #059669;
+  --color-whatsapp-dark: #047857;
 }
 
 :root {
-  --bg-primary: #F4F7FC;
+  --bg-primary: #F4F7FA;
   --bg-surface: #FFFFFF;
-  --bg-dark: #101D35;
-  --text-primary: #152238;
-  --text-muted: #64748B;
-  --border-subtle: rgba(16, 29, 53, 0.1);
-  --accent: #246BFD;
-  --accent-hover: #1554D1;
-  --whatsapp: #25D366;
+  --bg-dark: #0F172A;
+  --text-primary: #0F172A;
+  --text-muted: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --accent: #1D5FD6;
+  --accent-hover: #174EB5;
+  --whatsapp: #059669;
+  --whatsapp-dark: #047857;
   --radius-card: 1.25rem;
   --radius-pill: 9999px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,27 +97,6 @@
       padding-inline: 2rem;
     }
   }
-}
-
-/* Marquee animation (transform only, GPU-friendly) */
-@keyframes marquee-scroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marquee-scroll 28s linear infinite;
-}
-
-.marquee-track:hover {
-  animation-play-state: paused;
 }
 
 /* Reveal animations using IntersectionObserver */

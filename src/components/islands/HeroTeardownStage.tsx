@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-export interface TeardownPinData {
+export interface TeardownPin {
   id: string;
   title: string;
   detail: string;
 }
 
 export interface HeroTeardownStageProps {
-  pins: TeardownPinData[];
+  pins: TeardownPin[];
   alt: string;
-  mode: 'desktop' | 'mobile';
 }
 
 const PIN_COORDS: Record<string, { left: string; top: string; cardPos: string }> = {
@@ -30,42 +29,41 @@ const PIN_COORDS: Record<string, { left: string; top: string; cardPos: string }>
   },
 };
 
-export default function HeroTeardownStage({ pins, alt, mode }: HeroTeardownStageProps) {
+export default function HeroTeardownStage({ pins, alt }: HeroTeardownStageProps) {
   const [activeIdx, setActiveIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Auto-cycle every 4000ms while idle
   useEffect(() => {
-    if (paused || pins.length <= 1) return;
+    if (paused || pins.length === 0) return;
     const timer = window.setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % pins.length);
     }, 4000);
     return () => window.clearInterval(timer);
   }, [paused, pins.length]);
 
-  // Subtle GPU-accelerated desktop mouse micro-parallax (max 4px), disabled on touch & reduced motion
   useEffect(() => {
-    if (mode !== 'desktop') return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const coarse = window.matchMedia('(pointer: coarse)').matches;
-    if (reduced || coarse) return;
+    if (typeof window === 'undefined') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+    const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
+    if (prefersReduced || isTouch || !isDesktop) return;
 
-    const onMove = (e: MouseEvent) => {
+    const handleMove = (e: MouseEvent) => {
       if (!stageRef.current) return;
-      const nx = (e.clientX / window.innerWidth - 0.5) * 2; // -1 to 1
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
       const ny = (e.clientY / window.innerHeight - 0.5) * 2;
       const tx = (-nx * 4).toFixed(2);
       const ty = (-ny * 3).toFixed(2);
       stageRef.current.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1.01)`;
     };
 
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [mode]);
+    window.addEventListener('mousemove', handleMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMove);
+  }, []);
 
   const pinElements = pins.map((pin, idx) => {
-    const coord = PIN_COORDS[pin.id] || { left: '60%', top: '50%', cardPos: 'bottom-full left-1/2 -translate-x-1/2 mb-3' };
+    const coord = PIN_COORDS[pin.id] || PIN_COORDS.camera;
     const isActive = idx === activeIdx;
 
     return (
@@ -112,50 +110,34 @@ export default function HeroTeardownStage({ pins, alt, mode }: HeroTeardownStage
             className={`absolute ${coord.cardPos} z-30 bg-white/95 backdrop-blur-md border border-white/80 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.28)] rounded-xl px-3.5 py-2.5 min-w-[195px] pointer-events-none transition-all duration-300`}
           >
             <p className="text-xs font-bold text-[#0F172A] leading-tight">{pin.title}</p>
-            <p className="text-[11px] font-medium text-slate-600 mt-0.5 leading-snug">{pin.detail}</p>
+            <p className="text-[11px] font-medium text-[#475569] mt-0.5 leading-snug">{pin.detail}</p>
           </div>
         )}
       </div>
     );
   });
 
-  if (mode === 'mobile') {
-    return (
-      <div className="relative w-full overflow-hidden rounded-2xl border border-slate-900/10 shadow-sm bg-[#124B8A]">
-        {/* Inner 16:9 wrapper shifted left so the cobalt repair mat (x=45%..100%) fills 100% of mobile width while keeping % pins locked */}
-        <div className="relative w-[182%] max-w-none -ml-[82%] aspect-[16/9]">
-          <img
-            src="/images/hero-teardown-studio.jpg"
-            alt={alt}
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover"
-          />
-          {pinElements}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div
-      ref={stageRef}
-      className="relative h-full aspect-[16/9] ml-auto transition-transform duration-200 ease-out will-change-transform scale-[1.01]"
-    >
-      <img
-        src="/images/hero-teardown-studio.jpg"
-        alt={alt}
-        loading="eager"
-        decoding="async"
-        fetchPriority="high"
-        className="w-full h-full object-cover"
-      />
-      {/* Left-edge seamless feather into #EFF3F6 studio background */}
+    <div className="relative w-full overflow-hidden rounded-2xl border border-slate-900/10 shadow-sm bg-[#124B8A] lg:rounded-none lg:border-0 lg:shadow-none lg:bg-transparent lg:w-auto lg:h-full lg:overflow-visible">
       <div
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EFF3F6] via-[#EFF3F6]/75 to-transparent pointer-events-none"
-      />
-      {pinElements}
+        ref={stageRef}
+        className="relative w-[182%] max-w-none -ml-[82%] aspect-[16/9] lg:w-auto lg:max-w-none lg:ml-auto lg:h-full lg:transition-transform lg:duration-200 lg:ease-out lg:will-change-transform lg:scale-[1.01]"
+      >
+        <img
+          src="/images/hero-teardown-studio.jpg"
+          alt={alt}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+          className="w-full h-full object-cover"
+        />
+        {/* Desktop left-edge seamless feather into #EFF3F6 studio background */}
+        <div
+          aria-hidden="true"
+          className="hidden lg:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#EFF3F6] via-[#EFF3F6]/75 to-transparent pointer-events-none"
+        />
+        {pinElements}
+      </div>
     </div>
   );
 }

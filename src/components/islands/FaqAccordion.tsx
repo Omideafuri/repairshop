@@ -29,7 +29,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 <span
                   aria-hidden="true"
                   className={`w-8 h-8 rounded-full border border-black/15 flex items-center justify-center shrink-0 text-sm transition-transform duration-200 ${
-                    isOpen ? 'rotate-45 bg-[#0B1220] text-white' : 'bg-white'
+                    isOpen ? 'rotate-45 bg-[#0F172A] text-white' : 'bg-white'
                   }`}
                 >
                   +

@@ -93,6 +93,7 @@
     "pill": "Sık Yapılan İşlemler",
     "headline": "En çok gelen arızalar ve başlangıç fiyatları.",
     "from": "başlayan fiyatlarla",
+    "getQuote": "Teklif Al",
     "whatsappPrefill": "Merhaba, {title} için fiyat ve süre bilgisi almak istiyorum."
   },
   "steps": {
@@ -169,9 +170,9 @@
     "subline": "Cihazınızı kurtarmak için bir mesaj uzağınızdayız."
   },
   "overlay": {
-    "headlineLine1": "bir şey",
+    "headlineLine1": "Bir şey",
     "headlineLine2": "mi bozuldu?",
-    "headlineLine3": "bize yazın.",
+    "headlineLine3": "Bize yazın.",
     "close": "Kapat",
     "directTitle": "Hızlı Kanallar",
     "formTitle": "Veya Formu Doldurun",

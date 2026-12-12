@@ -14,12 +14,12 @@ const waUrl = buildWhatsAppUrl(
 );
 ---
 
-<section class="section-pad bg-[#246BFD] text-white">
+<section class="section-pad bg-white border-t border-slate-900/8">
   <div class="container-editorial text-center max-w-3xl space-y-6 reveal-up">
-    <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98] tracking-tight">
+    <h2 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-[#0F172A]">
       {t.closing.headline}
     </h2>
-    <p class="text-base md:text-lg font-medium text-white/90">
+    <p class="text-base md:text-lg font-medium text-[#475569]">
       {t.closing.subline}
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -28,14 +28,14 @@ const waUrl = buildWhatsAppUrl(
         target="_blank"
         rel="noopener noreferrer"
         data-track="whatsapp_click_closing"
-        class="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-[#101D35] text-white font-bold text-sm md:text-base px-8 py-3.5 hover:bg-white hover:text-[#101D35] transition-colors"
+        class="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-[#0F172A] text-white font-semibold text-sm md:text-base px-8 py-3.5 hover:bg-[#1D5FD6] transition-colors"
       >
         {t.cta.whatsapp}
       </a>
       <button
         type="button"
         data-open-contact
-        class="min-h-[52px] inline-flex items-center gap-2 rounded-full bg-white text-[#101D35] font-bold text-sm md:text-base px-8 py-3.5 hover:bg-[#101D35] hover:text-white transition-colors cursor-pointer"
+        class="min-h-[52px] inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white text-[#0F172A] font-semibold text-sm md:text-base px-8 py-3.5 hover:border-[#0F172A] transition-colors cursor-pointer"
       >
         {t.cta.letsTalk}
       </button>

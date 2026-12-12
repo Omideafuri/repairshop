@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../site.config';
+import { siteConfig } from '../config/site';
 import { getTranslations, type Locale } from '../i18n/utils';
 import PillLabel from './PillLabel.astro';
 
@@ -34,7 +34,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteC
           <div>
             <dt class="text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">{t.location.phoneLabel}</dt>
             <dd class="mt-0.5">
-              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-xl text-[#1554D1] hover:underline">
+              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-xl text-[#1D5FD6] hover:underline tabular-nums">
                 {siteConfig.PHONE_DISPLAY}
               </a>
             </dd>

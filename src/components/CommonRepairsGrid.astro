@@ -1,6 +1,6 @@
 ---
-import repairsData from '../data/repairs.json';
-import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../i18n/utils';
+import { getFeaturedRepairs } from '../data/pricing';
+import { formatTL, getTranslations, type Locale } from '../i18n/utils';
 import PillLabel from './PillLabel.astro';
 
 export interface Props {
@@ -9,14 +9,14 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const featured = repairsData.slice(0, 6);
+const featured = getFeaturedRepairs();
 ---
 
-<section class="section-pad">
+<section class="section-pad bg-[#F4F7FA]">
   <div class="container-editorial space-y-6 md:space-y-8">
     <div class="max-w-2xl space-y-2.5 reveal-up">
       <PillLabel text={t.commonRepairs.pill} />
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
         {t.commonRepairs.headline}
       </h2>
     </div>
@@ -27,37 +27,37 @@ const featured = repairsData.slice(0, 6);
         const issue = locale === 'tr' ? item.issueTr : item.issueEn;
         const duration = locale === 'tr' ? item.durationTr : item.durationEn;
         const detailHref = locale === 'tr' ? `/tamir/${item.slugTr}` : `/en/repair/${item.slugEn}`;
-        const waHref = buildWhatsAppUrl(tFormat(t.commonRepairs.whatsappPrefill, { title }));
         return (
-          <article class="bg-white border border-[var(--border-subtle)] rounded-3xl p-6 flex flex-col justify-between gap-6 hover:-translate-y-1 hover:shadow-md transition-all duration-300 reveal-up">
+          <article class="bg-white border border-slate-900/8 hover:border-[#1D5FD6]/40 rounded-3xl p-6 flex flex-col justify-between gap-6 transition-colors duration-200 reveal-up">
             <div class="space-y-3">
-              <div class="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)]">
+              <div class="flex items-center justify-between text-xs font-semibold text-[#475569]">
                 <span class="uppercase tracking-wider">{item.brand}</span>
-                <span class="px-2.5 py-1 rounded-full bg-[var(--bg-primary)] text-[var(--text-primary)]">{duration}</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#F4F7FA] border border-slate-900/8 text-[#0F172A] tabular-nums">{duration}</span>
               </div>
-              <h3 class="font-display font-bold text-xl leading-snug">
-                <a href={detailHref} class="hover:text-[#1554D1] transition-colors">{title}</a>
+              <h3 class="font-display font-bold text-xl leading-snug text-[#0F172A]">
+                <a href={detailHref} class="hover:text-[#1D5FD6] transition-colors">{title}</a>
               </h3>
-              <p class="text-sm text-[var(--text-muted)]">{issue}</p>
+              <p class="text-sm text-[#475569]">{issue}</p>
             </div>
 
-            <div class="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between gap-3">
+            <div class="pt-4 border-t border-slate-900/8 flex items-end justify-between gap-3">
               <div>
-                <span class="block text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                <span class="block text-[11px] uppercase tracking-wider text-[#475569]">
                   {t.commonRepairs.from}
                 </span>
-                <span class="font-display font-extrabold text-xl text-[var(--text-primary)]">
+                <span class="font-display font-extrabold text-xl text-[#0F172A] tabular-nums">
                   {formatTL(item.priceMin)}
                 </span>
               </div>
               <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="whatsapp_click_repair_card"
-                class="min-h-[48px] inline-flex items-center justify-center rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-xs px-4 py-2.5 hover:brightness-105 transition"
+                href="#price-estimator"
+                data-estimator-select
+                data-category={item.category}
+                data-issue-id={item.estimatorIssueId}
+                class="inline-flex items-center gap-1 text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] transition-colors py-1"
               >
-                {t.cta.whatsapp}
+                <span>{t.commonRepairs.getQuote}</span>
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
@@ -66,3 +66,20 @@ const featured = repairsData.slice(0, 6);
     </div>
   </div>
 </section>
+
+<script is:inline>
+  document.querySelectorAll('[data-estimator-select]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.getElementById('price-estimator');
+      const category = link.getAttribute('data-category');
+      const issueId = link.getAttribute('data-issue-id');
+      if (category) {
+        window.dispatchEvent(new CustomEvent('select-estimator-repair', { detail: { category, issueId } }));
+      }
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>

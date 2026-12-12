@@ -93,6 +93,7 @@
     "pill": "Common Repairs",
     "headline": "Most frequent fixes and starting prices.",
     "from": "starting from",
+    "getQuote": "Get Quote",
     "whatsappPrefill": "Hi, I'd like a quote and turnaround time for {title}."
   },
   "steps": {
@@ -169,9 +170,9 @@
     "subline": "Your device is one quick message away from working again."
   },
   "overlay": {
-    "headlineLine1": "something",
+    "headlineLine1": "Something",
     "headlineLine2": "broken?",
-    "headlineLine3": "tell us.",
+    "headlineLine3": "Tell us.",
     "close": "Close",
     "directTitle": "Direct Channels",
     "formTitle": "Or Send a Quick Request",

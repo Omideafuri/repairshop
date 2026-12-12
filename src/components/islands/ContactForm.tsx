@@ -214,7 +214,7 @@ export default function ContactForm({
           name="photo"
           type="file"
           accept="image/*"
-          className={`text-xs ${dark ? 'text-white/75' : 'text-[#52525B]'} file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#F97316] file:text-[#0F0F10] hover:file:bg-[#EA580C]`}
+          className={`text-xs ${dark ? 'text-white/75' : 'text-[#475569]'} file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1D5FD6] file:text-white hover:file:bg-[#174EB5] cursor-pointer`}
         />
       </div>
 
@@ -226,7 +226,7 @@ export default function ContactForm({
           type="checkbox"
           checked={kvkk}
           onChange={(e) => setKvkk(e.target.checked)}
-          className="mt-0.5 h-4 w-4 rounded accent-[#F97316]"
+          className="mt-0.5 h-4 w-4 rounded accent-[#1D5FD6]"
         />
         <span className={dark ? 'text-white/80' : 'text-[#52525B]'}>
           {t.form.kvkk}{' '}
@@ -250,7 +250,7 @@ export default function ContactForm({
             href={waFallbackUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-xs px-4 py-2.5"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1D5FD6] hover:bg-[#174EB5] text-white font-semibold text-xs px-4 py-2.5 transition-colors"
           >
             {t.cta.whatsapp}
           </a>
@@ -260,7 +260,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full min-h-[48px] rounded-full bg-[#246BFD] hover:bg-[#1554D1] text-white font-bold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
+        className="w-full min-h-[48px] rounded-full bg-[#1D5FD6] hover:bg-[#174EB5] text-white font-semibold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
       >
         {status === 'submitting' ? t.form.submitting : t.form.submit}
       </button>

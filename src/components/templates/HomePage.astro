@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../Hero.astro';
 import TrustStrip from '../TrustStrip.astro';
-import Marquee from '../Marquee.astro';
 import AboutCollage from '../AboutCollage.astro';
 import ServicesStack from '../ServicesStack.astro';
 import CommonRepairsGrid from '../CommonRepairsGrid.astro';
@@ -17,7 +16,7 @@ import PriceEstimator from '../islands/PriceEstimator';
 import FaqAccordion from '../islands/FaqAccordion';
 import faqsData from '../../data/faqs.json';
 import reviewsData from '../../data/reviews.json';
-import { siteConfig } from '../../site.config';
+import { siteConfig } from '../../config/site';
 import { getTranslations, tFormat, type Locale } from '../../i18n/utils';
 
 export interface Props {
@@ -84,7 +83,6 @@ const faqSchema = {
 >
   <Hero locale={locale} />
   <TrustStrip locale={locale} />
-  <Marquee locale={locale} />
   <AboutCollage locale={locale} />
   <ServicesStack locale={locale} />
   <CommonRepairsGrid locale={locale} />
@@ -92,18 +90,18 @@ const faqSchema = {
   <BrandsRow locale={locale} />
   <BeforeAfterGallery locale={locale} />
 
-  <!-- Price Estimator Section -->
-  <section class="section-pad bg-[var(--bg-primary)]">
+  <!-- Price Estimator Section (Dark Anchor Block) -->
+  <section id="price-estimator" class="section-pad bg-[#0F172A] text-white">
     <div class="container-editorial space-y-6 md:space-y-8">
       <div class="max-w-2xl space-y-2.5 reveal-up">
-        <PillLabel text={t.estimator.pill} />
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+        <PillLabel text={t.estimator.pill} dark />
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-white">
           {t.estimator.headline}
         </h2>
-        <p class="text-[var(--text-muted)]">{t.estimator.subline}</p>
+        <p class="text-slate-400">{t.estimator.subline}</p>
       </div>
       <PriceEstimator
-        client:visible
+        client:idle
         locale={locale}
         t={{ estimator: t.estimator }}
         whatsappNumber={siteConfig.WHATSAPP_NUMBER}

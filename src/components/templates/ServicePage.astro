@@ -120,7 +120,7 @@ const serviceSchema = {
             target="_blank"
             rel="noopener noreferrer"
             data-track="whatsapp_click_service"
-            class="min-h-[52px] inline-flex items-center rounded-full bg-[#25D366] text-[#0F0F10] font-bold text-sm px-7 py-3.5"
+            class="min-h-[52px] inline-flex items-center rounded-full bg-[#0F172A] hover:bg-[#1D5FD6] text-white font-semibold text-sm px-7 py-3.5 transition-colors"
           >
             {t.cta.whatsapp}
           </a>
@@ -163,11 +163,11 @@ const serviceSchema = {
           return (
             <div class="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-subtle)] p-6 flex items-center justify-between gap-4">
               <div class="space-y-1">
-                <a href={slug} class="font-display font-bold text-xl hover:text-[#C2410C]">{title}</a>
+                <a href={slug} class="font-display font-bold text-xl hover:text-[#1D5FD6] transition-colors">{title}</a>
                 <p class="text-xs text-[var(--text-muted)]">{locale === 'tr' ? item.issueTr : item.issueEn}</p>
               </div>
               <div class="text-right shrink-0">
-                <p class="font-display font-extrabold text-lg text-[#C2410C]">
+                <p class="font-display font-extrabold text-lg text-[#1D5FD6] tabular-nums">
                   {formatTL(item.priceMin)} – {formatTL(item.priceMax)}
                 </p>
                 <p class="text-xs text-[var(--text-muted)]">{locale === 'tr' ? item.durationTr : item.durationEn}</p>
