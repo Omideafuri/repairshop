@@ -10,7 +10,7 @@
     "blog": "Rehber",
     "about": "Hakkımızda",
     "contact": "İletişim",
-    "letsTalk": "Bize Yazın"
+    "getQuote": "Fiyat Al"
   },
   "cta": {
     "whatsapp": "WhatsApp'tan Yaz",
@@ -26,9 +26,8 @@
     "headlineLine1": "Bugün Bozuldu,",
     "headlineLine2": "Bugün Düzeldi.",
     "subline": "Telefon, laptop ve beyaz eşya. Hızlı onarım, net fiyat, gerçek garanti.",
-    "triageOptions": ["Telefon", "Laptop / MacBook", "Beyaz Eşya"],
     "triageCta": "WhatsApp'tan Fiyat Al",
-    "triageMessage": "Merhaba, {device} onarımı için fiyat ve süre bilgisi alabilir miyim?",
+    "whatsappDefault": "Merhaba, cihaz onarımı için fiyat ve süre bilgisi alabilir miyim?",
     "trust1Title": "Ücretsiz",
     "trust1Sub": "Arıza Tespiti",
     "trust2Title": "180 Gün",
@@ -54,16 +53,15 @@
   },
   "marquee": "ÜCRETSİZ ARIZA TESPİTİ • GARANTİ DAHİL • AYNI GÜN TESLİM • ORİJİNAL KALİTE PARÇA",
   "about": {
-    "pill": "Biraz Bizden",
-    "headline": "Tamir işi güven işidir. Biz de işimizi şansa bırakmıyoruz.",
-    "body": "Yıllardır {DISTRICT} ve çevresinde cihazları çöpe gitmekten kurtarıyoruz. Ne gereksiz parça değiştiriyoruz ne de 'yarın gel' deyip oyalıyoruz. Önce ücretsiz bakıyor, net fiyatı söylüyor, onayınızla aynı gün teslim ediyoruz.",
-    "trait1": "Detay takıntılı",
-    "trait2": "Ucuz parçaya alerjik",
-    "trait3": "Sürpriz fatura yok",
-    "moreLink": "Hikayemizi oku"
+    "headline": "Tamir işi güven işidir.",
+    "body": "Yıllardır {DISTRICT} ve çevresinde telefon, laptop ve beyaz eşyaları çöpe gitmekten kurtarıyoruz. Gereksiz parça değişimi yapmıyor, 'yarın gel' deyip oyalamıyoruz.",
+    "trait1": "ESD korumalı tezgahlar",
+    "trait2": "Mikroskop altı anakart işçiliği",
+    "trait3": "Faturada yazan net parça bilgisi",
+    "processLine": "Ücretsiz arıza tespiti → Net fiyat onayı → Aynı gün garantili teslim",
+    "moreLink": "Atölyemizi tanıyın"
   },
   "services": {
-    "pill": "Neleri Tamir Ediyoruz?",
     "headline": "Üç uzmanlık, tek adres.",
     "items": [
       {
@@ -71,27 +69,27 @@
         "titleLine1": "Telefon",
         "titleLine2": "Tamiri",
         "desc": "Kırık ekran, bitik batarya, şarj soketi ve sıvı teması. Çoğu işlem 45 dakikada hazır.",
-        "cta": "Telefon Tamiri Detayları"
+        "cta": "Detayları Gör"
       },
       {
         "slug": "/laptop-tamiri",
         "titleLine1": "Laptop",
         "titleLine2": "Onarımı",
         "desc": "Anakart mikro-lehimleme, SSD/RAM yükseltme, fan bakımı ve ekran değişimi. Verileriniz güvende.",
-        "cta": "Laptop Onarımı Detayları"
+        "cta": "Detayları Gör"
       },
       {
         "slug": "/beyaz-esya-tamiri",
         "titleLine1": "Beyaz Eşya",
         "titleLine2": "Servisi",
         "desc": "Çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi. Aynı gün yerinde arıza tespiti.",
-        "cta": "Beyaz Eşya Detayları"
+        "cta": "Detayları Gör"
       }
     ]
   },
   "commonRepairs": {
-    "pill": "Sık Yapılan İşlemler",
-    "headline": "En çok gelen arızalar ve başlangıç fiyatları.",
+    "headline": "Sık Yapılan İşlemler",
+    "subline": "En çok gelen arızalar ve başlangıç fiyatları.",
     "from": "başlayan fiyatlarla",
     "getQuote": "Teklif Al",
     "whatsappPrefill": "Merhaba, {title} için fiyat ve süre bilgisi almak istiyorum."
@@ -127,15 +125,13 @@
     "headline": "Masamıza en sık konuk olanlar"
   },
   "beforeAfter": {
-    "pill": "Son Yaptıklarımız",
-    "headline": "Laf değil, işçilik konuşur.",
+    "headline": "Son Onarımlarımız",
     "before": "Önce",
     "after": "Sonra",
     "duration": "Süre"
   },
   "estimator": {
-    "pill": "Hızlı Fiyat Hesaplayıcı",
-    "headline": "Tahmini tutarı anında görün.",
+    "headline": "Tahmini Fiyat Hesaplayıcı",
     "subline": "Kesin fiyat ücretsiz arıza tespiti sonrası netleşir, ama sürpriz yaşamamanız için aralığı şimdiden görün.",
     "categoryLabel": "Cihaz Türü",
     "issueLabel": "Sorun Nedir?",
@@ -148,16 +144,14 @@
     "bookWhatsapp": "Bu Fiyatla WhatsApp'tan Randevu Al"
   },
   "reviews": {
-    "pill": "Müşteri Yorumları",
-    "headline": "Bizim hakkımızda ne diyorlar?"
+    "headline": "Müşteri Yorumları"
   },
   "faq": {
-    "pill": "Sık Sorulanlar",
-    "headline": "Aklınızdaki sorulara dürüst cevaplar."
+    "headline": "Sık Sorulan Sorular"
   },
   "location": {
-    "pill": "Bize Ulaşın",
-    "headline": "Çayımız her zaman taze. Arızalı cihazla da bekleriz.",
+    "headline": "Çayımız her zaman taze.",
+    "subline": "Arızalı cihazla da bekleriz. Kadıköy merkezdeki atölyemize doğrudan uğrayabilirsiniz.",
     "addressLabel": "Adres",
     "hoursLabel": "Çalışma Saatleri",
     "phoneLabel": "Telefon",
@@ -181,16 +175,10 @@
   "form": {
     "name": "Adınız Soyadınız",
     "namePlaceholder": "Örn. Ahmet Yılmaz",
-    "phone": "Cep Telefonunuz",
+    "phone": "Telefon / WhatsApp",
     "phonePlaceholder": "05XX XXX XX XX",
-    "email": "E-posta (isteğe bağlı)",
-    "emailPlaceholder": "ornek@eposta.com",
-    "deviceType": "Cihaz Türü",
-    "deviceOptions": ["Telefon", "Laptop / Bilgisayar", "Beyaz Eşya", "Diğer"],
-    "brandModel": "Marka ve Model",
-    "brandModelPlaceholder": "Örn. iPhone 14 Pro / Bosch WGA142X0TR",
-    "problem": "Sorunu Kısaca Anlatın",
-    "problemPlaceholder": "Örn. Ekran çatladı, dokunmatik basmıyor...",
+    "deviceAndProblem": "Cihaz ve Sorun",
+    "deviceAndProblemPlaceholder": "Örn: iPhone 14 ekran kırıldı, dokunmatik çalışmıyor.",
     "photo": "Arıza Fotoğrafı (isteğe bağlı, maks. 4MB)",
     "kvkk": "KVKK Aydınlatma Metni'ni okudum ve iletişim kurulmasını onaylıyorum.",
     "kvkkLinkText": "KVKK Aydınlatma Metni",
@@ -205,8 +193,7 @@
     "kvkkRequired": "Devam etmek için KVKK onayını işaretlemelisiniz."
   },
   "footer": {
-    "handmade": "İstanbul'da kahve ve lehim kokusu eşliğinde özenle yapıldı.",
-    "mascotNote": "Atölyemizin baş teknisyeni: Tornavida Bey",
+    "handmade": "Kadıköy, İstanbul — Bağımsız Teknik Servis.",
     "rights": "Tüm hakları saklıdır.",
     "kvkk": "KVKK Aydınlatma Metni",
     "cookies": "Çerez Politikası"

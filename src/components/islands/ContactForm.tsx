@@ -27,10 +27,7 @@ export default function ContactForm({
 }: ContactFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('');
-  const [deviceType, setDeviceType] = useState(t.form.deviceOptions[0]);
-  const [brandModel, setBrandModel] = useState(prefillDevice);
-  const [problem, setProblem] = useState('');
+  const [deviceAndProblem, setDeviceAndProblem] = useState(prefillDevice);
   const [kvkk, setKvkk] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -38,8 +35,8 @@ export default function ContactForm({
 
   const waFallbackUrl = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     locale === 'tr'
-      ? `Merhaba, ${brandModel || deviceType} cihazım için yazıyorum: ${problem}`
-      : `Hi, I am contacting about my ${brandModel || deviceType}: ${problem}`
+      ? `Merhaba, cihazım için yazıyorum: ${deviceAndProblem}`
+      : `Hi, I am contacting about my device: ${deviceAndProblem}`
   )}`;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -51,7 +48,7 @@ export default function ContactForm({
       return;
     }
 
-    if (!name.trim() || !brandModel.trim() || !problem.trim()) {
+    if (!name.trim() || !deviceAndProblem.trim()) {
       setErrorMsg(t.form.requiredField);
       return;
     }
@@ -92,18 +89,18 @@ export default function ContactForm({
 
   if (status === 'success') {
     return (
-      <div className={`rounded-2xl p-6 border ${dark ? 'bg-white/5 border-white/15 text-white' : 'bg-emerald-50 border-emerald-200 text-[#0F0F10]'}`}>
+      <div className={`rounded-2xl p-6 border ${dark ? 'bg-white/5 border-white/15 text-white' : 'bg-[#F4F7FA] border-slate-900/10 text-[#0F172A]'}`}>
         <h4 className="font-display font-bold text-xl mb-2">{t.form.successTitle}</h4>
-        <p className={`text-sm ${dark ? 'text-white/80' : 'text-[#52525B]'}`}>{t.form.successDesc}</p>
+        <p className={`text-sm ${dark ? 'text-white/80' : 'text-[#475569]'}`}>{t.form.successDesc}</p>
       </div>
     );
   }
 
   const inputBase = dark
-    ? 'w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#246BFD] focus:border-[#246BFD]'
-    : 'w-full rounded-xl bg-white border border-black/15 px-4 py-3 text-sm text-[#152238] placeholder:text-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#246BFD] focus:border-[#246BFD]';
+    ? 'w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5FD6] focus:border-[#1D5FD6]'
+    : 'w-full rounded-xl bg-white border border-slate-900/15 px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5FD6] focus:border-[#1D5FD6]';
 
-  const labelBase = `block text-xs font-semibold mb-1.5 ${dark ? 'text-white/80' : 'text-[#0F0F10]'}`;
+  const labelBase = `block text-xs font-semibold mb-1.5 ${dark ? 'text-white/80' : 'text-[#0F172A]'}`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -148,61 +145,16 @@ export default function ContactForm({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label className={labelBase} htmlFor={`cf-email-${dark ? 'd' : 'l'}`}>{t.form.email}</label>
-          <input
-            id={`cf-email-${dark ? 'd' : 'l'}`}
-            name="email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={t.form.emailPlaceholder}
-            className={inputBase}
-          />
-        </div>
-        <div>
-          <label className={labelBase} htmlFor={`cf-type-${dark ? 'd' : 'l'}`}>{t.form.deviceType}</label>
-          <select
-            id={`cf-type-${dark ? 'd' : 'l'}`}
-            name="deviceType"
-            value={deviceType}
-            onChange={(e) => setDeviceType(e.target.value)}
-            className={inputBase}
-          >
-            {t.form.deviceOptions.map((opt: string) => (
-              <option key={opt} value={opt} className="text-[#0F0F10] bg-white">
-                {opt}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
       <div>
-        <label className={labelBase} htmlFor={`cf-model-${dark ? 'd' : 'l'}`}>{t.form.brandModel} *</label>
-        <input
-          id={`cf-model-${dark ? 'd' : 'l'}`}
-          name="brandModel"
-          type="text"
-          required
-          value={brandModel}
-          onChange={(e) => setBrandModel(e.target.value)}
-          placeholder={t.form.brandModelPlaceholder}
-          className={inputBase}
-        />
-      </div>
-
-      <div>
-        <label className={labelBase} htmlFor={`cf-problem-${dark ? 'd' : 'l'}`}>{t.form.problem} *</label>
+        <label className={labelBase} htmlFor={`cf-problem-${dark ? 'd' : 'l'}`}>{t.form.deviceAndProblem} *</label>
         <textarea
           id={`cf-problem-${dark ? 'd' : 'l'}`}
           name="problem"
-          rows={3}
+          rows={4}
           required
-          value={problem}
-          onChange={(e) => setProblem(e.target.value)}
-          placeholder={t.form.problemPlaceholder}
+          value={deviceAndProblem}
+          onChange={(e) => setDeviceAndProblem(e.target.value)}
+          placeholder={t.form.deviceAndProblemPlaceholder}
           className={inputBase}
         />
       </div>
@@ -228,29 +180,29 @@ export default function ContactForm({
           onChange={(e) => setKvkk(e.target.checked)}
           className="mt-0.5 h-4 w-4 rounded accent-[#1D5FD6]"
         />
-        <span className={dark ? 'text-white/80' : 'text-[#52525B]'}>
+        <span className={dark ? 'text-white/80' : 'text-[#475569]'}>
           {t.form.kvkk}{' '}
-          <a href={kvkkUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold">
+          <a href={kvkkUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0F172A]">
             ({t.form.kvkkLinkText})
           </a>
         </span>
       </label>
 
       {errorMsg && (
-        <p role="alert" className="text-xs font-semibold text-red-400 bg-red-950/30 border border-red-500/30 rounded-xl px-3 py-2">
+        <p role="alert" className="text-xs font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
           {errorMsg}
         </p>
       )}
 
       {status === 'error' && (
-        <div role="alert" className="rounded-xl p-4 bg-red-950/40 border border-red-500/40 text-white space-y-2">
+        <div role="alert" className="rounded-xl p-4 bg-red-50 border border-red-200 text-[#0F172A] space-y-2">
           <p className="font-bold text-sm">{t.form.errorTitle}</p>
-          <p className="text-xs text-white/80">{t.form.errorDesc}</p>
+          <p className="text-xs text-[#475569]">{t.form.errorDesc}</p>
           <a
             href={waFallbackUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1D5FD6] hover:bg-[#174EB5] text-white font-semibold text-xs px-4 py-2.5 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs px-4 py-2.5 transition-colors"
           >
             {t.cta.whatsapp}
           </a>

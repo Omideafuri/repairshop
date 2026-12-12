@@ -4,7 +4,6 @@ import collage1 from '../assets/images/workshop-collage-1.jpg';
 import collage2 from '../assets/images/workshop-collage-2.jpg';
 import phoneRepair from '../assets/images/phone-repair.jpg';
 import { getTranslations, routeMap, tFormat, type Locale } from '../i18n/utils';
-import PillLabel from './PillLabel.astro';
 
 export interface Props {
   locale: Locale;
@@ -19,8 +18,7 @@ const t = getTranslations(locale);
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <!-- Left Copy + 3 Quirky Traits -->
       <div class="lg:col-span-6 space-y-4 reveal-up">
-        <PillLabel text={t.about.pill} />
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
           {t.about.headline}
         </h2>
         <p class="text-[var(--text-muted)] text-base md:text-lg leading-relaxed">
@@ -29,12 +27,16 @@ const t = getTranslations(locale);
 
         <ul class="space-y-2.5 pt-1">
           {[t.about.trait1, t.about.trait2, t.about.trait3].map((trait) => (
-            <li class="flex items-center gap-3 font-display font-bold text-lg text-[var(--text-primary)]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true"></span>
+            <li class="flex items-center gap-3 font-display font-bold text-base sm:text-lg text-[#0F172A]">
+              <span class="w-2 h-2 rounded-full bg-[#1D5FD6] shrink-0" aria-hidden="true"></span>
               {trait}
             </li>
           ))}
         </ul>
+
+        <p class="text-xs sm:text-sm font-medium text-[#475569] border-t border-slate-900/8 pt-4">
+          {t.about.processLine}
+        </p>
 
         <div class="pt-3">
           <a

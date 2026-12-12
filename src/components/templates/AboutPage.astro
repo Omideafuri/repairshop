@@ -2,8 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AboutCollage from '../AboutCollage.astro';
 import TrustStrip from '../TrustStrip.astro';
-import ClosingCTA from '../ClosingCTA.astro';
-import { siteConfig } from '../../site.config';
+import LocationHours from '../LocationHours.astro';
+import { siteConfig } from '../../config/site';
 import { getTranslations, type Locale } from '../../i18n/utils';
 
 export interface Props {
@@ -12,6 +12,7 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const isTr = locale === 'tr';
 ---
 
 <BaseLayout
@@ -19,14 +20,48 @@ const t = getTranslations(locale);
   description={t.about.headline}
   locale={locale}
 >
-  <section class="page-hero-pad pb-0 md:pb-0">
-    <div class="container-editorial max-w-4xl">
-      <h1 class="font-display font-extrabold text-4xl sm:text-6xl leading-[0.98] uppercase-tr">
-        {locale === 'tr' ? 'Biz Kimiz?' : 'About Our Workshop'}
+  <section class="page-hero-pad bg-[#F4F7FA] pb-0 md:pb-0">
+    <div class="container-editorial max-w-4xl space-y-3">
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-[#0F172A]">
+        {isTr ? 'Kadıköy Atölyemiz' : 'Our Kadıköy Workshop'}
       </h1>
+      <p class="text-base sm:text-lg text-[#475569] max-w-2xl">
+        {isTr
+          ? `${siteConfig.YEARS_IN_BUSINESS} yılı aşkın süredir aynı adreste telefon, laptop ve beyaz eşya onarımı yapıyoruz.`
+          : `Over ${siteConfig.YEARS_IN_BUSINESS} years repairing phones, laptops, and home appliances at the same Kadıköy workbench.`}
+      </p>
     </div>
   </section>
+
   <AboutCollage locale={locale} />
+
+  <!-- Transparent Parts & 180-Day Warranty Breakdown -->
+  <section class="section-pad bg-white border-t border-slate-900/8">
+    <div class="container-editorial grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="bg-[#F4F7FA] border border-slate-900/8 rounded-3xl p-7 space-y-3">
+        <h2 class="font-display font-bold text-2xl text-[#0F172A]">
+          {isTr ? 'Orijinal / OEM vs. A+ Kalite Muadil' : 'Original / OEM vs. A+ Grade Replacement'}
+        </h2>
+        <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+          {isTr
+            ? 'Her işlem öncesinde iki seçeneği de açıkça sunuyoruz. Orijinal/OEM parçalar fabrika çıkışı panel ve pil hücrelerini kullanır; A+ muadil parçalar ise bütçe dostu, renk ve dokunmatik testinden geçmiş alternatiflerdir. Hangisinin takıldığı faturanızda net olarak yazar.'
+            : 'Before every job we present both options clearly. Original/OEM parts match factory display and cell specifications, while A+ replacements offer a tested, budget-friendly alternative. The exact grade installed is always stated on your invoice.'}
+        </p>
+      </article>
+
+      <article class="bg-[#F4F7FA] border border-slate-900/8 rounded-3xl p-7 space-y-3">
+        <h2 class="font-display font-bold text-2xl text-[#0F172A]">
+          {isTr ? `${siteConfig.WARRANTY_DAYS} Gün Parça & İşçilik Garantisi` : `${siteConfig.WARRANTY_DAYS}-Day Parts & Labor Warranty`}
+        </h2>
+        <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+          {isTr
+            ? `Değiştirdiğimiz parça ve yaptığımız işçilik ${siteConfig.WARRANTY_DAYS} gün boyunca garanti altındadır. Aynı arıza tekrarlarsa ek ücret almadan onarıyoruz. Garanti dışı kalan tek durum fiziksel kırılma ve yeni sıvı temasıdır — malum, yer çekimine karşı garantimiz yok.`
+            : `Every replacement part and repair is covered for ${siteConfig.WARRANTY_DAYS} days. If the same fault returns, we fix it at zero extra cost. Only fresh drops or new liquid spills fall outside coverage — we still can't warranty against gravity.`}
+        </p>
+      </article>
+    </div>
+  </section>
+
   <TrustStrip locale={locale} />
-  <ClosingCTA locale={locale} />
+  <LocationHours locale={locale} />
 </BaseLayout>

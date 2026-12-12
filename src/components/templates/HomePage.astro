@@ -5,13 +5,10 @@ import TrustStrip from '../TrustStrip.astro';
 import AboutCollage from '../AboutCollage.astro';
 import ServicesStack from '../ServicesStack.astro';
 import CommonRepairsGrid from '../CommonRepairsGrid.astro';
-import HowItWorks from '../HowItWorks.astro';
 import BrandsRow from '../BrandsRow.astro';
 import BeforeAfterGallery from '../BeforeAfterGallery.astro';
 import ReviewsSection from '../ReviewsSection.astro';
 import LocationHours from '../LocationHours.astro';
-import ClosingCTA from '../ClosingCTA.astro';
-import PillLabel from '../PillLabel.astro';
 import PriceEstimator from '../islands/PriceEstimator';
 import FaqAccordion from '../islands/FaqAccordion';
 import faqsData from '../../data/faqs.json';
@@ -86,15 +83,13 @@ const faqSchema = {
   <AboutCollage locale={locale} />
   <ServicesStack locale={locale} />
   <CommonRepairsGrid locale={locale} />
-  <HowItWorks locale={locale} />
   <BrandsRow locale={locale} />
   <BeforeAfterGallery locale={locale} />
 
   <!-- Price Estimator Section (Dark Anchor Block) -->
-  <section id="price-estimator" class="section-pad bg-[#0F172A] text-white">
+  <section id="fiyat-hesaplayici" class="section-pad bg-[#0F172A] text-white scroll-mt-20">
     <div class="container-editorial space-y-6 md:space-y-8">
       <div class="max-w-2xl space-y-2.5 reveal-up">
-        <PillLabel text={t.estimator.pill} dark />
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-white">
           {t.estimator.headline}
         </h2>
@@ -116,8 +111,7 @@ const faqSchema = {
   <section class="section-pad bg-[var(--bg-primary)]">
     <div class="container-editorial max-w-4xl space-y-6 md:space-y-8">
       <div class="space-y-2.5 reveal-up">
-        <PillLabel text={t.faq.pill} />
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
           {t.faq.headline}
         </h2>
       </div>
@@ -126,5 +120,4 @@ const faqSchema = {
   </section>
 
   <LocationHours locale={locale} />
-  <ClosingCTA locale={locale} />
 </BaseLayout>

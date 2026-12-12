@@ -1,9 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PillLabel from '../PillLabel.astro';
-import ClosingCTA from '../ClosingCTA.astro';
 import FaqAccordion from '../islands/FaqAccordion';
-import { siteConfig } from '../../site.config';
+import { siteConfig } from '../../config/site';
 import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../../i18n/utils';
 
 export interface RepairItem {
@@ -97,8 +95,8 @@ const faqSchema = {
 >
   <section class="page-hero-pad">
     <div class="container-editorial max-w-4xl space-y-8">
-      <PillLabel text={`${repair.brand} • ${repair.device}`} />
-      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[0.98] uppercase-tr">
+      <p class="text-xs font-semibold uppercase tracking-wider text-[#475569]">{repair.brand} · {repair.device}</p>
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-[#0F172A]">
         {title}
       </h1>
       <p class="text-lg text-[var(--text-muted)] leading-relaxed">{intro}</p>
@@ -138,25 +136,23 @@ const faqSchema = {
           target="_blank"
           rel="noopener noreferrer"
           data-track="whatsapp_click_programmatic"
-          class="min-h-[52px] inline-flex items-center rounded-full bg-[#0F172A] hover:bg-[#1D5FD6] text-white font-semibold text-sm px-7 py-3.5 transition-colors"
+          class="min-h-[52px] inline-flex items-center rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-7 py-3.5 transition-colors"
         >
           {t.cta.whatsapp}
         </a>
         <a
           href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`}
           data-track="phone_click_programmatic"
-          class="min-h-[52px] inline-flex items-center rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-7 py-3.5"
+          class="min-h-[52px] inline-flex items-center rounded-full border border-slate-900/15 hover:border-slate-900/35 bg-white text-[#0F172A] font-semibold text-sm px-7 py-3.5 transition-colors"
         >
           {t.cta.call} ({siteConfig.PHONE_DISPLAY})
         </a>
       </div>
 
       <div class="pt-8 space-y-6">
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl">{t.faq.headline}</h2>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A]">{t.faq.headline}</h2>
         <FaqAccordion client:visible items={faqs} />
       </div>
     </div>
   </section>
-
-  <ClosingCTA locale={locale} />
 </BaseLayout>

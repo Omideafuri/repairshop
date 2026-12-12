@@ -10,7 +10,7 @@
     "blog": "Guides",
     "about": "About",
     "contact": "Contact",
-    "letsTalk": "Let's Talk"
+    "getQuote": "Get Quote"
   },
   "cta": {
     "whatsapp": "Message on WhatsApp",
@@ -26,9 +26,8 @@
     "headlineLine1": "Broken Today,",
     "headlineLine2": "Fixed Today.",
     "subline": "Phones, laptops and home appliances. Fast repair, upfront price, real warranty.",
-    "triageOptions": ["Phone", "Laptop / MacBook", "Home Appliance"],
-    "triageCta": "Get Price on WhatsApp",
-    "triageMessage": "Hi, could I get a price and turnaround estimate for {device} repair?",
+    "triageCta": "Get a WhatsApp Quote",
+    "whatsappDefault": "Hi, could I get a price and turnaround estimate for a device repair?",
     "trust1Title": "Free",
     "trust1Sub": "Diagnostics",
     "trust2Title": "180 Days",
@@ -54,44 +53,43 @@
   },
   "marquee": "FREE DIAGNOSIS • WARRANTY INCLUDED • SAME-DAY REPAIR • GENUINE QUALITY PARTS",
   "about": {
-    "pill": "A Bit About Us",
-    "headline": "Repair is built on trust. We don't gamble with your devices.",
-    "body": "For years we have been rescuing devices across {DISTRICT} and {CITY} from ending up in a drawer. No unnecessary part swaps, no 'come back next week' excuses. We diagnose for free, give you an upfront quote, and hand it back fixed the same day.",
-    "trait1": "Obsessed with details",
-    "trait2": "Allergic to cheap parts",
-    "trait3": "No surprise bills",
-    "moreLink": "Read our story"
+    "headline": "Repair is a matter of trust.",
+    "body": "For years we've saved phones, laptops, and appliances around {DISTRICT} from ending up in drawers or landfills. No unnecessary part swaps, and no 'come back tomorrow' runarounds.",
+    "trait1": "ESD-safe workbenches",
+    "trait2": "Microscope-level board repair",
+    "trait3": "Exact part specs written on your invoice",
+    "processLine": "Free diagnostics → Clear upfront quote → Same-day warranted pickup",
+    "moreLink": "Meet the workshop"
   },
   "services": {
-    "pill": "What We Fix",
-    "headline": "Three crafts, one workshop.",
+    "headline": "Three specialties, one workshop.",
     "items": [
       {
         "slug": "/en/phone-repair",
         "titleLine1": "Phone",
         "titleLine2": "Repair",
         "desc": "Cracked OLED screens, tired batteries, charging ports, and liquid damage. Most jobs done in 45 minutes.",
-        "cta": "Explore Phone Repair"
+        "cta": "View Details"
       },
       {
         "slug": "/en/laptop-repair",
         "titleLine1": "Laptop",
         "titleLine2": "Repair",
         "desc": "Motherboard micro-soldering, SSD/RAM upgrades, thermal cleaning, and panel swaps. Your data stays untouched.",
-        "cta": "Explore Laptop Repair"
+        "cta": "View Details"
       },
       {
         "slug": "/en/appliance-repair",
         "titleLine1": "Appliance",
         "titleLine2": "Service",
         "desc": "Washing machines, dishwashers, fridges, and combi boilers. Same-day on-site diagnosis at your home.",
-        "cta": "Explore Appliance Service"
+        "cta": "View Details"
       }
     ]
   },
   "commonRepairs": {
-    "pill": "Common Repairs",
-    "headline": "Most frequent fixes and starting prices.",
+    "headline": "Common Repairs",
+    "subline": "Most frequent fixes and starting prices.",
     "from": "starting from",
     "getQuote": "Get Quote",
     "whatsappPrefill": "Hi, I'd like a quote and turnaround time for {title}."
@@ -127,15 +125,13 @@
     "headline": "Regular guests on our workbench"
   },
   "beforeAfter": {
-    "pill": "Recent Repairs",
-    "headline": "Clean work speaks louder than ads.",
+    "headline": "Recent Repairs",
     "before": "Before",
     "after": "After",
     "duration": "Turnaround"
   },
   "estimator": {
-    "pill": "Instant Price Estimator",
-    "headline": "See an honest estimate right now.",
+    "headline": "Instant Price Estimator",
     "subline": "Final pricing is confirmed after our free inspection, but you deserve a realistic range upfront.",
     "categoryLabel": "Device Type",
     "issueLabel": "What's the Issue?",
@@ -148,16 +144,14 @@
     "bookWhatsapp": "Book This Repair on WhatsApp"
   },
   "reviews": {
-    "pill": "Customer Reviews",
-    "headline": "What locals say after picking up their gear."
+    "headline": "Customer Reviews"
   },
   "faq": {
-    "pill": "FAQ",
-    "headline": "Straight answers to the questions everyone asks."
+    "headline": "Frequently Asked Questions"
   },
   "location": {
-    "pill": "Find Us",
-    "headline": "Fresh tea is always brewing. Broken gadgets welcome too.",
+    "headline": "Fresh tea is always brewing.",
+    "subline": "Broken gadgets welcome too. Drop by our workshop in central Kadıköy.",
     "addressLabel": "Address",
     "hoursLabel": "Opening Hours",
     "phoneLabel": "Phone",
@@ -181,16 +175,10 @@
   "form": {
     "name": "Full Name",
     "namePlaceholder": "e.g. Alex Carter",
-    "phone": "Mobile Number",
+    "phone": "Phone / WhatsApp",
     "phonePlaceholder": "05XX XXX XX XX",
-    "email": "Email (optional)",
-    "emailPlaceholder": "you@example.com",
-    "deviceType": "Device Type",
-    "deviceOptions": ["Phone", "Laptop / PC", "Home Appliance", "Other"],
-    "brandModel": "Brand & Model",
-    "brandModelPlaceholder": "e.g. iPhone 14 Pro / Bosch WGA142X0TR",
-    "problem": "Describe the Issue",
-    "problemPlaceholder": "e.g. Cracked screen, touch not responding...",
+    "deviceAndProblem": "Device & Issue",
+    "deviceAndProblemPlaceholder": "e.g. iPhone 14 cracked screen, touch not responding.",
     "photo": "Photo of the issue (optional, max 4MB)",
     "kvkk": "I have read the KVKK Privacy Notice and consent to being contacted.",
     "kvkkLinkText": "KVKK Privacy Notice",
@@ -205,8 +193,7 @@
     "kvkkRequired": "Please accept the privacy notice to continue."
   },
   "footer": {
-    "handmade": "Crafted in Istanbul with strong tea and fresh solder.",
-    "mascotNote": "Chief Workshop Mascot: Mr. Screwdriver",
+    "handmade": "Kadıköy, Istanbul — Independent Repair Workshop.",
     "rights": "All rights reserved.",
     "kvkk": "Privacy Notice (KVKK)",
     "cookies": "Cookie Policy"

@@ -5,7 +5,6 @@ import customer2 from '../assets/images/customer-2.jpg';
 import customer3 from '../assets/images/customer-3.jpg';
 import reviewsData from '../data/reviews.json';
 import { getTranslations, type Locale } from '../i18n/utils';
-import PillLabel from './PillLabel.astro';
 
 export interface Props {
   locale: Locale;
@@ -22,9 +21,8 @@ const avatarMap: Record<string, ImageMetadata> = {
 
 <section class="section-pad bg-white border-y border-[var(--border-subtle)]">
   <div class="container-editorial space-y-6 md:space-y-8">
-    <div class="max-w-2xl space-y-2.5 reveal-up">
-      <PillLabel text={t.reviews.pill} />
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]">
+    <div class="max-w-2xl reveal-up">
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
         {t.reviews.headline}
       </h2>
     </div>

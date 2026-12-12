@@ -1,6 +1,5 @@
 ---
 import { getTranslations, type Locale } from '../i18n/utils';
-import PillLabel from './PillLabel.astro';
 
 export interface Props {
   locale: Locale;
@@ -15,9 +14,9 @@ const brands = [
 
 <section class="py-12 md:py-16 bg-[#F4F7FA] border-b border-slate-900/8">
   <div class="container-editorial space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <PillLabel text={t.brands.pill} />
-      <p class="text-sm font-semibold text-[#475569]">{t.brands.headline}</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <h2 class="font-display font-bold text-lg text-[#0F172A]">{t.brands.pill}</h2>
+      <p class="text-sm font-medium text-[#475569]">{t.brands.headline}</p>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 border-t border-l border-slate-900/8 bg-white rounded-2xl overflow-hidden">
       {brands.map((brand) => (

@@ -11,10 +11,17 @@ export interface PriceEstimatorProps {
   t: any;
   whatsappNumber: string;
   warrantyDays: number;
+  initialCategory?: RepairCategory;
 }
 
-export default function PriceEstimator({ locale, t, whatsappNumber, warrantyDays }: PriceEstimatorProps) {
-  const [category, setCategory] = useState<RepairCategory>('phone');
+export default function PriceEstimator({
+  locale,
+  t,
+  whatsappNumber,
+  warrantyDays,
+  initialCategory = 'phone',
+}: PriceEstimatorProps) {
+  const [category, setCategory] = useState<RepairCategory>(initialCategory);
   const [issueIdx, setIssueIdx] = useState(0);
   const [tier, setTier] = useState<'standard' | 'original'>('original');
 

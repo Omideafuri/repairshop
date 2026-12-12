@@ -4,7 +4,6 @@ import beforeAfterPhone from '../assets/images/before-after-phone.jpg';
 import laptopRepair from '../assets/images/laptop-repair.jpg';
 import applianceRepair from '../assets/images/appliance-repair.jpg';
 import { getTranslations, type Locale } from '../i18n/utils';
-import PillLabel from './PillLabel.astro';
 
 export interface Props {
   locale: Locale;
@@ -52,8 +51,7 @@ const cases = [
 
 <section class="section-pad bg-white border-y border-slate-900/8">
   <div class="container-editorial space-y-6 md:space-y-8">
-    <div class="max-w-2xl space-y-2.5 reveal-up">
-      <PillLabel text={t.beforeAfter.pill} />
+    <div class="max-w-2xl reveal-up">
       <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
         {t.beforeAfter.headline}
       </h2>

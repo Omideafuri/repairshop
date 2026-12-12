@@ -1,7 +1,6 @@
 ---
 import { getFeaturedRepairs } from '../data/pricing';
 import { formatTL, getTranslations, type Locale } from '../i18n/utils';
-import PillLabel from './PillLabel.astro';
 
 export interface Props {
   locale: Locale;
@@ -14,11 +13,11 @@ const featured = getFeaturedRepairs();
 
 <section class="section-pad bg-[#F4F7FA]">
   <div class="container-editorial space-y-6 md:space-y-8">
-    <div class="max-w-2xl space-y-2.5 reveal-up">
-      <PillLabel text={t.commonRepairs.pill} />
+    <div class="max-w-2xl space-y-2 reveal-up">
       <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
         {t.commonRepairs.headline}
       </h2>
+      <p class="text-[#475569] text-base sm:text-lg">{t.commonRepairs.subline}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -50,7 +49,7 @@ const featured = getFeaturedRepairs();
                 </span>
               </div>
               <a
-                href="#price-estimator"
+                href="#fiyat-hesaplayici"
                 data-estimator-select
                 data-category={item.category}
                 data-issue-id={item.estimatorIssueId}
@@ -70,7 +69,7 @@ const featured = getFeaturedRepairs();
 <script is:inline>
   document.querySelectorAll('[data-estimator-select]').forEach((link) => {
     link.addEventListener('click', (e) => {
-      const target = document.getElementById('price-estimator');
+      const target = document.getElementById('fiyat-hesaplayici');
       const category = link.getAttribute('data-category');
       const issueId = link.getAttribute('data-issue-id');
       if (category) {

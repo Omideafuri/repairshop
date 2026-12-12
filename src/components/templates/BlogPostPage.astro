@@ -1,10 +1,8 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PillLabel from '../PillLabel.astro';
-import ClosingCTA from '../ClosingCTA.astro';
-import { siteConfig } from '../../site.config';
-import type { Locale } from '../../i18n/utils';
+import { siteConfig } from '../../config/site';
+import { routeMap, type Locale } from '../../i18n/utils';
 
 export interface Props {
   locale: Locale;
@@ -14,6 +12,8 @@ export interface Props {
 const { locale, post } = Astro.props;
 const { Content } = await render(post);
 const alternateUrl = locale === 'tr' ? `/en/blog/${post.data.translationSlug}` : `/blog/${post.data.translationSlug}`;
+const isTr = locale === 'tr';
+const estimatorHref = `${routeMap.home[locale]}#fiyat-hesaplayici`;
 ---
 
 <BaseLayout
@@ -22,20 +22,39 @@ const alternateUrl = locale === 'tr' ? `/en/blog/${post.data.translationSlug}` :
   locale={locale}
   alternateUrl={alternateUrl}
 >
-  <article class="page-hero-pad">
-    <div class="container-editorial max-w-3xl space-y-8">
+  <article class="page-hero-pad bg-[#F4F7FA]">
+    <div class="container-editorial max-w-[68ch] space-y-8">
       <div class="space-y-4">
-        <PillLabel text={`${post.data.category} • ${post.data.readTime}`} />
-        <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.05]">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[#475569]">
+          {post.data.category} · {post.data.readTime} · {post.data.pubDate}
+        </p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.06] text-[#0F172A]">
           {post.data.title}
         </h1>
-        <p class="text-sm text-[var(--text-muted)]">{post.data.pubDate}</p>
       </div>
 
-      <div class="prose prose-neutral max-w-none space-y-5 text-[var(--text-primary)] leading-relaxed [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-2xl [&_h3]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2">
+      <div class="prose prose-neutral max-w-none space-y-5 text-[#0F172A] text-base sm:text-[17px] leading-[1.75] [&_h3]:font-display [&_h3]:font-bold [&_h3]:text-2xl [&_h3]:pt-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_p]:text-[#334155]">
         <Content />
       </div>
+
+      <aside class="rounded-2xl bg-white border border-slate-900/8 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-display font-bold text-base text-[#0F172A]">
+            {isTr ? 'Cihazınız için tahmini fiyat mı bakıyorsunuz?' : 'Checking an estimate for your device?'}
+          </p>
+          <p class="text-sm text-[#475569]">
+            {isTr
+              ? 'Atölyemizde ücretsiz arıza tespiti sonrası net fiyat veriyoruz.'
+              : 'We provide exact pricing after a free workbench inspection.'}
+          </p>
+        </div>
+        <a
+          href={estimatorHref}
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] whitespace-nowrap shrink-0"
+        >
+          <span>{isTr ? 'Tahmini Fiyat Hesaplayıcı →' : 'Open Price Estimator →'}</span>
+        </a>
+      </aside>
     </div>
   </article>
-  <ClosingCTA locale={locale} />
 </BaseLayout>

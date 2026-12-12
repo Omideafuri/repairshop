@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PillLabel from '../PillLabel.astro';
 import ContactForm from '../islands/ContactForm';
-import { siteConfig } from '../../site.config';
+import { siteConfig } from '../../config/site';
 import { buildMailtoUrl, buildWhatsAppUrl, getTranslations, routeMap, type Locale } from '../../i18n/utils';
 
 export interface Props {
@@ -11,43 +10,106 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
-const waUrl = buildWhatsAppUrl(locale === 'tr' ? 'Merhaba, tamir talebim var.' : 'Hi, I have a repair inquiry.');
+const waUrl = buildWhatsAppUrl(locale === 'tr' ? 'Merhaba, tamir hakkında bilgi almak istiyorum.' : 'Hi, I have a question about a repair.');
 const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquiry');
+const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteConfig.GEO.LNG}&z=15&output=embed`;
+const transitNote =
+  locale === 'tr'
+    ? 'Kadıköy merkezde, metro ve vapur iskelesine yürüme mesafesinde. Kısa süreli araç bırakma ve kolay teslim noktası.'
+    : 'Central Kadıköy, within walking distance of the metro and ferry pier. Easy drop-off access.';
 ---
 
 <BaseLayout
   title={`${t.nav.contact} | ${siteConfig.SHOP_NAME}`}
-  description={locale === 'tr' ? `${siteConfig.DISTRICT} tamir atölyesi iletişim ve adres bilgileri.` : `Contact ${siteConfig.SHOP_NAME} in ${siteConfig.DISTRICT}, ${siteConfig.CITY}.`}
+  description={t.location.headline}
   locale={locale}
 >
-  <section class="page-hero-pad">
-    <div class="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-12">
+  <section class="page-hero-pad bg-[#F4F7FA]">
+    <div class="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <!-- Left: Direct Contact + Location + Privacy Map -->
       <div class="lg:col-span-5 space-y-6">
-        <PillLabel text={t.nav.contact} />
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-[0.98]">
-          {t.location.headline}
-        </h1>
-        <div class="space-y-4 text-sm">
-          <p><strong>{t.location.addressLabel}:</strong> {siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</p>
-          <p><strong>{t.location.hoursLabel}:</strong> {locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN}</p>
-          <p><strong>{t.location.phoneLabel}:</strong> <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="underline font-bold">{siteConfig.PHONE_DISPLAY}</a></p>
-          <p><strong>Email:</strong> <a href={mailUrl} class="underline">{siteConfig.EMAIL}</a></p>
+        <div class="space-y-3">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.02] text-[#0F172A]">
+            {t.nav.contact}
+          </h1>
+          <p class="text-[#475569] text-base leading-relaxed">{t.location.headline}</p>
         </div>
-        <a
-          href={waUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="min-h-[48px] inline-flex items-center rounded-full bg-[#0F172A] hover:bg-[#1D5FD6] text-white font-semibold text-sm px-6 py-3 transition-colors"
+
+        <dl class="space-y-4 text-sm bg-white border border-slate-900/8 rounded-3xl p-6">
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.addressLabel}</dt>
+            <dd class="font-semibold text-base text-[#0F172A] mt-0.5">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</dd>
+            <dd class="text-xs text-[#475569] mt-1">{transitNote}</dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.hoursLabel}</dt>
+            <dd class="font-semibold text-base text-[#0F172A] mt-0.5">{locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN}</dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.phoneLabel}</dt>
+            <dd class="mt-0.5">
+              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-lg text-[#1D5FD6] hover:underline tabular-nums">
+                {siteConfig.PHONE_DISPLAY}
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">Email</dt>
+            <dd class="mt-0.5">
+              <a href={mailUrl} class="font-medium text-[#0F172A] hover:text-[#1D5FD6] underline underline-offset-4">
+                {siteConfig.EMAIL}
+              </a>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={waUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="whatsapp_click_contact_page"
+            class="min-h-[48px] inline-flex items-center rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-6 py-3 transition-colors"
+          >
+            {t.cta.whatsapp}
+          </a>
+          <a
+            href={siteConfig.GOOGLE_MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="min-h-[48px] inline-flex items-center rounded-full border border-slate-900/15 hover:border-slate-900/35 bg-white text-[#0F172A] font-semibold text-sm px-6 py-3 transition-colors"
+          >
+            {t.location.openMaps} ↗
+          </a>
+        </div>
+
+        <!-- Privacy-friendly Click-to-Load Map -->
+        <div
+          id="contact-map-placeholder"
+          data-map-src={mapEmbedSrc}
+          class="rounded-3xl border border-slate-900/8 bg-white p-6 aspect-[16/10] flex flex-col items-center justify-center text-center gap-3"
         >
-          {t.cta.whatsapp}
-        </a>
+          <p class="font-display font-bold text-base text-[#0F172A]">{siteConfig.DISTRICT}, {siteConfig.CITY}</p>
+          <p class="text-xs text-[#475569] max-w-xs">{t.location.mapPrivacyNote}</p>
+          <button
+            type="button"
+            id="contact-load-map-btn"
+            class="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0F172A] text-white text-xs font-semibold hover:bg-[#1D5FD6] transition-colors cursor-pointer"
+          >
+            {t.location.loadMap}
+          </button>
+        </div>
       </div>
 
-      <div class="lg:col-span-7 bg-white border border-[var(--border-subtle)] rounded-3xl p-6 md:p-8">
+      <!-- Right: Streamlined 4-Field Contact Form -->
+      <div class="lg:col-span-7 bg-white border border-slate-900/8 rounded-3xl p-6 md:p-8">
+        <h2 class="font-display font-bold text-2xl text-[#0F172A] mb-5">
+          {locale === 'tr' ? 'Ücretsiz Teklif Formu' : 'Free Quote Request'}
+        </h2>
         <ContactForm
           client:load
           locale={locale}
-          t={t}
+          t={{ form: t.form, cta: { whatsapp: t.cta.whatsapp } }}
           whatsappNumber={siteConfig.WHATSAPP_NUMBER}
           turnstileSiteKey={siteConfig.TURNSTILE_SITE_KEY}
           kvkkUrl={routeMap.kvkk[locale]}
@@ -56,3 +118,14 @@ const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquir
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  document.getElementById('contact-load-map-btn')?.addEventListener('click', function () {
+    const container = document.getElementById('contact-map-placeholder');
+    if (!container) return;
+    const src = container.getAttribute('data-map-src');
+    container.innerHTML = `<iframe src="${src}" title="Location Map" class="w-full h-full rounded-2xl border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    container.classList.remove('p-6', 'items-center', 'justify-center');
+    container.classList.add('overflow-hidden', 'p-0');
+  });
+</script>
