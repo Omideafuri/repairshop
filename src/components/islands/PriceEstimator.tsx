@@ -123,7 +123,7 @@ export default function PriceEstimator({ locale, t, whatsappNumber, warrantyDays
 
           {/* Part Tier */}
           <div>
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[#52525B] mb-2.5">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#64748B] mb-2.5">
               {t.estimator.tierLabel}
             </span>
             <div className="grid grid-cols-2 gap-3">
@@ -132,8 +132,8 @@ export default function PriceEstimator({ locale, t, whatsappNumber, warrantyDays
                 onClick={() => setTier('standard')}
                 className={`min-h-[48px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                   tier === 'standard'
-                    ? 'border-[#F97316] bg-[#F97316]/10 text-[#0F0F10]'
-                    : 'border-black/10 bg-white text-[#52525B]'
+                    ? 'border-[#246BFD] bg-[#246BFD]/10 text-[#152238]'
+                    : 'border-black/10 bg-white text-[#64748B]'
                 }`}
               >
                 {t.estimator.tierStandard}
@@ -143,8 +143,8 @@ export default function PriceEstimator({ locale, t, whatsappNumber, warrantyDays
                 onClick={() => setTier('original')}
                 className={`min-h-[48px] px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-colors cursor-pointer ${
                   tier === 'original'
-                    ? 'border-[#F97316] bg-[#F97316]/10 text-[#0F0F10]'
-                    : 'border-black/10 bg-white text-[#52525B]'
+                    ? 'border-[#246BFD] bg-[#246BFD]/10 text-[#152238]'
+                    : 'border-black/10 bg-white text-[#64748B]'
                 }`}
               >
                 {t.estimator.tierOriginal}
@@ -154,12 +154,12 @@ export default function PriceEstimator({ locale, t, whatsappNumber, warrantyDays
         </div>
 
         {/* Result Box */}
-        <div className="lg:col-span-5 bg-[#0B1220] text-[#F7F5F0] rounded-3xl p-6 md:p-8 space-y-5">
+        <div className="lg:col-span-5 bg-[#101D35] text-[#F4F7FC] rounded-3xl p-6 md:p-8 space-y-5">
           <div>
             <span className="text-xs uppercase tracking-wider text-white/60 font-semibold">
               {t.estimator.estimatedRange}
             </span>
-            <p className="font-display font-extrabold text-3xl sm:text-4xl text-[#F97316] mt-1">
+            <p className="font-display font-extrabold text-3xl sm:text-4xl text-[#246BFD] mt-1">
               {fmtTL(minP)} – {fmtTL(maxP)}
             </p>
           </div>

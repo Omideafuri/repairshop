@@ -3,27 +3,27 @@
 @theme {
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --color-bg-warm: #F7F5F0;
+  --color-bg-warm: #F4F7FC;
   --color-surface: #FFFFFF;
-  --color-dark: #0B1220;
-  --color-ink: #0F0F10;
-  --color-ink-muted: #52525B;
-  --color-accent: #F97316;
-  --color-accent-hover: #EA580C;
-  --color-accent-accessible: #C2410C;
+  --color-dark: #101D35;
+  --color-ink: #152238;
+  --color-ink-muted: #64748B;
+  --color-accent: #246BFD;
+  --color-accent-hover: #1554D1;
+  --color-accent-accessible: #1554D1;
   --color-whatsapp: #25D366;
   --color-whatsapp-dark: #15803D;
 }
 
 :root {
-  --bg-primary: #F7F5F0;
+  --bg-primary: #F4F7FC;
   --bg-surface: #FFFFFF;
-  --bg-dark: #0B1220;
-  --text-primary: #0F0F10;
-  --text-muted: #52525B;
-  --border-subtle: rgba(15, 15, 16, 0.1);
-  --accent: #F97316;
-  --accent-hover: #EA580C;
+  --bg-dark: #101D35;
+  --text-primary: #152238;
+  --text-muted: #64748B;
+  --border-subtle: rgba(16, 29, 53, 0.1);
+  --accent: #246BFD;
+  --accent-hover: #1554D1;
   --whatsapp: #25D366;
   --radius-card: 1.25rem;
   --radius-pill: 9999px;
@@ -65,11 +65,23 @@
 
 @layer components {
   .section-pad {
-    padding-block: 2.5rem;
+    padding-block: 2.75rem;
   }
   @media (min-width: 768px) {
     .section-pad {
-      padding-block: 4rem;
+      padding-block: 4.5rem;
+    }
+  }
+
+  /* Top padding for inner pages below sticky 72px header */
+  .page-hero-pad {
+    padding-top: 3rem;
+    padding-bottom: 2.75rem;
+  }
+  @media (min-width: 768px) {
+    .page-hero-pad {
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
     }
   }
 
@@ -110,8 +122,8 @@
 /* Reveal animations using IntersectionObserver */
 .reveal-up {
   opacity: 0;
-  transform: translate3d(0, 32px, 0);
-  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
 }
 
 .reveal-up.is-visible {

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/images/brand-logo.png';
 import { siteConfig } from '../site.config';
 import { getAlternatePath, getTranslations, type Locale } from '../i18n/utils';
 import '../styles/fonts.css';
@@ -102,22 +104,30 @@ const enUrl = new URL(enPath, siteConfig.SITE_URL).toString();
     <dialog
       id="contact-dialog"
       aria-label={t.nav.letsTalk}
-      class="fixed inset-0 m-0 w-screen h-screen max-w-none max-h-none bg-[#0B1220] text-[#F7F5F0] p-0 overflow-y-auto backdrop:bg-black/80"
+      class="fixed inset-0 m-0 w-screen h-screen max-w-none max-h-none bg-[#101D35] text-[#F4F7FC] p-0 overflow-y-auto backdrop:bg-black/80"
     >
       <div class="max-w-[1280px] mx-auto px-5 md:px-8 py-6 md:py-10 min-h-screen flex flex-col">
         <div class="flex items-center justify-between gap-4 pb-8 border-b border-white/10">
-          <span class="font-display font-extrabold text-xl tracking-tight">{siteConfig.SHOP_NAME}</span>
+          <div class="bg-white px-3.5 py-2 rounded-xl inline-flex items-center">
+            <Image
+              src={brandLogo}
+              alt={siteConfig.SHOP_NAME}
+              widths={[320, 640]}
+              sizes="220px"
+              class="h-6 sm:h-7 w-auto object-contain"
+            />
+          </div>
           <div class="flex items-center gap-3">
             <div class="inline-flex rounded-full bg-white/10 p-1 text-xs font-semibold">
               <a
                 href={trPath}
-                class={`px-3 py-1.5 rounded-full ${locale === 'tr' ? 'bg-[#F97316] text-[#0F0F10]' : 'text-white/75'}`}
+                class={`px-3 py-1.5 rounded-full ${locale === 'tr' ? 'bg-[#246BFD] text-white' : 'text-white/75'}`}
               >
                 TR
               </a>
               <a
                 href={enPath}
-                class={`px-3 py-1.5 rounded-full ${locale === 'en' ? 'bg-[#F97316] text-[#0F0F10]' : 'text-white/75'}`}
+                class={`px-3 py-1.5 rounded-full ${locale === 'en' ? 'bg-[#246BFD] text-white' : 'text-white/75'}`}
               >
                 EN
               </a>
@@ -136,7 +146,7 @@ const enUrl = new URL(enPath, siteConfig.SITE_URL).toString();
           <div class="lg:col-span-6 space-y-10">
             <h2 class="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight">
               <span class="block">{t.overlay.headlineLine1}</span>
-              <span class="block text-[#F97316]">{t.overlay.headlineLine2}</span>
+              <span class="block text-[#246BFD]">{t.overlay.headlineLine2}</span>
               <span class="block">{t.overlay.headlineLine3}</span>
             </h2>
 

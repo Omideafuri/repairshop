@@ -100,8 +100,8 @@ export default function ContactForm({
   }
 
   const inputBase = dark
-    ? 'w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/45 focus:outline-none focus:border-[#F97316]'
-    : 'w-full rounded-xl bg-white border border-black/15 px-4 py-3 text-sm text-[#0F0F10] placeholder:text-black/40 focus:outline-none focus:border-[#F97316]';
+    ? 'w-full rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-sm text-white placeholder:text-white/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#246BFD] focus:border-[#246BFD]'
+    : 'w-full rounded-xl bg-white border border-black/15 px-4 py-3 text-sm text-[#152238] placeholder:text-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#246BFD] focus:border-[#246BFD]';
 
   const labelBase = `block text-xs font-semibold mb-1.5 ${dark ? 'text-white/80' : 'text-[#0F0F10]'}`;
 
@@ -260,7 +260,7 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={status === 'submitting'}
-        className="w-full min-h-[48px] rounded-full bg-[#F97316] hover:bg-[#EA580C] text-[#0F0F10] font-bold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
+        className="w-full min-h-[48px] rounded-full bg-[#246BFD] hover:bg-[#1554D1] text-white font-bold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
       >
         {status === 'submitting' ? t.form.submitting : t.form.submit}
       </button>

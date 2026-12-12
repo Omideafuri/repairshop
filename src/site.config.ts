@@ -3,7 +3,7 @@
  * Replace these values with your real shop details before deploying.
  */
 export const siteConfig = {
-  SHOP_NAME: 'TamirAtölye',
+  SHOP_NAME: 'Cep & Notebook Hastanesi',
   TAGLINE_TR: 'Telefon, Laptop & Beyaz Eşya Onarım Merkezi',
   TAGLINE_EN: 'Phone, Laptop & Home Appliance Repair Studio',
   PHONE: '+90 216 000 00 00',

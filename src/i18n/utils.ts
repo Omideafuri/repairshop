@@ -59,7 +59,6 @@ export const routeMap: Record<string, { tr: string; en: string }> = {
   phone: { tr: '/telefon-tamiri', en: '/en/phone-repair' },
   laptop: { tr: '/laptop-tamiri', en: '/en/laptop-repair' },
   appliance: { tr: '/beyaz-esya-tamiri', en: '/en/appliance-repair' },
-  tracker: { tr: '/tamir-takip', en: '/en/repair-tracker' },
   blog: { tr: '/blog', en: '/en/blog' },
   about: { tr: '/hakkimizda', en: '/en/about' },
   contact: { tr: '/iletisim', en: '/en/contact' },

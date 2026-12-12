@@ -11,7 +11,7 @@ const { locale, trUrl, enUrl } = Astro.props;
 ---
 
 <div
-  class="inline-flex items-center rounded-full bg-white border border-[var(--border-subtle)] p-1 text-xs font-semibold"
+  class="inline-flex items-center rounded-full bg-slate-100 p-1 text-xs font-semibold"
   role="group"
   aria-label={locale === 'tr' ? 'Dil seçimi' : 'Language switcher'}
 >
@@ -20,8 +20,8 @@ const { locale, trUrl, enUrl } = Astro.props;
     hreflang="tr"
     aria-current={locale === 'tr' ? 'page' : undefined}
     class:list={[
-      'px-2.5 py-1.5 rounded-full transition-colors min-h-[36px] inline-flex items-center',
-      locale === 'tr' ? 'bg-[var(--bg-dark)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+      'px-3 py-1.5 rounded-full transition-colors inline-flex items-center justify-center',
+      locale === 'tr' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:text-slate-950',
     ]}
   >
     TR
@@ -31,8 +31,8 @@ const { locale, trUrl, enUrl } = Astro.props;
     hreflang="en"
     aria-current={locale === 'en' ? 'page' : undefined}
     class:list={[
-      'px-2.5 py-1.5 rounded-full transition-colors min-h-[36px] inline-flex items-center',
-      locale === 'en' ? 'bg-[var(--bg-dark)] text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]',
+      'px-3 py-1.5 rounded-full transition-colors inline-flex items-center justify-center',
+      locale === 'en' ? 'bg-[#0F172A] text-white' : 'text-slate-600 hover:text-slate-950',
     ]}
   >
     EN

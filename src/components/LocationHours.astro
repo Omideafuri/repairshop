@@ -34,7 +34,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteC
           <div>
             <dt class="text-xs uppercase tracking-wider text-[var(--text-muted)] font-semibold">{t.location.phoneLabel}</dt>
             <dd class="mt-0.5">
-              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-xl text-[#C2410C] hover:underline">
+              <a href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`} class="font-display font-bold text-xl text-[#1554D1] hover:underline">
                 {siteConfig.PHONE_DISPLAY}
               </a>
             </dd>
@@ -45,7 +45,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteC
           href={siteConfig.GOOGLE_MAPS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-6 py-3 hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors"
+          class="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[var(--bg-dark)] text-white font-semibold text-sm px-6 py-3 hover:bg-[var(--accent)] transition-colors"
         >
           {t.location.openMaps} ↗
         </a>
@@ -63,7 +63,7 @@ const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteC
           <button
             type="button"
             id="load-map-btn"
-            class="min-h-[48px] px-6 py-3 rounded-full bg-[var(--bg-dark)] text-white text-sm font-semibold hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors cursor-pointer"
+            class="min-h-[48px] px-6 py-3 rounded-full bg-[var(--bg-dark)] text-white text-sm font-semibold hover:bg-[var(--accent)] transition-colors cursor-pointer"
           >
             {t.location.loadMap}
           </button>

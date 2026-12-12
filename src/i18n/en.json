@@ -7,7 +7,6 @@
   "nav": {
     "services": "Services",
     "repairs": "Repairs",
-    "tracker": "Track Repair",
     "blog": "Guides",
     "about": "About",
     "contact": "Contact",
@@ -19,14 +18,28 @@
     "letsTalk": "Let's Talk",
     "getQuote": "Get a Quote",
     "sendMessage": "Send Message",
-    "viewAll": "View All",
-    "trackRepair": "Track My Device"
+    "viewAll": "View All"
   },
   "hero": {
     "badge": "{DISTRICT}, {CITY} • Same-Day Repair",
-    "headlineLine1": "Broken today.",
-    "headlineLine2": "Fixed today.",
+    "statusPill": "Same-Day Express Service · Avg. 45 Min",
+    "headlineLine1": "Broken Today,",
+    "headlineLine2": "Fixed Today.",
     "subline": "Phones, laptops and home appliances. Fast repair, upfront price, real warranty.",
+    "triageOptions": ["Phone", "Laptop / MacBook", "Home Appliance"],
+    "triageCta": "Get Price on WhatsApp",
+    "triageMessage": "Hi, could I get a price and turnaround estimate for {device} repair?",
+    "trust1Title": "Free",
+    "trust1Sub": "Diagnostics",
+    "trust2Title": "180 Days",
+    "trust2Sub": "Real Warranty",
+    "trust3Title": "No Surprises",
+    "trust3Sub": "Upfront Price",
+    "pins": [
+      { "id": "camera", "title": "Camera Module", "detail": "OEM Part · Laser Calibration" },
+      { "id": "battery", "title": "Battery Replacement", "detail": "45 Min · 100% Battery Health" },
+      { "id": "board", "title": "Logic Board Micro-Solder", "detail": "Microscope Repair · 180-Day Warranty" }
+    ],
     "descriptor1": "Free Diagnosis",
     "descriptor2": "{WARRANTY_DAYS}-Day Warranty",
     "descriptor3": "No Surprise Bills"
@@ -189,24 +202,6 @@
     "invalidPhone": "Please enter a valid Turkish mobile number (05XX XXX XX XX).",
     "requiredField": "This field is required.",
     "kvkkRequired": "Please accept the privacy notice to continue."
-  },
-  "tracker": {
-    "pill": "Live Repair Tracker",
-    "headline": "Where is your device right now?",
-    "subline": "Enter the tracking code on your receipt (Sample codes: TR-1042, TR-1043, TR-1044).",
-    "placeholder": "Tracking Code (e.g. TR-1042)",
-    "button": "Check Status",
-    "notFound": "No repair found with that code. Double-check your receipt or ping us on WhatsApp.",
-    "steps": {
-      "received": "Received",
-      "diagnosing": "Diagnosing",
-      "repairing": "Repairing",
-      "ready": "Ready for Pickup"
-    },
-    "deviceLabel": "Device",
-    "issueLabel": "Service",
-    "etaLabel": "Estimated Ready",
-    "notesLabel": "Technician Note"
   },
   "footer": {
     "handmade": "Crafted in Istanbul with strong tea and fresh solder.",

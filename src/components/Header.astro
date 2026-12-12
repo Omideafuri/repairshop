@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/images/brand-logo-clean.png';
 import { siteConfig } from '../site.config';
 import { getTranslations, routeMap, type Locale } from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -11,49 +13,140 @@ export interface Props {
 
 const { locale, trUrl, enUrl } = Astro.props;
 const t = getTranslations(locale);
-const hours = locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN;
 const homeHref = routeMap.home[locale];
 const servicesHref = `${homeHref}#services`;
-const trackerHref = routeMap.tracker[locale];
 const blogHref = routeMap.blog[locale];
+const aboutHref = routeMap.about[locale];
+const contactHref = routeMap.contact[locale];
+
+const currentPath = Astro.url.pathname;
+const isServices =
+  currentPath.includes('/telefon-tamiri') ||
+  currentPath.includes('/laptop-tamiri') ||
+  currentPath.includes('/beyaz-esya-tamiri') ||
+  currentPath.includes('/phone-repair') ||
+  currentPath.includes('/laptop-repair') ||
+  currentPath.includes('/appliance-repair') ||
+  currentPath.includes('/tamir/') ||
+  currentPath.includes('/repair/');
+const isBlog = currentPath.includes('/blog');
+const isAbout = currentPath.includes('/hakkimizda') || currentPath.includes('/about');
+const isHome = !isServices && !isBlog && !isAbout && (currentPath === '/' || currentPath === '/en' || currentPath === '/en/');
+
+const navLinks = [
+  { label: locale === 'tr' ? 'Ana Sayfa' : 'Home', href: homeHref, active: isHome },
+  { label: t.nav.services, href: servicesHref, active: isServices },
+  { label: t.nav.blog, href: blogHref, active: isBlog },
+  { label: t.nav.about, href: aboutHref, active: isAbout },
+];
 ---
 
-<header class="sticky top-0 z-40 bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
-  <div class="container-editorial h-16 md:h-20 flex items-center justify-between gap-4">
+<header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-900/5">
+  <div class="max-w-7xl mx-auto px-6 h-[72px] flex items-center justify-between gap-4">
     <!-- Logo Left -->
-    <a href={homeHref} class="flex items-center gap-2.5 group min-h-[48px]">
-      <span class="w-9 h-9 rounded-xl bg-[var(--bg-dark)] text-[var(--accent)] flex items-center justify-center font-display font-extrabold text-lg transition-transform duration-300 group-hover:-rotate-6">
-        T
-      </span>
-      <span class="font-display font-extrabold text-xl tracking-tight text-[var(--text-primary)]">
-        {siteConfig.SHOP_NAME}
-      </span>
+    <a href={homeHref} class="flex items-center shrink-0 py-1.5" aria-label={siteConfig.SHOP_NAME}>
+      <Image
+        src={brandLogo}
+        alt={siteConfig.SHOP_NAME}
+        widths={[320, 640]}
+        sizes="(max-width: 640px) 150px, 220px"
+        format="png"
+        loading="eager"
+        decoding="async"
+        class="h-7 sm:h-8 md:h-9 w-auto max-w-[155px] sm:max-w-[210px] object-contain"
+      />
     </a>
 
-    <!-- Center Nav Links (Desktop) -->
-    <nav aria-label={locale === 'tr' ? 'Ana Menü' : 'Primary Navigation'} class="hidden lg:flex items-center gap-7 text-sm font-semibold text-[var(--text-primary)]">
-      <a href={servicesHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.services}</a>
-      <a href={trackerHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.tracker}</a>
-      <a href={blogHref} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.blog}</a>
-      <a href={routeMap.about[locale]} class="hover:text-[#C2410C] transition-colors py-2">{t.nav.about}</a>
+    <!-- Clean Center Text Links (Desktop) -->
+    <nav aria-label={locale === 'tr' ? 'Ana Menü' : 'Primary Navigation'} class="hidden lg:flex items-center gap-8">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          aria-current={link.active ? 'page' : undefined}
+          class:list={[
+            'text-sm font-medium transition-colors py-2',
+            link.active ? 'text-[#0F172A] font-semibold' : 'text-slate-600 hover:text-slate-950',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
     </nav>
 
-    <!-- Right: Hours + Language Switcher + Pill Let's Talk -->
-    <div class="flex items-center gap-3 md:gap-4">
-      <span class="hidden xl:inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-muted)] bg-white/70 px-3 py-1.5 rounded-full border border-[var(--border-subtle)]">
-        <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
-        {hours}
-      </span>
-
+    <!-- Right Controls -->
+    <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
       <LanguageSwitcher locale={locale} trUrl={trUrl} enUrl={enUrl} />
 
       <button
         type="button"
         data-open-contact
-        class="min-h-[48px] px-5 py-2.5 rounded-full bg-[var(--bg-dark)] text-white text-sm font-semibold hover:bg-[var(--accent)] hover:text-[#0F0F10] transition-colors duration-200 cursor-pointer"
+        class="hidden sm:inline-flex items-center justify-center bg-[#0F172A] text-white hover:bg-slate-800 px-5 py-2.5 rounded-full text-sm font-medium transition-colors cursor-pointer whitespace-nowrap"
+      >
+        {t.nav.letsTalk}
+      </button>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav-panel"
+        aria-label={locale === 'tr' ? 'Menüyü aç' : 'Open navigation menu'}
+        class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-slate-100 text-[#0F172A] hover:bg-slate-200 transition-colors cursor-pointer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile & Tablet Navigation Drawer (< 1024px) -->
+  <nav
+    id="mobile-nav-panel"
+    hidden
+    aria-label={locale === 'tr' ? 'Mobil Menü' : 'Mobile Navigation'}
+    class="lg:hidden border-t border-slate-900/5 bg-white/95 backdrop-blur-md px-6 py-4 space-y-2 shadow-lg"
+  >
+    <div class="grid grid-cols-1 gap-1 text-sm font-medium text-slate-700">
+      <a href={homeHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Ana Sayfa' : 'Home'}</a>
+      <a href={routeMap.phone[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Telefon Tamiri' : 'Phone Repair'}</a>
+      <a href={routeMap.laptop[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Laptop Onarımı' : 'Laptop Repair'}</a>
+      <a href={routeMap.appliance[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Beyaz Eşya Servisi' : 'Appliance Service'}</a>
+      <a href={blogHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.blog}</a>
+      <a href={aboutHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.about}</a>
+      <a href={contactHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.contact}</a>
+    </div>
+    <div class="pt-2 border-t border-slate-900/10">
+      <button
+        type="button"
+        data-open-contact
+        class="w-full min-h-[46px] rounded-full bg-[#0F172A] hover:bg-slate-800 text-white font-medium text-sm transition-colors cursor-pointer"
       >
         {t.nav.letsTalk}
       </button>
     </div>
-  </div>
+  </nav>
 </header>
+
+<script is:inline>
+  (function () {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+
+    toggle?.addEventListener('click', () => {
+      if (!panel) return;
+      const isHidden = panel.hidden;
+      panel.hidden = !isHidden;
+      toggle.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    panel?.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) {
+        panel.hidden = true;
+        toggle?.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>

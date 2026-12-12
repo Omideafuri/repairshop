@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/images/brand-logo.png';
 import { siteConfig } from '../site.config';
 import { buildMailtoUrl, buildWhatsAppUrl, getTranslations, routeMap, type Locale } from '../i18n/utils';
 
@@ -25,11 +27,14 @@ const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquir
     <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
       <!-- Brand + Mascot -->
       <div class="md:col-span-5 space-y-5">
-        <a href={routeMap.home[locale]} class="inline-flex items-center gap-3">
-          <span class="w-10 h-10 rounded-xl bg-[var(--accent)] text-[#0F0F10] flex items-center justify-center font-display font-extrabold text-xl">
-            T
-          </span>
-          <span class="font-display font-extrabold text-2xl tracking-tight">{siteConfig.SHOP_NAME}</span>
+        <a href={routeMap.home[locale]} class="inline-flex items-center bg-white px-4 py-2.5 rounded-2xl" aria-label={siteConfig.SHOP_NAME}>
+          <Image
+            src={brandLogo}
+            alt={siteConfig.SHOP_NAME}
+            widths={[320, 640]}
+            sizes="240px"
+            class="h-7 sm:h-8 w-auto object-contain"
+          />
         </a>
         <p class="text-white/75 text-sm max-w-sm leading-relaxed">
           {locale === 'tr' ? siteConfig.TAGLINE_TR : siteConfig.TAGLINE_EN}
@@ -57,7 +62,6 @@ const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquir
           <li><a href={routeMap.phone[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Telefon Tamiri' : 'Phone Repair'}</a></li>
           <li><a href={routeMap.laptop[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Laptop Onarımı' : 'Laptop Repair'}</a></li>
           <li><a href={routeMap.appliance[locale]} class="hover:text-[var(--accent)] transition-colors">{locale === 'tr' ? 'Beyaz Eşya Servisi' : 'Appliance Service'}</a></li>
-          <li><a href={routeMap.tracker[locale]} class="hover:text-[var(--accent)] transition-colors">{t.nav.tracker}</a></li>
           <li><a href={routeMap.blog[locale]} class="hover:text-[var(--accent)] transition-colors">{t.nav.blog}</a></li>
         </ul>
       </div>

@@ -27,7 +27,6 @@ Update `SHOP_NAME`, `PHONE`, `WHATSAPP_NUMBER` (format: `905XXXXXXXXX` without `
 - **Price Estimator Options**: `src/components/islands/PriceEstimator.tsx`
 - **Customer Reviews**: `src/data/reviews.json`
 - **FAQs**: `src/data/faqs.json`
-- **Mock Repair Tracker**: `src/data/tracker-mock.json`
 - **Blog Posts**: `src/content/blog/tr/*.md` and `src/content/blog/en/*.md`
 
 ## Adding or Editing Language Strings
@@ -69,5 +68,5 @@ Update `SHOP_NAME`, `PHONE`, `WHATSAPP_NUMBER` (format: `905XXXXXXXXX` without `
 - [ ] Real workshop, before/after, and customer portrait photos (replace files in `src/assets/images/`)
 - [ ] Optional short muted looping hero/about videos (MP4/WebM under 1MB) if desired
 - [ ] Verified price list (`src/data/repairs.json` and `src/components/islands/PriceEstimator.tsx`)
-- [ ] Real Google reviews (`src/data/reviews.json`) and live repair tracking API/database (replacing `src/data/tracker-mock.json`)
+- [ ] Real Google reviews (`src/data/reviews.json`)
 - [ ] Resend API key & Cloudflare Turnstile keys for `/api/contact`
