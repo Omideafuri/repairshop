@@ -8,9 +8,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../islands/FaqAccordion';
 import repairsData from '../../data/repairs.json';
 import faqsData from '../../data/faqs.json';
-import { PRICING_CATALOG, type RepairCategory } from '../../data/pricing';
+import { SERVICE_CATALOG, type RepairCategory } from '../../data/services';
 import { siteConfig } from '../../config/site';
-import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../../i18n/utils';
+import { buildWhatsAppUrl, getTranslations, tFormat, type Locale } from '../../i18n/utils';
 
 export interface Props {
   locale: Locale;
@@ -67,14 +67,14 @@ const metaByCategory = {
     turnaroundEn: '1–2 hours (Board: 1–2 days)',
     titleTr: `${siteConfig.DISTRICT} Laptop Tamiri & Anakart Onarımı | ${siteConfig.SHOP_NAME}`,
     titleEn: `Laptop & MacBook Repair in ${siteConfig.DISTRICT} | ${siteConfig.SHOP_NAME}`,
-    descTr: `MacBook, Lenovo, Asus, Dell ve HP için anakart mikro-lehimleme, ekran değişimi, SSD yükseltme ve termal bakım.`,
-    descEn: `Motherboard micro-soldering, Retina/LCD panel swaps, SSD upgrades, and thermal service for MacBook, Lenovo, Asus, Dell & HP.`,
+    descTr: `MacBook, Lenovo, Asus, Dell, HP ve Nintendo Switch için anakart mikro-lehimleme, ekran değişimi, SSD yükseltme ve termal bakım.`,
+    descEn: `Motherboard micro-soldering, Nintendo Switch repair, Retina/LCD panel swaps, SSD upgrades, and thermal service for MacBook, Lenovo, Asus, Dell & HP.`,
     h1Tr: 'Laptop Onarımı',
     h1En: 'Laptop Repair',
-    subTr: 'Açılmayan anakartlar, ısınan fanlar, kırık paneller ve sıvı dökülmeleri. Gereksiz parça değişimi yok.',
-    subEn: 'Dead logic boards, overheating fans, cracked panels, and coffee spills. Component-level repair, no inflated quotes.',
-    problemsTr: ['Anakart Mikro-Lehimleme', 'Retina & IPS Panel Değişimi', 'Fan Temizliği & Termal Macun', 'Türkçe Q Klavye & Menteşe Tamiri'],
-    problemsEn: ['Motherboard Micro-Soldering', 'Retina & IPS Screen Swap', 'Fan Cleaning & Thermal Repaste', 'Keyboard & Hinge Repair'],
+    subTr: 'Açılmayan anakartlar, ısınan fanlar, Nintendo Switch ve konsol arızaları, kırık paneller. Gereksiz parça değişimi yok.',
+    subEn: 'Dead logic boards, overheating fans, Nintendo Switch & console faults, and cracked panels. Component-level repair, no inflated quotes.',
+    problemsTr: ['Anakart Mikro-Lehimleme & Switch', 'Retina & IPS Panel Değişimi', 'Fan Temizliği & Termal Macun', 'Türkçe Q Klavye & Menteşe Tamiri'],
+    problemsEn: ['Motherboard Micro-Soldering & Switch', 'Retina & IPS Screen Swap', 'Fan Cleaning & Thermal Repaste', 'Keyboard & Hinge Repair'],
     cases: [
       {
         img: laptopImg,
@@ -119,7 +119,7 @@ const metaByCategory = {
   },
 }[category];
 
-const catalogIssues = PRICING_CATALOG[category].issues;
+const catalogIssues = SERVICE_CATALOG[category].issues;
 const matchingRepairs = repairsData.filter((r) => r.category === category);
 const faqItems = faqsData.slice(0, 4).map((f) => ({
   q: isTr ? f.qTr : f.qEn,
@@ -203,7 +203,7 @@ const serviceSchema = {
           <a
             href={telHref}
             data-track="phone_click_service"
-            class="min-h-[48px] inline-flex items-center rounded-full border border-slate-900/15 hover:border-slate-900/35 bg-white text-[#0F172A] font-semibold text-sm px-6 py-3 transition-colors"
+            class="min-h-[48px] inline-flex items-center rounded-full border border-slate-900/20 bg-white/80 hover:bg-white hover:border-slate-900/40 text-[#0F172A] font-medium text-sm px-6 py-3 transition-all"
           >
             {t.cta.call}
           </a>
@@ -225,37 +225,55 @@ const serviceSchema = {
     </div>
   </section>
 
-  <!-- 2. Transparent Price List (from src/data/pricing.ts) -->
+  <!-- 2. Repair & Turnaround List (No Prices) -->
   <section class="section-pad bg-white border-y border-slate-900/8">
     <div class="container-editorial space-y-8">
       <div class="space-y-2">
         <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A]">
-          {isTr ? 'Şeffaf Fiyat Listesi' : 'Transparent Price List'}
+          {isTr ? 'Onarım ve Teslimat Süreleri' : 'Repairs & Turnaround Times'}
         </h2>
         <p class="text-sm sm:text-base text-[#475569]">
-          {isTr ? 'Güncel başlangıç aralıkları ve tahmini işlem süreleri.' : 'Current price ranges and typical turnaround times.'}
+          {isTr
+            ? 'Ücretsiz arıza tespiti sonrası cihazınızın durumuna göre net bilgi veriyoruz.'
+            : 'We provide exact timelines and a clear quote after free workbench diagnostics.'}
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {catalogIssues.map((issue) => (
-          <div class="rounded-2xl bg-[#F4F7FA] border border-slate-900/8 p-5 flex items-center justify-between gap-4">
-            <div class="space-y-1">
-              <p class="font-display font-bold text-lg text-[#0F172A]">
-                {isTr ? issue.labelTr : issue.labelEn}
-              </p>
-              <p class="text-xs text-[#475569]">
-                {isTr ? 'Standart' : 'Standard'}: {formatTL(issue.minStandard, locale)} – {formatTL(issue.maxStandard, locale)}
-              </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {catalogIssues.map((issue) => {
+          const issueName = isTr ? issue.labelTr : issue.labelEn;
+          const issueWa = buildWhatsAppUrl(tFormat(t.commonRepairs.whatsappPrefill, { title: issueName }));
+          return (
+            <div class="rounded-2xl bg-[#F4F7FA] border border-slate-900/8 p-6 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                  <h3 class="font-display font-bold text-lg text-[#0F172A]">{issueName}</h3>
+                  <span class="px-2.5 py-1 rounded-full bg-white border border-slate-900/8 text-xs font-semibold text-[#0F172A] tabular-nums shrink-0">
+                    {isTr ? issue.timeTr : issue.timeEn}
+                  </span>
+                </div>
+                <p class="text-sm text-[#475569] leading-relaxed">
+                  {isTr ? issue.descTr : issue.descEn}
+                </p>
+              </div>
+              <div class="pt-4 border-t border-slate-900/8 flex items-center justify-between gap-3">
+                <span class="text-xs font-medium text-slate-500">
+                  {siteConfig.WARRANTY_DAYS} {t.trust.days} {isTr ? 'Garanti' : 'Warranty'}
+                </span>
+                <a
+                  href={issueWa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="whatsapp_click_service_item"
+                  class="inline-flex items-center gap-1 text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] transition-colors"
+                >
+                  <span>{t.commonRepairs.getQuote}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
-            <div class="text-right shrink-0">
-              <p class="font-display font-extrabold text-lg text-[#1D5FD6] tabular-nums">
-                {formatTL(issue.minOriginal, locale)} – {formatTL(issue.maxOriginal, locale)}
-              </p>
-              <p class="text-xs text-[#475569] tabular-nums">{isTr ? issue.timeTr : issue.timeEn}</p>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {matchingRepairs.length > 0 && (
@@ -282,7 +300,7 @@ const serviceSchema = {
   <section class="section-pad bg-[#F4F7FA]">
     <div class="container-editorial space-y-6">
       <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A]">
-        {isTr ? 'Örnek Atölye Kayıtları' : 'Sample Workshop Logs'}
+        {isTr ? 'Atölye Kayıtları' : 'Workshop Logs'}
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {metaByCategory.cases.map((c) => (

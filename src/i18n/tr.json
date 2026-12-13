@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "{SHOP_NAME} — {DISTRICT} Telefon, Laptop ve Beyaz Eşya Tamiri",
-    "homeDesc": "{DISTRICT}, {CITY} bölgesinde aynı gün telefon ekran değişimi, laptop anakart onarımı ve beyaz eşya servisi. Ücretsiz arıza tespiti ve {WARRANTY_DAYS} gün gerçek garanti.",
+    "homeTitle": "Cep Telefonu Notebook Hastanesi — CNH Teknik Servis | Konak, İzmir",
+    "homeDesc": "{DISTRICT}, {CITY} bölgesinde aynı gün telefon ekran değişimi, laptop ve Nintendo Switch anakart onarımı ve beyaz eşya servisi. Ücretsiz arıza tespiti ve {WARRANTY_DAYS} gün gerçek garanti.",
     "siteName": "{SHOP_NAME}"
   },
   "nav": {
@@ -49,12 +49,21 @@
     "yearsLabel": "Yıllık Tecrübe",
     "repairedLabel": "Onarılan Cihaz",
     "warrantyLabel": "Parça & İşçilik Garantisi",
-    "days": "Gün"
+    "days": "Gün",
+    "freeValue": "Ücretsiz",
+    "freeLabel": "Arıza Tespiti",
+    "expressValue": "45 Dk",
+    "expressLabel": "Ortalama Ekspres Onarım",
+    "privacyValue": "%100",
+    "privacyLabel": "Veri Gizliliği & Güvenliği",
+    "labValue": "ESD",
+    "labLabel": "Mikroskop & Lehim Atölyesi",
+    "locationLabel": "Şair Eşref Blv., İzmir"
   },
   "marquee": "ÜCRETSİZ ARIZA TESPİTİ • GARANTİ DAHİL • AYNI GÜN TESLİM • ORİJİNAL KALİTE PARÇA",
   "about": {
     "headline": "Tamir işi güven işidir.",
-    "body": "Yıllardır {DISTRICT} ve çevresinde telefon, laptop ve beyaz eşyaları çöpe gitmekten kurtarıyoruz. Gereksiz parça değişimi yapmıyor, 'yarın gel' deyip oyalamıyoruz.",
+    "body": "Yıllardır {DISTRICT} ve {CITY} genelinde telefon, laptop, Nintendo Switch ve beyaz eşyaları çöpe gitmekten kurtarıyoruz. Gereksiz parça değişimi yapmıyor, 'yarın gel' deyip oyalamıyoruz.",
     "trait1": "ESD korumalı tezgahlar",
     "trait2": "Mikroskop altı anakart işçiliği",
     "trait3": "Faturada yazan net parça bilgisi",
@@ -75,7 +84,7 @@
         "slug": "/laptop-tamiri",
         "titleLine1": "Laptop",
         "titleLine2": "Onarımı",
-        "desc": "Anakart mikro-lehimleme, SSD/RAM yükseltme, fan bakımı ve ekran değişimi. Verileriniz güvende.",
+        "desc": "Anakart mikro-lehimleme, Nintendo Switch tamiri, SSD/RAM yükseltme ve fan bakımı. Verileriniz güvende.",
         "cta": "Detayları Gör"
       },
       {
@@ -89,9 +98,9 @@
   },
   "commonRepairs": {
     "headline": "Sık Yapılan İşlemler",
-    "subline": "En çok gelen arızalar ve başlangıç fiyatları.",
-    "from": "başlayan fiyatlarla",
-    "getQuote": "Teklif Al",
+    "subline": "En sık gerçekleştirdiğimiz onarımlar ve ortalama işlem süreleri.",
+    "freeDiagnostics": "Ücretsiz Tespit",
+    "getQuote": "Fiyat Sor",
     "whatsappPrefill": "Merhaba, {title} için fiyat ve süre bilgisi almak istiyorum."
   },
   "steps": {
@@ -139,7 +148,7 @@
   },
   "location": {
     "headline": "Çayımız her zaman taze.",
-    "subline": "Arızalı cihazla da bekleriz. Kadıköy merkezdeki atölyemize doğrudan uğrayabilirsiniz.",
+    "subline": "Konak merkezde, Şair Eşref Bulvarı üzerinde Musullugil İş Merkezi’nde. Çankaya Metro ve Montrö’ye yürüme mesafesinde.",
     "addressLabel": "Adres",
     "hoursLabel": "Çalışma Saatleri",
     "phoneLabel": "Telefon",
@@ -185,7 +194,7 @@
     "kvkkRequired": "Devam etmek için KVKK onayını işaretlemelisiniz."
   },
   "footer": {
-    "handmade": "Kadıköy, İstanbul — Bağımsız Teknik Servis.",
+    "handmade": "Konak, İzmir — CNH Teknik Servis.",
     "rights": "Tüm hakları saklıdır.",
     "kvkk": "KVKK Aydınlatma Metni",
     "cookies": "Çerez Politikası"

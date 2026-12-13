@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "{SHOP_NAME} — Phone, Laptop & Appliance Repair in {DISTRICT}, {CITY}",
-    "homeDesc": "Same-day phone screen repair, laptop motherboard micro-soldering, and home appliance service in {DISTRICT}, {CITY}. Free diagnosis and {WARRANTY_DAYS}-day real warranty.",
+    "homeTitle": "Cep & Notebook Hastanesi — CNH Tech Repair | Konak, İzmir",
+    "homeDesc": "Same-day phone screen repair, laptop and Nintendo Switch motherboard micro-soldering, and home appliance service in {DISTRICT}, {CITY}. Free diagnosis and {WARRANTY_DAYS}-day real warranty.",
     "siteName": "{SHOP_NAME}"
   },
   "nav": {
@@ -49,12 +49,21 @@
     "yearsLabel": "Years Experience",
     "repairedLabel": "Devices Repaired",
     "warrantyLabel": "Parts & Labor Warranty",
-    "days": "Days"
+    "days": "Days",
+    "freeValue": "Free",
+    "freeLabel": "Diagnostics",
+    "expressValue": "45 Min",
+    "expressLabel": "Avg. Express Repair",
+    "privacyValue": "100%",
+    "privacyLabel": "Data Privacy & Safety",
+    "labValue": "ESD",
+    "labLabel": "Micro-Soldering Lab",
+    "locationLabel": "Şair Eşref Blvd, İzmir"
   },
   "marquee": "FREE DIAGNOSIS • WARRANTY INCLUDED • SAME-DAY REPAIR • GENUINE QUALITY PARTS",
   "about": {
     "headline": "Repair is a matter of trust.",
-    "body": "For years we've saved phones, laptops, and appliances around {DISTRICT} from ending up in drawers or landfills. No unnecessary part swaps, and no 'come back tomorrow' runarounds.",
+    "body": "For years we've saved phones, laptops, Nintendo Switch consoles, and appliances across {DISTRICT} and {CITY} from ending up in drawers or landfills. No unnecessary part swaps, and no 'come back tomorrow' runarounds.",
     "trait1": "ESD-safe workbenches",
     "trait2": "Microscope-level board repair",
     "trait3": "Exact part specs written on your invoice",
@@ -75,7 +84,7 @@
         "slug": "/en/laptop-repair",
         "titleLine1": "Laptop",
         "titleLine2": "Repair",
-        "desc": "Motherboard micro-soldering, SSD/RAM upgrades, thermal cleaning, and panel swaps. Your data stays untouched.",
+        "desc": "Motherboard micro-soldering, Nintendo Switch repair, SSD/RAM upgrades, and thermal cleaning. Your data stays untouched.",
         "cta": "View Details"
       },
       {
@@ -89,8 +98,8 @@
   },
   "commonRepairs": {
     "headline": "Common Repairs",
-    "subline": "Most frequent fixes and starting prices.",
-    "from": "starting from",
+    "subline": "Our most frequent repairs and typical turnaround times.",
+    "freeDiagnostics": "Free Diagnostics",
     "getQuote": "Get Quote",
     "whatsappPrefill": "Hi, I'd like a quote and turnaround time for {title}."
   },
@@ -139,7 +148,7 @@
   },
   "location": {
     "headline": "Fresh tea is always brewing.",
-    "subline": "Broken gadgets welcome too. Drop by our workshop in central Kadıköy.",
+    "subline": "Located in Musullugil Business Center on Şair Eşref Blvd in central Konak, within walking distance of Çankaya Metro and Montrö.",
     "addressLabel": "Address",
     "hoursLabel": "Opening Hours",
     "phoneLabel": "Phone",
@@ -185,7 +194,7 @@
     "kvkkRequired": "Please accept the privacy notice to continue."
   },
   "footer": {
-    "handmade": "Kadıköy, Istanbul — Independent Repair Workshop.",
+    "handmade": "Konak, İzmir — CNH Tech Repair.",
     "rights": "All rights reserved.",
     "kvkk": "Privacy Notice (KVKK)",
     "cookies": "Cookie Policy"

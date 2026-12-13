@@ -9,7 +9,8 @@ export interface Props {
 const { locale } = Astro.props;
 const t = getTranslations(locale);
 const hours = locale === 'tr' ? siteConfig.HOURS.TR : siteConfig.HOURS.EN;
-const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteConfig.GEO.LNG}&z=15&output=embed`;
+const buildingNote = locale === 'tr' ? siteConfig.BUILDING_NOTE_TR : siteConfig.BUILDING_NOTE_EN;
+const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.MAP_QUERY)}&z=16&output=embed`;
 const waUrl = buildWhatsAppUrl(
   locale === 'tr'
     ? 'Merhaba, cihazım için bilgi almak istiyorum.'
@@ -31,7 +32,8 @@ const waUrl = buildWhatsAppUrl(
         <dl class="space-y-4 text-sm">
           <div>
             <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.addressLabel}</dt>
-            <dd class="font-semibold text-base text-[#0F172A] mt-0.5">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</dd>
+            <dd class="font-semibold text-base text-[#0F172A] mt-0.5">{siteConfig.ADDRESS} {siteConfig.DISTRICT}/{siteConfig.CITY}, Türkiye</dd>
+            <dd class="text-xs text-[#475569] mt-1">{buildingNote} · {siteConfig.PLUS_CODE}</dd>
           </div>
           <div>
             <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.hoursLabel}</dt>

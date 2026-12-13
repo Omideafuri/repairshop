@@ -9,37 +9,148 @@ export interface Props {
 const { locale } = Astro.props;
 const t = getTranslations(locale);
 const devicesRepaired = locale === 'en' ? '14,500+' : siteConfig.DEVICES_REPAIRED;
+
+const items = [
+  {
+    id: 'rating',
+    isRating: true,
+    value: siteConfig.RATING,
+    label: `${t.trust.ratingLabel} (${siteConfig.REVIEW_COUNT} ${t.trust.reviewsSuffix})`,
+    href: siteConfig.GOOGLE_MAPS_URL,
+  },
+  {
+    id: 'years',
+    value: `${siteConfig.YEARS_IN_BUSINESS}+`,
+    label: t.trust.yearsLabel,
+  },
+  {
+    id: 'repaired',
+    value: devicesRepaired,
+    label: t.trust.repairedLabel,
+  },
+  {
+    id: 'warranty',
+    value: `${siteConfig.WARRANTY_DAYS} ${t.trust.days}`,
+    label: t.trust.warrantyLabel,
+  },
+  {
+    id: 'free',
+    value: t.trust.freeValue,
+    label: t.trust.freeLabel,
+  },
+  {
+    id: 'express',
+    value: t.trust.expressValue,
+    label: t.trust.expressLabel,
+  },
+  {
+    id: 'privacy',
+    value: t.trust.privacyValue,
+    label: t.trust.privacyLabel,
+  },
+  {
+    id: 'lab',
+    value: t.trust.labValue,
+    label: t.trust.labLabel,
+  },
+  {
+    id: 'location',
+    value: siteConfig.DISTRICT,
+    label: t.trust.locationLabel,
+  },
+];
 ---
 
-<section class="bg-white border-y border-slate-900/8">
-  <div class="container-editorial py-8">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-      <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
-          <span class="text-[#1D5FD6]">★</span> {siteConfig.RATING}
-        </p>
-        <p class="text-xs md:text-sm text-[#475569] font-medium">
-          {t.trust.ratingLabel} ({siteConfig.REVIEW_COUNT}+ {t.trust.reviewsSuffix})
-        </p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
-          {siteConfig.YEARS_IN_BUSINESS}+
-        </p>
-        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.yearsLabel}</p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
-          {devicesRepaired}
-        </p>
-        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.repairedLabel}</p>
-      </div>
-      <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
-          {siteConfig.WARRANTY_DAYS} {t.trust.days}
-        </p>
-        <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.warrantyLabel}</p>
-      </div>
+<section
+  class="bg-white border-y border-slate-900/8 py-7 overflow-hidden relative"
+  aria-label={locale === 'tr' ? 'Güven ve hizmet göstergeleri' : 'Trust and service highlights'}
+>
+  <div class="trust-ticker-viewport [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+    <div class="trust-ticker-wrapper flex w-max hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+      <ul class="flex shrink-0 items-center list-none m-0 p-0">
+        {items.map((item) => (
+          <li class="flex items-center shrink-0 px-8 lg:px-10 border-r border-slate-900/10">
+            <div>
+              <p class="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.02em] text-[#0F172A] tabular-nums whitespace-nowrap leading-tight">
+                {item.isRating && <span class="text-[#1D5FD6]">★</span>}{' '}
+                {item.value}
+              </p>
+              <p class="text-xs sm:text-[13px] text-[#475569] mt-1 whitespace-nowrap font-medium">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-[#1D5FD6] transition-colors"
+                  >
+                    {item.label} ↗
+                  </a>
+                ) : (
+                  item.label
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <ul class="trust-ticker-duplicate flex shrink-0 items-center list-none m-0 p-0" aria-hidden="true">
+        {items.map((item) => (
+          <li class="flex items-center shrink-0 px-8 lg:px-10 border-r border-slate-900/10">
+            <div>
+              <p class="font-display text-2xl sm:text-[28px] font-extrabold tracking-[-0.02em] text-[#0F172A] tabular-nums whitespace-nowrap leading-tight">
+                {item.isRating && <span class="text-[#1D5FD6]">★</span>}{' '}
+                {item.value}
+              </p>
+              <p class="text-xs sm:text-[13px] text-[#475569] mt-1 whitespace-nowrap font-medium">
+                {item.href ? `${item.label} ↗` : item.label}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
+
+<style>
+  .trust-ticker-viewport {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  @keyframes trust-ticker {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .trust-ticker-wrapper {
+    animation: trust-ticker 42s linear infinite;
+    will-change: transform;
+  }
+
+  .trust-ticker-wrapper:hover,
+  .trust-ticker-wrapper:focus-within {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trust-ticker-viewport {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .trust-ticker-wrapper {
+      animation: none;
+      transform: none;
+    }
+
+    .trust-ticker-duplicate {
+      display: none;
+    }
+  }
+</style>

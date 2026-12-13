@@ -33,8 +33,8 @@ const title = isKvkk
           </p>
           <p>
             {locale === 'tr'
-              ? `Verileriniz üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için ${siteConfig.EMAIL} adresinden bize ulaşabilirsiniz.`
-              : `Your data is never sold or shared for marketing. Contact ${siteConfig.EMAIL} for data access or deletion requests.`}
+              ? `Verileriniz üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için ${siteConfig.EMAIL || siteConfig.PHONE_DISPLAY} üzerinden bize ulaşabilirsiniz.`
+              : `Your data is never sold or shared for marketing. Contact ${siteConfig.EMAIL || siteConfig.PHONE_DISPLAY} for data access or deletion requests.`}
           </p>
         </div>
       ) : (

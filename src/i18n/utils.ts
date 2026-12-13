@@ -28,13 +28,6 @@ export function tFormat(template: string, vars: Record<string, string | number> 
 }
 
 /**
- * Formats currency: 1.250 ₺ (TR) or 1,250 ₺ (EN)
- */
-export function formatTL(amount: number, locale: Locale = 'tr'): string {
-  return `${new Intl.NumberFormat(locale === 'en' ? 'en-US' : 'tr-TR').format(amount)} ₺`;
-}
-
-/**
  * Builds contextual WhatsApp link using siteConfig.WHATSAPP_NUMBER
  */
 export function buildWhatsAppUrl(message: string): string {

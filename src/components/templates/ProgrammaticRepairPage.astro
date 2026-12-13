@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../islands/FaqAccordion';
 import { siteConfig } from '../../config/site';
-import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../../i18n/utils';
+import { buildWhatsAppUrl, getTranslations, tFormat, type Locale } from '../../i18n/utils';
 
 export interface RepairItem {
   id: string;
@@ -15,8 +15,6 @@ export interface RepairItem {
   titleEn: string;
   issueTr: string;
   issueEn: string;
-  priceMin: number;
-  priceMax: number;
   durationTr: string;
   durationEn: string;
   introTr: string;
@@ -44,8 +42,8 @@ const faqs = (locale === 'tr' ? repair.faqTr : repair.faqEn).map((f) => ({
 
 const alternateUrl = locale === 'tr' ? `/en/repair/${repair.slugEn}` : `/tamir/${repair.slugTr}`;
 const waMessage = locale === 'tr'
-  ? `Merhaba, ${title} için fiyat almak istiyorum.`
-  : `Hi, I'd like a quote for ${title}.`;
+  ? `Merhaba, ${title} için fiyat ve süre bilgisi almak istiyorum.`
+  : `Hi, I'd like a quote and turnaround time for ${title}.`;
 const waUrl = buildWhatsAppUrl(waMessage);
 
 const serviceSchema = {
@@ -57,12 +55,6 @@ const serviceSchema = {
     '@type': 'LocalBusiness',
     name: siteConfig.SHOP_NAME,
     telephone: siteConfig.PHONE,
-  },
-  offers: {
-    '@type': 'AggregateOffer',
-    priceCurrency: 'TRY',
-    lowPrice: repair.priceMin,
-    highPrice: repair.priceMax,
   },
 };
 
@@ -93,40 +85,40 @@ const faqSchema = {
   alternateUrl={alternateUrl}
   schemas={[serviceSchema, breadcrumbSchema, faqSchema]}
 >
-  <section class="page-hero-pad">
+  <section class="page-hero-pad bg-[#F4F7FA]">
     <div class="container-editorial max-w-4xl space-y-8">
       <p class="text-xs font-semibold uppercase tracking-wider text-[#475569]">{repair.brand} · {repair.device}</p>
       <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-[#0F172A]">
         {title}
       </h1>
-      <p class="text-lg text-[var(--text-muted)] leading-relaxed">{intro}</p>
+      <p class="text-lg text-[#475569] leading-relaxed">{intro}</p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white border border-[var(--border-subtle)] rounded-3xl p-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-white border border-slate-900/8 rounded-3xl p-6">
         <div>
-          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
-            {locale === 'tr' ? 'Fiyat Aralığı' : 'Price Range'}
+          <span class="text-xs text-[#475569] uppercase font-semibold">
+            {locale === 'tr' ? 'Arıza Tespiti' : 'Diagnostics'}
           </span>
-          <p class="font-display font-extrabold text-2xl text-[#1D5FD6] tabular-nums mt-1">
-            {formatTL(repair.priceMin, locale)} – {formatTL(repair.priceMax, locale)}
+          <p class="font-display font-extrabold text-2xl text-[#1D5FD6] mt-1">
+            {locale === 'tr' ? 'Ücretsiz' : 'Free'}
           </p>
         </div>
         <div>
-          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
+          <span class="text-xs text-[#475569] uppercase font-semibold">
             {locale === 'tr' ? 'Teslim Süresi' : 'Turnaround'}
           </span>
-          <p class="font-display font-extrabold text-2xl mt-1">{duration}</p>
+          <p class="font-display font-extrabold text-2xl text-[#0F172A] mt-1">{duration}</p>
         </div>
         <div>
-          <span class="text-xs text-[var(--text-muted)] uppercase font-semibold">
+          <span class="text-xs text-[#475569] uppercase font-semibold">
             {locale === 'tr' ? 'Garanti' : 'Warranty'}
           </span>
-          <p class="font-display font-extrabold text-2xl mt-1">
+          <p class="font-display font-extrabold text-2xl text-[#0F172A] mt-1">
             {siteConfig.WARRANTY_DAYS} {t.trust.days}
           </p>
         </div>
       </div>
 
-      <div class="bg-[var(--bg-primary)] border border-[var(--border-subtle)] rounded-2xl p-5 text-sm">
+      <div class="bg-white border border-slate-900/8 rounded-2xl p-5 text-sm text-[#0F172A]">
         <strong>{locale === 'tr' ? 'Tipik Belirti:' : 'Typical Symptom:'}</strong> {issue}
       </div>
 
@@ -138,12 +130,12 @@ const faqSchema = {
           data-track="whatsapp_click_programmatic"
           class="min-h-[52px] inline-flex items-center rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-7 py-3.5 transition-colors"
         >
-          {t.cta.whatsapp}
+          {t.hero.triageCta}
         </a>
         <a
           href={`tel:${siteConfig.PHONE.replace(/\s+/g, '')}`}
           data-track="phone_click_programmatic"
-          class="min-h-[52px] inline-flex items-center rounded-full border border-slate-900/15 hover:border-slate-900/35 bg-white text-[#0F172A] font-semibold text-sm px-7 py-3.5 transition-colors"
+          class="min-h-[52px] inline-flex items-center rounded-full border border-slate-900/20 bg-white/80 hover:bg-white hover:border-slate-900/40 text-[#0F172A] font-medium text-sm px-7 py-3.5 transition-all"
         >
           {t.cta.call} ({siteConfig.PHONE_DISPLAY})
         </a>

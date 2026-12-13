@@ -32,8 +32,7 @@ const localBusinessSchema = {
   '@type': 'LocalBusiness',
   name: siteConfig.SHOP_NAME,
   telephone: siteConfig.PHONE,
-  email: siteConfig.EMAIL,
-  priceRange: siteConfig.PRICE_RANGE,
+  ...(siteConfig.EMAIL ? { email: siteConfig.EMAIL } : {}),
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.ADDRESS,

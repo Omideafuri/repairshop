@@ -13,10 +13,11 @@ const t = getTranslations(locale);
 const isTr = locale === 'tr';
 const waUrl = buildWhatsAppUrl(isTr ? 'Merhaba, tamir hakkında bilgi almak istiyorum.' : 'Hi, I have a question about a repair.');
 const mailUrl = buildMailtoUrl(isTr ? 'Tamir Talebi' : 'Repair Inquiry');
-const mapEmbedSrc = `https://www.google.com/maps?q=${siteConfig.GEO.LAT},${siteConfig.GEO.LNG}&z=15&output=embed`;
+const mapEmbedSrc = `https://www.google.com/maps?q=${encodeURIComponent(siteConfig.MAP_QUERY)}&z=16&output=embed`;
+const buildingNote = isTr ? siteConfig.BUILDING_NOTE_TR : siteConfig.BUILDING_NOTE_EN;
 const transitNote = isTr
-  ? 'Kadıköy merkezde, metro ve vapur iskelesine yürüme mesafesinde. Kısa süreli araç bırakma ve kolay teslim noktası.'
-  : 'Central Kadıköy, within walking distance of the metro and ferry pier. Easy drop-off access.';
+  ? 'Konak merkezde, Şair Eşref Bulvarı üzerinde Musullugil İş Merkezi’nde. Çankaya Metro ve Montrö’ye yürüme mesafesinde.'
+  : 'Located in Musullugil Business Center on Şair Eşref Blvd in central Konak, within walking distance of Çankaya Metro and Montrö.';
 ---
 
 <BaseLayout
@@ -44,7 +45,8 @@ const transitNote = isTr
         <dl class="bg-white border border-slate-900/8 rounded-3xl p-6 md:p-8 divide-y divide-slate-900/6 text-sm flex-1">
           <div class="pb-4">
             <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">{t.location.addressLabel}</dt>
-            <dd class="font-semibold text-base text-[#0F172A] mt-1">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</dd>
+            <dd class="font-semibold text-base text-[#0F172A] mt-1">{siteConfig.ADDRESS} {siteConfig.DISTRICT}/{siteConfig.CITY}, Türkiye</dd>
+            <dd class="text-xs text-[#475569] mt-1">{buildingNote} · {siteConfig.PLUS_CODE}</dd>
             <dd class="text-xs text-[#475569] mt-1.5 leading-relaxed">{transitNote}</dd>
           </div>
           <div class="py-4">
@@ -62,19 +64,21 @@ const transitNote = isTr
               </a>
             </dd>
           </div>
-          <div class="pt-4">
-            <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">
-              {isTr ? 'E-POSTA' : 'EMAIL'}
-            </dt>
-            <dd class="mt-1">
-              <a
-                href={mailUrl}
-                class="font-semibold text-base text-[#0F172A] hover:text-[#1D5FD6] transition-colors"
-              >
-                {siteConfig.EMAIL}
-              </a>
-            </dd>
-          </div>
+          {siteConfig.EMAIL && (
+            <div class="pt-4">
+              <dt class="text-xs uppercase tracking-wider text-[#475569] font-semibold">
+                {isTr ? 'E-POSTA' : 'EMAIL'}
+              </dt>
+              <dd class="mt-1">
+                <a
+                  href={mailUrl}
+                  class="font-semibold text-base text-[#0F172A] hover:text-[#1D5FD6] transition-colors"
+                >
+                  {siteConfig.EMAIL}
+                </a>
+              </dd>
+            </div>
+          )}
         </dl>
 
         <div class="flex flex-wrap gap-3">

@@ -71,12 +71,14 @@ const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquir
               WhatsApp: +{siteConfig.WHATSAPP_NUMBER}
             </a>
           </li>
-          <li>
-            <a href={mailUrl} data-track="email_click" class="hover:text-[#1D5FD6] transition-colors">
-              {siteConfig.EMAIL}
-            </a>
-          </li>
-          <li class="text-slate-400">{siteConfig.ADDRESS}, {siteConfig.DISTRICT}/{siteConfig.CITY}</li>
+          {siteConfig.EMAIL && (
+            <li>
+              <a href={mailUrl} data-track="email_click" class="hover:text-[#1D5FD6] transition-colors">
+                {siteConfig.EMAIL}
+              </a>
+            </li>
+          )}
+          <li class="text-slate-400">{siteConfig.ADDRESS} {siteConfig.DISTRICT}/{siteConfig.CITY} ({locale === 'tr' ? siteConfig.BUILDING_NOTE_TR : siteConfig.BUILDING_NOTE_EN})</li>
           <li class="text-slate-400">{hours}</li>
         </ul>
       </div>
@@ -87,7 +89,7 @@ const mailUrl = buildMailtoUrl(locale === 'tr' ? 'Tamir Talebi' : 'Repair Inquir
       <div class="flex flex-wrap items-center gap-5">
         <a href={routeMap.kvkk[locale]} class="hover:text-white transition-colors">{t.footer.kvkk}</a>
         <a href={routeMap.cookies[locale]} class="hover:text-white transition-colors">{t.footer.cookies}</a>
-        <span>© {new Date().getFullYear()} {siteConfig.SHOP_NAME}. {t.footer.rights}</span>
+        <span>© {new Date().getFullYear()} {siteConfig.COPYRIGHT_NAME}. {t.footer.rights}</span>
       </div>
     </div>
   </div>
