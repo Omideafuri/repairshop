@@ -15,7 +15,7 @@
       "laptopTitle": "Laptop Repair",
       "laptopDesc": "Board micro-soldering, SSD/RAM, fan & screen",
       "applianceTitle": "Appliance Service",
-      "applianceDesc": "Washer, dishwasher, fridge & on-site service",
+      "applianceDesc": "Robot vacuums, dishwashers, refrigerators, and boilers. Fast diagnostics and warranted repair.",
       "viewAll": "View all services"
     }
   },
@@ -103,7 +103,7 @@
         "slug": "/en/appliance-repair",
         "titleLine1": "Appliance",
         "titleLine2": "Service",
-        "desc": "Washing machines, dishwashers, fridges, and combi boilers. Same-day on-site diagnosis at your home.",
+        "desc": "Robot vacuums, dishwashers, refrigerators, and boilers. Fast diagnostics and warranted repair.",
         "cta": "View Details"
       }
     ]

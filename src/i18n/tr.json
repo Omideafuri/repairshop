@@ -15,7 +15,7 @@
       "laptopTitle": "Laptop Onarımı",
       "laptopDesc": "Anakart mikro-lehim, SSD/RAM, fan ve ekran",
       "applianceTitle": "Beyaz Eşya Servisi",
-      "applianceDesc": "Çamaşır, bulaşık, buzdolabı ve yerinde servis",
+      "applianceDesc": "Robot süpürge, bulaşık makinesi, buzdolabı ve kombi. Hızlı arıza tespiti ve garantili onarım.",
       "viewAll": "Tüm hizmetleri gör"
     }
   },
@@ -103,7 +103,7 @@
         "slug": "/beyaz-esya-tamiri",
         "titleLine1": "Beyaz Eşya",
         "titleLine2": "Servisi",
-        "desc": "Çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi. Aynı gün yerinde arıza tespiti.",
+        "desc": "Robot süpürge, bulaşık makinesi, buzdolabı ve kombi. Hızlı arıza tespiti ve garantili onarım.",
         "cta": "Detayları Gör"
       }
     ]

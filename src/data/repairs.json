@@ -288,38 +288,38 @@
     ]
   },
   {
-    "id": "bosch-washing-machine",
+    "id": "roborock-lidar-repair",
     "category": "appliance",
-    "brand": "Bosch",
-    "device": "Çamaşır Makinesi",
-    "slugTr": "bosch-camasir-makinesi-tamiri",
-    "slugEn": "bosch-washing-machine-repair",
-    "titleTr": "Bosch Çamaşır Makinesi Tamiri",
-    "titleEn": "Bosch Washing Machine Repair",
-    "issueTr": "Su boşaltmama, sıkma yapmama veya E18/F21 hatası",
-    "issueEn": "Not draining, won't spin, or E18/F21 error",
-    "durationTr": "Aynı gün yerinde",
-    "durationEn": "Same-day on-site",
-    "introTr": "Bosch çamaşır makineniz su boşaltmıyor, kazan dönmüyor ya da hata kodu veriyorsa {DISTRICT} içinde aynı gün evinize gelip yerinde onarıyoruz.",
-    "introEn": "Bosch washer stuck mid-cycle or showing E18? We come to your home in {DISTRICT} the same day for on-site diagnosis and repair.",
+    "brand": "Roborock / Xiaomi",
+    "device": "Robot Süpürge",
+    "slugTr": "roborock-lidar-sensor-tamiri",
+    "slugEn": "roborock-lidar-sensor-repair",
+    "titleTr": "Robot Süpürge LiDAR / LDS Sensör Onarımı",
+    "titleEn": "Robot Vacuum LiDAR / LDS Sensor Repair",
+    "issueTr": "Harita çıkarmıyor, LDS kule dönmüyor veya Lazer Hatası 1",
+    "issueEn": "Fails to map, LDS turret stalled, or Error 1 laser fault",
+    "durationTr": "2 saat",
+    "durationEn": "2 hours",
+    "introTr": "Roborock veya Xiaomi robot süpürgeniz harita çıkarmıyor, olduğu yerde dönüyor ya da LDS sensör hatası veriyorsa {DISTRICT} atölyemizde lazer modülü ve anakartı aynı gün onarıyoruz.",
+    "introEn": "Robot vacuum failing to map, spinning in circles, or showing an LDS sensor error? We repair the laser turret, drive belt, and mainboard the same day at our {DISTRICT} lab.",
     "faqTr": [
       {
-        "q": "Makineyi atölyeye götürmeniz gerekir mi?",
-        "a": "Vakaların %90'ında pompa, kömür, rezistans ve kart arızalarını evde çözüyoruz."
+        "q": "Sadece kayış değişimi mi gerekir yoksa tüm LiDAR modülü mü?",
+        "a": "Ücretsiz arıza tespitinde motor, kayış ve lazer diyotunu ayrı ayrı test ediyoruz; sadece arızalı parça değişir."
       },
       {
-        "q": "Servis ücreti ne zaman alınır?",
-        "a": "Onarımı onaylarsanız ekstra tespit ücreti alınmaz."
+        "q": "Kayıtlı ev haritalarım silinir mi?",
+        "a": "Sensör onarımında anakart belleğine dokunulmadığı için kayıtlı haritalarınız korunur."
       }
     ],
     "faqEn": [
       {
-        "q": "Do you need to haul the machine away?",
-        "a": "In 90% of cases—pumps, brushes, heaters, boards—we fix it right in your home."
+        "q": "Does it need a full LiDAR module or just the drive belt?",
+        "a": "During free diagnostics we test the motor, belt, and laser diode separately and only replace what is faulty."
       },
       {
-        "q": "How does the call-out fee work?",
-        "a": "Diagnostic fee is waived when you proceed with the repair."
+        "q": "Will my saved floor maps be erased?",
+        "a": "No—sensor repair does not reset mainboard memory, so your saved maps stay intact."
       }
     ]
   },

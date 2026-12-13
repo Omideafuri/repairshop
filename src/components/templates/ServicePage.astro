@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import phoneImg from '../../assets/images/phone-repair.jpg';
 import laptopImg from '../../assets/images/laptop-repair.jpg';
-import applianceImg from '../../assets/images/appliance-repair.jpg';
 import beforeAfterPhone from '../../assets/images/before-after-phone.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FaqAccordion from '../islands/FaqAccordion';
@@ -90,30 +89,30 @@ const metaByCategory = {
     ],
   },
   appliance: {
-    img: applianceImg,
+    img: '/images/blog/robot-vacuum-maintenance.webp',
     turnaroundTr: 'Aynı gün yerinde servis',
     turnaroundEn: 'Same-day on-site visit',
     titleTr: `${siteConfig.DISTRICT} Beyaz Eşya & Kombi Servisi | ${siteConfig.SHOP_NAME}`,
     titleEn: `Home Appliance Repair in ${siteConfig.DISTRICT} | ${siteConfig.SHOP_NAME}`,
-    descTr: `Bosch, Siemens, Arçelik, Beko çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi tamiri. Aynı gün yerinde servis.`,
-    descEn: `Same-day on-site repair for Bosch, Siemens, Arçelik, and Beko washing machines, dishwashers, fridges, and combi boilers.`,
+    descTr: `Roborock, Xiaomi, Bosch, Siemens, Arçelik robot süpürge, bulaşık makinesi, buzdolabı ve kombi tamiri. Hızlı arıza tespiti ve garantili servis.`,
+    descEn: `Fast diagnostics and warranted repair for Roborock, Xiaomi, Bosch, Siemens, and Arçelik robot vacuums, dishwashers, refrigerators, and combi boilers.`,
     h1Tr: 'Beyaz Eşya Servisi',
     h1En: 'Appliance Service',
-    subTr: 'Çamaşır makinesi, bulaşık makinesi, buzdolabı ve kombi arızalarında aynı gün evinize geliyoruz.',
-    subEn: 'Same-day on-site home visits for washing machines, dishwashers, refrigerators, and combi boilers.',
-    problemsTr: ['Çamaşır Makinesi Su Boşaltma & Kart', 'Buzdolabı Soğutmama & Fan', 'Bulaşık Makinesi E15 & Isıtma', 'Kombi Bakımı & Sıcak Su Arızası'],
-    problemsEn: ['Washing Machine Drain & PCB', 'Fridge Cooling & Defrost Faults', 'Dishwasher E15 & Heater Repair', 'Combi Boiler Service & Ignition'],
+    subTr: 'Robot süpürge, bulaşık makinesi, buzdolabı ve kombi arızalarında hızlı tespit ve garantili onarım.',
+    subEn: 'Fast diagnostics and warranted repair for robot vacuums, dishwashers, refrigerators, and combi boilers.',
+    problemsTr: ['Robot Süpürge LiDAR / LDS Sensör Onarımı', 'Robot Süpürge Batarya & Anakart Onarımı', 'Emiş & Fırça Motoru Değişimi', 'Buzdolabı, Bulaşık & Kombi Servisi'],
+    problemsEn: ['Robot Vacuum LiDAR / LDS Sensor Repair', 'Robot Vacuum Battery & PCB Repair', 'Suction & Brush Motor Replacement', 'Fridge, Dishwasher & Boiler Service'],
     cases: [
       {
-        img: applianceImg,
-        titleTr: 'Bosch Çamaşır Makinesi — E18',
-        titleEn: 'Bosch Washer — E18 Drain Fault',
-        beforeTr: 'Kazan su dolu, kapak kilitli',
-        beforeEn: 'Drum full of water, door locked',
-        afterTr: 'Yeni tahliye pompası, evde çözüm',
-        afterEn: 'New drain pump, fixed on-site',
-        timeTr: '50 dk',
-        timeEn: '50 mins',
+        img: '/images/repairs/robot-vacuum-lidar.webp',
+        titleTr: 'Roborock S7 — LiDAR Sensör Hatası',
+        titleEn: 'Roborock S7 — LiDAR Sensor Fault',
+        beforeTr: 'Harita çıkarmıyor, LDS motor dönmüyor',
+        beforeEn: 'Fails to map, LDS turret stalled',
+        afterTr: 'Yeni lazer modülü + sensör kalibrasyonu',
+        afterEn: 'New laser module + sensor calibration',
+        timeTr: '2 saat',
+        timeEn: '2 hrs',
       },
     ],
   },
@@ -212,14 +211,24 @@ const serviceSchema = {
 
       <div class="lg:col-span-5">
         <div class="rounded-3xl overflow-hidden border border-slate-900/8 aspect-[4/3] bg-white">
-          <Image
-            src={metaByCategory.img}
-            alt={isTr ? metaByCategory.h1Tr : metaByCategory.h1En}
-            widths={[480, 800]}
-            sizes="(max-width: 1024px) 100vw, 42vw"
-            loading="eager"
-            class="w-full h-full object-cover"
-          />
+          {typeof metaByCategory.img === 'string' ? (
+            <img
+              src={metaByCategory.img}
+              alt={isTr ? metaByCategory.h1Tr : metaByCategory.h1En}
+              loading="eager"
+              decoding="async"
+              class="w-full h-full object-cover"
+            />
+          ) : (
+            <Image
+              src={metaByCategory.img}
+              alt={isTr ? metaByCategory.h1Tr : metaByCategory.h1En}
+              widths={[480, 800]}
+              sizes="(max-width: 1024px) 100vw, 42vw"
+              loading="eager"
+              class="w-full h-full object-cover"
+            />
+          )}
         </div>
       </div>
     </div>
@@ -306,13 +315,23 @@ const serviceSchema = {
         {metaByCategory.cases.map((c) => (
           <article class="bg-white border border-slate-900/8 rounded-3xl overflow-hidden flex flex-col">
             <div class="relative aspect-[16/10] overflow-hidden bg-[#0F172A]">
-              <Image
-                src={c.img}
-                alt={isTr ? c.titleTr : c.titleEn}
-                widths={[400, 720]}
-                sizes="(max-width: 768px) 100vw, 50vw"
-                class="w-full h-full object-cover"
-              />
+              {typeof c.img === 'string' ? (
+                <img
+                  src={c.img}
+                  alt={isTr ? c.titleTr : c.titleEn}
+                  loading="lazy"
+                  decoding="async"
+                  class="w-full h-full object-cover"
+                />
+              ) : (
+                <Image
+                  src={c.img}
+                  alt={isTr ? c.titleTr : c.titleEn}
+                  widths={[400, 720]}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  class="w-full h-full object-cover"
+                />
+              )}
               <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0F172A]/85 backdrop-blur-sm border border-white/15 font-mono text-[11px] font-semibold text-white tabular-nums">
                 {t.beforeAfter.duration}: {isTr ? c.timeTr : c.timeEn}
               </span>
