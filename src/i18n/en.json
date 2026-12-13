@@ -1,27 +1,31 @@
 {
   "meta": {
     "homeTitle": "Cep & Notebook Hastanesi — CNH Tech Repair | Konak, İzmir",
-    "homeDesc": "Same-day phone screen repair, laptop and Nintendo Switch motherboard micro-soldering, and home appliance service in {DISTRICT}, {CITY}. Free diagnosis and {WARRANTY_DAYS}-day real warranty.",
-    "siteName": "{SHOP_NAME}"
+    "homeDesc": "Same-day phone screen repair, laptop and Nintendo Switch motherboard micro-soldering, and home appliance service in {DISTRICT}, {CITY}. Free diagnosis and {WARRANTY_DAYS}-day real warranty."
   },
   "nav": {
     "services": "Services",
-    "repairs": "Repairs",
     "blog": "Guides",
     "about": "About",
     "contact": "Contact",
-    "getQuote": "Get Quote"
+    "getQuote": "Get Quote",
+    "servicesDropdown": {
+      "phoneTitle": "Phone Repair",
+      "phoneDesc": "Screen, battery, charging port & liquid damage",
+      "laptopTitle": "Laptop Repair",
+      "laptopDesc": "Board micro-soldering, SSD/RAM, fan & screen",
+      "applianceTitle": "Appliance Service",
+      "applianceDesc": "Washer, dishwasher, fridge & on-site service",
+      "viewAll": "View all services"
+    }
   },
   "cta": {
     "whatsapp": "Message on WhatsApp",
     "call": "Call now",
-    "letsTalk": "Let's Talk",
     "getQuote": "Get a Quote",
-    "sendMessage": "Send Message",
     "viewAll": "View All"
   },
   "hero": {
-    "badge": "{DISTRICT}, {CITY} • Same-Day Repair",
     "statusPill": "Same-Day Express Service · Avg. 45 Min",
     "headlineLine1": "Broken Today,",
     "headlineLine2": "Fixed Today.",
@@ -35,13 +39,22 @@
     "trust3Title": "No Surprises",
     "trust3Sub": "Upfront Price",
     "pins": [
-      { "id": "camera", "title": "Camera Module", "detail": "OEM Part · Laser Calibration" },
-      { "id": "battery", "title": "Battery Replacement", "detail": "45 Min · 100% Battery Health" },
-      { "id": "board", "title": "Logic Board Micro-Solder", "detail": "Microscope Repair · 180-Day Warranty" }
-    ],
-    "descriptor1": "Free Diagnosis",
-    "descriptor2": "{WARRANTY_DAYS}-Day Warranty",
-    "descriptor3": "No Surprise Bills"
+      {
+        "id": "camera",
+        "title": "Camera Module",
+        "detail": "OEM Part · Laser Calibration"
+      },
+      {
+        "id": "battery",
+        "title": "Battery Replacement",
+        "detail": "45 Min · 100% Battery Health"
+      },
+      {
+        "id": "board",
+        "title": "Logic Board Micro-Solder",
+        "detail": "Microscope Repair · 180-Day Warranty"
+      }
+    ]
   },
   "trust": {
     "ratingLabel": "Google Rating",
@@ -60,7 +73,6 @@
     "labLabel": "Micro-Soldering Lab",
     "locationLabel": "Şair Eşref Blvd, İzmir"
   },
-  "marquee": "FREE DIAGNOSIS • WARRANTY INCLUDED • SAME-DAY REPAIR • GENUINE QUALITY PARTS",
   "about": {
     "headline": "Repair is a matter of trust.",
     "body": "For years we've saved phones, laptops, Nintendo Switch consoles, and appliances across {DISTRICT} and {CITY} from ending up in drawers or landfills. No unnecessary part swaps, and no 'come back tomorrow' runarounds.",
@@ -103,32 +115,6 @@
     "getQuote": "Get Quote",
     "whatsappPrefill": "Hi, I'd like a quote and turnaround time for {title}."
   },
-  "steps": {
-    "pill": "How It Works",
-    "headline": "Back in working order in four simple steps.",
-    "items": [
-      {
-        "num": "01",
-        "title": "Tell us what's wrong",
-        "desc": "Message us on WhatsApp, call, or drop by with your device model and symptoms."
-      },
-      {
-        "num": "02",
-        "title": "Free diagnosis",
-        "desc": "We inspect the hardware and pinpoint the real fault. Zero diagnostic fee, ever."
-      },
-      {
-        "num": "03",
-        "title": "You approve the price",
-        "desc": "You get an exact quote and timeline. Say no, and you take your device back with zero charge."
-      },
-      {
-        "num": "04",
-        "title": "We fix it, you pick it up",
-        "desc": "Repaired with a {WARRANTY_DAYS}-day warranty, tested in front of you, and ready to go."
-      }
-    ]
-  },
   "brands": {
     "pill": "Brands We Service",
     "headline": "Regular guests on our workbench"
@@ -155,19 +141,6 @@
     "openMaps": "Open in Google Maps",
     "loadMap": "Load Interactive Map",
     "mapPrivacyNote": "For your privacy and speed, the map loads only when you click."
-  },
-  "closing": {
-    "headline": "Okay, enough scrolling. Send us a message.",
-    "subline": "Your device is one quick message away from working again."
-  },
-  "overlay": {
-    "headlineLine1": "Something",
-    "headlineLine2": "broken?",
-    "headlineLine3": "Tell us.",
-    "close": "Close",
-    "directTitle": "Direct Channels",
-    "formTitle": "Or Send a Quick Request",
-    "socialTitle": "Follow Us"
   },
   "form": {
     "name": "Full Name",

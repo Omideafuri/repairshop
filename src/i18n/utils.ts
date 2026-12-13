@@ -1,6 +1,6 @@
 import tr from './tr.json';
 import en from './en.json';
-import { siteConfig } from '../site.config';
+import { siteConfig } from '../config/site';
 
 export type Locale = 'tr' | 'en';
 export const translations = { tr, en } as const;

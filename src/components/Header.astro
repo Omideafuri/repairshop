@@ -25,13 +25,13 @@ const aboutHref = routeMap.about[locale];
 const contactHref = routeMap.contact[locale];
 
 const currentPath = Astro.url.pathname;
+const isPhoneActive = currentPath.includes('/telefon-tamiri') || currentPath.includes('/phone-repair');
+const isLaptopActive = currentPath.includes('/laptop-tamiri') || currentPath.includes('/laptop-repair');
+const isApplianceActive = currentPath.includes('/beyaz-esya-tamiri') || currentPath.includes('/appliance-repair');
 const isServices =
-  currentPath.includes('/telefon-tamiri') ||
-  currentPath.includes('/laptop-tamiri') ||
-  currentPath.includes('/beyaz-esya-tamiri') ||
-  currentPath.includes('/phone-repair') ||
-  currentPath.includes('/laptop-repair') ||
-  currentPath.includes('/appliance-repair') ||
+  isPhoneActive ||
+  isLaptopActive ||
+  isApplianceActive ||
   currentPath.includes('/tamir/') ||
   currentPath.includes('/repair/');
 const isBlog = currentPath.includes('/blog');
@@ -41,12 +41,36 @@ const isHome =
   !isServices && !isBlog && !isAbout && !isContact &&
   (currentPath === '/' || currentPath === '/en' || currentPath === '/en/');
 
+const serviceItems = [
+  {
+    id: 'phone',
+    title: t.nav.servicesDropdown.phoneTitle,
+    desc: t.nav.servicesDropdown.phoneDesc,
+    href: routeMap.phone[locale],
+    active: isPhoneActive,
+  },
+  {
+    id: 'laptop',
+    title: t.nav.servicesDropdown.laptopTitle,
+    desc: t.nav.servicesDropdown.laptopDesc,
+    href: routeMap.laptop[locale],
+    active: isLaptopActive,
+  },
+  {
+    id: 'appliance',
+    title: t.nav.servicesDropdown.applianceTitle,
+    desc: t.nav.servicesDropdown.applianceDesc,
+    href: routeMap.appliance[locale],
+    active: isApplianceActive,
+  },
+] as const;
+
 const navLinks = [
-  { label: locale === 'tr' ? 'Ana Sayfa' : 'Home', href: homeHref, active: isHome },
-  { label: t.nav.services, href: servicesHref, active: isServices },
-  { label: t.nav.blog, href: blogHref, active: isBlog },
-  { label: t.nav.about, href: aboutHref, active: isAbout },
-  { label: t.nav.contact, href: contactHref, active: isContact },
+  { id: 'home', label: locale === 'tr' ? 'Ana Sayfa' : 'Home', href: homeHref, active: isHome },
+  { id: 'services', label: t.nav.services, href: servicesHref, active: isServices },
+  { id: 'blog', label: t.nav.blog, href: blogHref, active: isBlog },
+  { id: 'about', label: t.nav.about, href: aboutHref, active: isAbout },
+  { id: 'contact', label: t.nav.contact, href: contactHref, active: isContact },
 ];
 ---
 
@@ -68,18 +92,126 @@ const navLinks = [
 
     <!-- Clean Center Text Links (Desktop) -->
     <nav aria-label={locale === 'tr' ? 'Ana Menü' : 'Primary Navigation'} class="hidden lg:flex items-center gap-7">
-      {navLinks.map((link) => (
-        <a
-          href={link.href}
-          aria-current={link.active ? 'page' : undefined}
-          class:list={[
-            'text-sm font-medium transition-colors py-2',
-            link.active ? 'text-[#0F172A] font-semibold' : 'text-slate-600 hover:text-slate-950',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
+      {navLinks.map((link) =>
+        link.id === 'services' ? (
+          <div id="desktop-services-menu" class="relative" data-open="false">
+            <a
+              id="desktop-services-trigger"
+              href={link.href}
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="desktop-services-popover"
+              aria-current={link.active ? 'page' : undefined}
+              class:list={[
+                'inline-flex items-center gap-1 text-sm font-medium transition-colors py-2',
+                link.active ? 'text-[#0F172A] font-semibold' : 'text-slate-600 hover:text-slate-950',
+              ]}
+            >
+              <span>{link.label}</span>
+              <svg
+                id="desktop-services-chevron"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                class="transition-transform duration-200"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </a>
+
+            <!-- Zero-flicker hover bridge + Popover -->
+            <div
+              id="desktop-services-popover"
+              role="region"
+              aria-label={link.label}
+              class="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[340px] z-50 opacity-0 translate-y-1.5 pointer-events-none transition-all duration-150 ease-out"
+            >
+              <div class="bg-white/[0.98] backdrop-blur-md border border-slate-900/10 rounded-2xl shadow-[0_20px_48px_-12px_rgba(15,23,42,0.14)] p-2">
+                <div class="space-y-0.5">
+                  {serviceItems.map((item) => (
+                    <a
+                      href={item.href}
+                      aria-current={item.active ? 'page' : undefined}
+                      class:list={[
+                        'flex items-start gap-3.5 p-3 rounded-xl transition-colors group',
+                        item.active ? 'bg-[#F4F7FA]' : 'hover:bg-[#F4F7FA]',
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          'w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition-colors',
+                          item.active
+                            ? 'bg-[#1D5FD6]/10 text-[#1D5FD6]'
+                            : 'bg-[#F4F7FA] text-[#0F172A] group-hover:bg-[#1D5FD6]/10 group-hover:text-[#1D5FD6]',
+                        ]}
+                      >
+                        {item.id === 'phone' && (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                            <path d="M10 18h4" />
+                          </svg>
+                        )}
+                        {item.id === 'laptop' && (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="12" rx="2" />
+                            <path d="M2 19h20" />
+                          </svg>
+                        )}
+                        {item.id === 'appliance' && (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="2" width="16" height="20" rx="2" />
+                            <path d="M4 7h16" />
+                            <circle cx="12" cy="14" r="4" />
+                          </svg>
+                        )}
+                      </span>
+                      <span class="min-w-0">
+                        <span
+                          class:list={[
+                            'block text-sm font-semibold leading-snug transition-colors',
+                            item.active ? 'text-[#1D5FD6]' : 'text-[#0F172A] group-hover:text-[#1D5FD6]',
+                          ]}
+                        >
+                          {item.title}
+                        </span>
+                        <span class="block text-xs text-[#475569] leading-relaxed mt-0.5">
+                          {item.desc}
+                        </span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+
+                <div class="mt-1 pt-2 border-t border-slate-900/6 px-3 pb-1">
+                  <a
+                    href={servicesHref}
+                    class="text-xs font-semibold text-[#1D5FD6] hover:text-[#174EB5] inline-flex items-center gap-1 transition-colors"
+                  >
+                    {t.nav.servicesDropdown.viewAll} →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <a
+            href={link.href}
+            aria-current={link.active ? 'page' : undefined}
+            class:list={[
+              'text-sm font-medium transition-colors py-2',
+              link.active ? 'text-[#0F172A] font-semibold' : 'text-slate-600 hover:text-slate-950',
+            ]}
+          >
+            {link.label}
+          </a>
+        )
+      )}
     </nav>
 
     <!-- Right Controls -->
@@ -121,13 +253,102 @@ const navLinks = [
     class="lg:hidden border-t border-slate-900/5 bg-white/95 backdrop-blur-md px-6 py-4 space-y-2 shadow-lg"
   >
     <div class="grid grid-cols-1 gap-1 text-sm font-medium text-slate-700">
-      <a href={homeHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Ana Sayfa' : 'Home'}</a>
-      <a href={routeMap.phone[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Telefon Tamiri' : 'Phone Repair'}</a>
-      <a href={routeMap.laptop[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Laptop Onarımı' : 'Laptop Repair'}</a>
-      <a href={routeMap.appliance[locale]} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{locale === 'tr' ? 'Beyaz Eşya Servisi' : 'Appliance Service'}</a>
-      <a href={blogHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.blog}</a>
-      <a href={aboutHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.about}</a>
-      <a href={contactHref} class="min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100">{t.nav.contact}</a>
+      <a
+        href={homeHref}
+        aria-current={isHome ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100',
+          isHome && 'text-[#0F172A] font-semibold bg-[#F4F7FA]',
+        ]}
+      >
+        {locale === 'tr' ? 'Ana Sayfa' : 'Home'}
+      </a>
+
+      <div>
+        <button
+          type="button"
+          id="mobile-services-toggle"
+          aria-expanded={isServices ? 'true' : 'false'}
+          aria-controls="mobile-services-list"
+          class:list={[
+            'w-full min-h-[44px] px-3 rounded-xl flex items-center justify-between hover:bg-slate-100 cursor-pointer',
+            isServices && 'text-[#0F172A] font-semibold',
+          ]}
+        >
+          <span>{t.nav.services}</span>
+          <svg
+            id="mobile-services-chevron"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class:list={['transition-transform duration-200', isServices && 'rotate-180']}
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        <div
+          id="mobile-services-list"
+          hidden={!isServices}
+          class="pl-3 mt-1 space-y-1 border-l border-slate-900/10 ml-3"
+        >
+          {serviceItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={item.active ? 'page' : undefined}
+              class:list={[
+                'min-h-[42px] px-3 rounded-xl flex items-center hover:bg-slate-100',
+                item.active ? 'text-[#1D5FD6] font-semibold bg-[#F4F7FA]' : 'text-slate-600',
+              ]}
+            >
+              {item.title}
+            </a>
+          ))}
+          <a
+            href={servicesHref}
+            class="min-h-[40px] px-3 rounded-xl flex items-center text-xs font-semibold text-[#1D5FD6] hover:bg-slate-100"
+          >
+            {t.nav.servicesDropdown.viewAll} →
+          </a>
+        </div>
+      </div>
+
+      <a
+        href={blogHref}
+        aria-current={isBlog ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100',
+          isBlog && 'text-[#0F172A] font-semibold bg-[#F4F7FA]',
+        ]}
+      >
+        {t.nav.blog}
+      </a>
+      <a
+        href={aboutHref}
+        aria-current={isAbout ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100',
+          isAbout && 'text-[#0F172A] font-semibold bg-[#F4F7FA]',
+        ]}
+      >
+        {t.nav.about}
+      </a>
+      <a
+        href={contactHref}
+        aria-current={isContact ? 'page' : undefined}
+        class:list={[
+          'min-h-[44px] px-3 rounded-xl flex items-center hover:bg-slate-100',
+          isContact && 'text-[#0F172A] font-semibold bg-[#F4F7FA]',
+        ]}
+      >
+        {t.nav.contact}
+      </a>
     </div>
     <div class="pt-2 border-t border-slate-900/10">
       <a
@@ -145,8 +366,73 @@ const navLinks = [
 
 <script is:inline>
   (function () {
+    // Desktop Services hover & keyboard popover
+    const menu = document.getElementById('desktop-services-menu');
+    const trigger = document.getElementById('desktop-services-trigger');
+    const popover = document.getElementById('desktop-services-popover');
+    const chevron = document.getElementById('desktop-services-chevron');
+    let closeTimer = null;
+
+    function setDesktopOpen(open) {
+      if (!menu || !trigger || !popover) return;
+      if (closeTimer) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+      menu.setAttribute('data-open', String(open));
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) {
+        popover.classList.remove('opacity-0', 'translate-y-1.5', 'pointer-events-none');
+        popover.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        chevron?.classList.add('rotate-180');
+      } else {
+        popover.classList.add('opacity-0', 'translate-y-1.5', 'pointer-events-none');
+        popover.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+        chevron?.classList.remove('rotate-180');
+      }
+    }
+
+    function scheduleClose() {
+      if (closeTimer) clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => setDesktopOpen(false), 120);
+    }
+
+    menu?.addEventListener('mouseenter', () => setDesktopOpen(true));
+    trigger?.addEventListener('mouseenter', () => setDesktopOpen(true));
+    menu?.addEventListener('mouseleave', scheduleClose);
+    menu?.addEventListener('focusin', () => setDesktopOpen(true));
+    menu?.addEventListener('focusout', (e) => {
+      if (!menu.contains(e.relatedTarget)) {
+        scheduleClose();
+      }
+    });
+
+    popover?.addEventListener('click', (e) => {
+      if (e.target.closest('a')) {
+        setDesktopOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu?.getAttribute('data-open') === 'true') {
+        const wasInside = menu.contains(document.activeElement);
+        setDesktopOpen(false);
+        if (wasInside) trigger?.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu && !menu.contains(e.target)) {
+        setDesktopOpen(false);
+      }
+    });
+
+    // Mobile drawer + Services accordion
     const toggle = document.getElementById('mobile-menu-toggle');
     const panel = document.getElementById('mobile-nav-panel');
+    const mobileServicesToggle = document.getElementById('mobile-services-toggle');
+    const mobileServicesList = document.getElementById('mobile-services-list');
+    const mobileServicesChevron = document.getElementById('mobile-services-chevron');
 
     toggle?.addEventListener('click', () => {
       if (!panel) return;
@@ -155,8 +441,16 @@ const navLinks = [
       toggle.setAttribute('aria-expanded', String(isHidden));
     });
 
+    mobileServicesToggle?.addEventListener('click', () => {
+      if (!mobileServicesList) return;
+      const isHidden = mobileServicesList.hidden;
+      mobileServicesList.hidden = !isHidden;
+      mobileServicesToggle.setAttribute('aria-expanded', String(isHidden));
+      mobileServicesChevron?.classList.toggle('rotate-180', isHidden);
+    });
+
     panel?.addEventListener('click', (e) => {
-      if (e.target.closest('a, button')) {
+      if (e.target.closest('a')) {
         panel.hidden = true;
         toggle?.setAttribute('aria-expanded', 'false');
       }

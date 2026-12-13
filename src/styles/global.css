@@ -134,36 +134,13 @@
   animation-delay: 0.16s;
 }
 
-/* Contact overlay dialog transition */
-dialog#contact-dialog {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0);
-  transition: opacity 0.35s var(--ease-editorial), transform 0.35s var(--ease-editorial), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
-}
-
-dialog#contact-dialog[open] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-@starting-style {
-  dialog#contact-dialog[open] {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0);
-  }
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .marquee-track {
-    animation: none;
-  }
   .reveal-up,
-  .hero-reveal,
-  dialog#contact-dialog {
+  .hero-reveal {
     opacity: 1;
     transform: none;
     animation: none;
