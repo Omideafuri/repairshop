@@ -126,7 +126,9 @@
     "duration": "Süre"
   },
   "reviews": {
-    "headline": "Müşteri Yorumları"
+    "headline": "Müşteri Yorumları",
+    "subline": "Konak atölyemizden gerçek müşteri deneyimleri.",
+    "pillSuffix": "Google Yorumu"
   },
   "faq": {
     "headline": "Sık Sorulan Sorular",

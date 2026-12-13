@@ -126,7 +126,9 @@
     "duration": "Turnaround"
   },
   "reviews": {
-    "headline": "Customer Reviews"
+    "headline": "Customer Reviews",
+    "subline": "Verified customer feedback from our Konak workshop.",
+    "pillSuffix": "Google Reviews"
   },
   "faq": {
     "headline": "Frequently Asked Questions",
