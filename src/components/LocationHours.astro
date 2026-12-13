@@ -47,13 +47,13 @@ const waUrl = buildWhatsAppUrl(
           </div>
         </dl>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-3 mt-6">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-track="whatsapp_click_location"
-            class="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-6 py-3 transition-colors"
+            class="min-h-[48px] inline-flex items-center gap-2 rounded-full bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm px-6 py-3 transition-colors whitespace-nowrap"
           >
             {t.cta.whatsapp}
           </a>
@@ -61,7 +61,7 @@ const waUrl = buildWhatsAppUrl(
             href={siteConfig.GOOGLE_MAPS_URL}
             target="_blank"
             rel="noopener noreferrer"
-            class="min-h-[48px] inline-flex items-center gap-2 rounded-full border border-slate-900/15 hover:border-slate-900/35 text-[#0F172A] font-semibold text-sm px-6 py-3 transition-colors"
+            class="min-h-[48px] border border-slate-900/20 bg-white/80 hover:bg-white hover:border-slate-900/40 text-[#0F172A] font-medium text-sm px-5 py-3 rounded-full inline-flex items-center gap-2 transition-all whitespace-nowrap"
           >
             {t.location.openMaps} ↗
           </a>

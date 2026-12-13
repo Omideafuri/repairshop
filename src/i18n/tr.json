@@ -134,7 +134,8 @@
     "headline": "Müşteri Yorumları"
   },
   "faq": {
-    "headline": "Sık Sorulan Sorular"
+    "headline": "Sık Sorulan Sorular",
+    "subline": "Arıza tespiti, veri güvenliği ve garanti hakkında net cevaplar."
   },
   "location": {
     "headline": "Çayımız her zaman taze.",

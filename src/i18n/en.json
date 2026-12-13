@@ -134,7 +134,8 @@
     "headline": "Customer Reviews"
   },
   "faq": {
-    "headline": "Frequently Asked Questions"
+    "headline": "Frequently Asked Questions",
+    "subline": "Straight answers on diagnostics, data safety, and warranty."
   },
   "location": {
     "headline": "Fresh tea is always brewing.",

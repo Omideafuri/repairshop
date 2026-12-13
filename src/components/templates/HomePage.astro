@@ -86,15 +86,22 @@ const faqSchema = {
   <BeforeAfterGallery locale={locale} />
   <ReviewsSection locale={locale} />
 
-  <!-- FAQ Section -->
+  <!-- FAQ Section (Flush-Left 2-Column Split) -->
   <section class="section-pad bg-white border-t border-slate-900/8">
-    <div class="container-editorial max-w-4xl space-y-6 md:space-y-8">
-      <div class="space-y-2.5 reveal-up">
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
-          {t.faq.headline}
-        </h2>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-28 space-y-3 reveal-up">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-[1.06] text-[#0F172A]">
+            {t.faq.headline}
+          </h2>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {t.faq.subline}
+          </p>
+        </div>
+        <div class="lg:col-span-8">
+          <FaqAccordion client:visible items={faqItems} />
+        </div>
       </div>
-      <FaqAccordion client:visible items={faqItems} />
     </div>
   </section>
 

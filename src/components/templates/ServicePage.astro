@@ -245,12 +245,12 @@ const serviceSchema = {
                 {isTr ? issue.labelTr : issue.labelEn}
               </p>
               <p class="text-xs text-[#475569]">
-                {isTr ? 'Standart' : 'Standard'}: {formatTL(issue.minStandard)} – {formatTL(issue.maxStandard)}
+                {isTr ? 'Standart' : 'Standard'}: {formatTL(issue.minStandard, locale)} – {formatTL(issue.maxStandard, locale)}
               </p>
             </div>
             <div class="text-right shrink-0">
               <p class="font-display font-extrabold text-lg text-[#1D5FD6] tabular-nums">
-                {formatTL(issue.minOriginal)} – {formatTL(issue.maxOriginal)}
+                {formatTL(issue.minOriginal, locale)} – {formatTL(issue.maxOriginal, locale)}
               </p>
               <p class="text-xs text-[#475569] tabular-nums">{isTr ? issue.timeTr : issue.timeEn}</p>
             </div>

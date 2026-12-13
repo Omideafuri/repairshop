@@ -107,7 +107,7 @@ const faqSchema = {
             {locale === 'tr' ? 'Fiyat Aralığı' : 'Price Range'}
           </span>
           <p class="font-display font-extrabold text-2xl text-[#1D5FD6] tabular-nums mt-1">
-            {formatTL(repair.priceMin)} – {formatTL(repair.priceMax)}
+            {formatTL(repair.priceMin, locale)} – {formatTL(repair.priceMax, locale)}
           </p>
         </div>
         <div>
