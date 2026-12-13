@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { Locale } from '../../i18n/utils';
 
 export interface ContactFormProps {
@@ -16,6 +16,13 @@ function isValidTurkishMobile(phone: string): boolean {
   return /^(\+90|90|0)?5\d{9}$/.test(digits);
 }
 
+function formatBytes(bytes: number): string {
+  if (bytes < 1024 * 1024) {
+    return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function ContactForm({
   locale,
   t,
@@ -28,16 +35,39 @@ export default function ContactForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [deviceAndProblem, setDeviceAndProblem] = useState(prefillDevice);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const [kvkk, setKvkk] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const waFallbackUrl = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
     locale === 'tr'
       ? `Merhaba, cihazım için yazıyorum: ${deviceAndProblem}`
       : `Hi, I am contacting about my device: ${deviceAndProblem}`
   )}`;
+
+  const assignFile = (file: File | null) => {
+    setSelectedFile(file);
+    if (fileInputRef.current) {
+      if (!file) {
+        fileInputRef.current.value = '';
+      } else if (typeof DataTransfer !== 'undefined') {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileInputRef.current.files = dt.files;
+      }
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const file = e.dataTransfer.files?.[0] || null;
+    if (file) assignFile(file);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,6 +131,7 @@ export default function ContactForm({
     : 'w-full rounded-xl bg-white border border-slate-900/15 px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D5FD6] focus:border-[#1D5FD6]';
 
   const labelBase = `block text-xs font-semibold mb-1.5 ${dark ? 'text-white/80' : 'text-[#0F172A]'}`;
+  const fileInputId = `cf-photo-${dark ? 'd' : 'l'}`;
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -159,15 +190,61 @@ export default function ContactForm({
         />
       </div>
 
+      {/* Custom Localized Upload Zone */}
       <div>
-        <label className={labelBase} htmlFor={`cf-photo-${dark ? 'd' : 'l'}`}>{t.form.photo}</label>
+        <span className={labelBase}>{t.form.photo}</span>
         <input
-          id={`cf-photo-${dark ? 'd' : 'l'}`}
+          ref={fileInputRef}
+          id={fileInputId}
           name="photo"
           type="file"
           accept="image/*"
-          className={`text-xs ${dark ? 'text-white/75' : 'text-[#475569]'} file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1D5FD6] file:text-white hover:file:bg-[#174EB5] cursor-pointer`}
+          onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+          className="sr-only"
         />
+        {!selectedFile ? (
+          <label
+            htmlFor={fileInputId}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDragging(true);
+            }}
+            onDragLeave={() => setIsDragging(false)}
+            onDrop={handleDrop}
+            className={`flex items-center gap-3.5 border border-dashed rounded-xl px-4 py-3.5 transition-colors cursor-pointer ${
+              isDragging
+                ? 'border-[#1D5FD6] bg-[#1D5FD6]/5'
+                : 'border-slate-900/15 hover:border-[#1D5FD6]/50 bg-[#F4F7FA]/70'
+            }`}
+          >
+            <span className="w-9 h-9 rounded-lg bg-white border border-slate-900/8 flex items-center justify-center text-[#475569] shrink-0" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </span>
+            <span className="min-w-0">
+              <span className="block text-sm font-medium text-[#0F172A]">{t.form.photoDropTitle}</span>
+              <span className="block text-xs text-[#475569] mt-0.5">{t.form.photoDropSub}</span>
+            </span>
+          </label>
+        ) : (
+          <div className="flex items-center justify-between gap-3 border border-slate-900/10 bg-[#F4F7FA] rounded-xl px-4 py-3">
+            <div className="min-w-0">
+              <p className="text-sm font-medium text-[#0F172A] truncate">{selectedFile.name}</p>
+              <p className="text-xs text-[#475569] tabular-nums">{formatBytes(selectedFile.size)}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => assignFile(null)}
+              aria-label={locale === 'tr' ? 'Fotoğrafı kaldır' : 'Remove photo'}
+              className="w-8 h-8 rounded-full hover:bg-slate-900/8 text-[#475569] hover:text-[#0F172A] inline-flex items-center justify-center text-sm transition-colors cursor-pointer shrink-0"
+            >
+              ✕
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Cloudflare Turnstile widget container */}
@@ -181,10 +258,16 @@ export default function ContactForm({
           className="mt-0.5 h-4 w-4 rounded accent-[#1D5FD6]"
         />
         <span className={dark ? 'text-white/80' : 'text-[#475569]'}>
-          {t.form.kvkk}{' '}
-          <a href={kvkkUrl} target="_blank" rel="noopener noreferrer" className="underline font-semibold text-[#0F172A]">
-            ({t.form.kvkkLinkText})
+          {t.form.kvkkPrefix}
+          <a
+            href={kvkkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1D5FD6] hover:text-[#174EB5] underline underline-offset-2 font-semibold"
+          >
+            {t.form.kvkkLinkText}
           </a>
+          {t.form.kvkkSuffix}
         </span>
       </label>
 
@@ -209,13 +292,18 @@ export default function ContactForm({
         </div>
       )}
 
-      <button
-        type="submit"
-        disabled={status === 'submitting'}
-        className="w-full min-h-[48px] rounded-full bg-[#1D5FD6] hover:bg-[#174EB5] text-white font-semibold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
-      >
-        {status === 'submitting' ? t.form.submitting : t.form.submit}
-      </button>
+      <div className="pt-1">
+        <button
+          type="submit"
+          disabled={status === 'submitting'}
+          className="w-full min-h-[48px] rounded-full bg-[#1D5FD6] hover:bg-[#174EB5] text-white font-semibold text-sm px-6 py-3 transition-colors cursor-pointer disabled:opacity-60"
+        >
+          {status === 'submitting' ? t.form.submitting : t.form.submit}
+        </button>
+        <p className="text-xs text-slate-500 text-center mt-3">
+          {t.form.responseNote}
+        </p>
+      </div>
     </form>
   );
 }

@@ -4,8 +4,11 @@ description: "How to pick the right replacement panel after a cracked screen—b
 pubDate: "2026-10-12"
 lang: "en"
 category: "Phone Repair"
+categoryKey: "phone"
 readTime: "3 min read"
 translationSlug: "iphone-ekran-orijinal-muadil-farki"
+coverImage: "/images/blog/iphone-oled-repair.webp"
+coverAlt: "Technician hands using precision tweezers to align an OLED display onto an open iPhone chassis on a cobalt-blue ESD mat"
 ---
 
 When an iPhone screen shatters, most repair shops offer two tiers: **Original / OEM** and **A+ Soft OLED**. Here is what you actually get for the price difference.

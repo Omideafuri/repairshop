@@ -4,8 +4,11 @@ description: "Yük altında 95°C'ye çıkan laptoplarda kurumuş termal macun v
 pubDate: "2026-10-28"
 lang: "tr"
 category: "Laptop Onarımı"
+categoryKey: "laptop"
 readTime: "4 dk okuma"
 translationSlug: "why-your-laptop-overheats-thermal-guide"
+coverImage: "/images/blog/laptop-thermal-paste.webp"
+coverAlt: "Açık laptop anakart işlemcisine hassas şırınga ile gri termal macun uygulayan teknisyen"
 ---
 
 Dizüstü bilgisayarınız artık sadece tarayıcı açtığınızda bile uçak motoru gibi ses çıkarıyorsa, sorun yazılımsal değil fizikseldir.

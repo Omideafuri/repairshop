@@ -4,8 +4,11 @@ description: "Dust-clogged heatsinks and dried thermal paste quietly throttle yo
 pubDate: "2026-10-28"
 lang: "en"
 category: "Laptop Repair"
+categoryKey: "laptop"
 readTime: "4 min read"
 translationSlug: "laptop-isinma-ve-termal-macun-rehberi"
+coverImage: "/images/blog/laptop-thermal-paste.webp"
+coverAlt: "Technician applying grey thermal paste with a precision syringe onto an open laptop motherboard processor"
 ---
 
 If your laptop fans spin at full speed just from opening a few browser tabs, the problem is physical, not software.

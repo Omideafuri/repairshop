@@ -10,52 +10,168 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const isTr = locale === 'tr';
+
 const posts = (await getCollection('blog', ({ data }) => data.lang === locale)).sort(
   (a, b) => b.data.pubDate.localeCompare(a.data.pubDate)
 );
+
+const filters = [
+  { key: 'all', label: isTr ? 'Tümü' : 'All' },
+  { key: 'phone', label: isTr ? 'Telefon Tamiri' : 'Phone Repair' },
+  { key: 'laptop', label: isTr ? 'Laptop Onarımı' : 'Laptop Repair' },
+  { key: 'appliance', label: isTr ? 'Beyaz Eşya' : 'Appliances' },
+];
+
+const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat(isTr ? 'tr-TR' : 'en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(iso));
 ---
 
 <BaseLayout
   title={`${t.nav.blog} | ${siteConfig.SHOP_NAME}`}
-  description={locale === 'tr' ? 'Tamir, bakım ve parça seçimi rehberleri.' : 'Repair, maintenance, and part quality guides.'}
+  description={isTr
+    ? 'Cihazınızı servise vermeden önce bilmeniz gereken pratik bilgiler ve arıza tespiti ipuçları.'
+    : 'Practical troubleshooting tips and what to know before bringing your device in for repair.'}
   locale={locale}
 >
-  <section class="page-hero-pad bg-[#F4F7FA]">
-    <div class="container-editorial space-y-8">
-      <div class="max-w-2xl space-y-3">
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-[#0F172A]">
-          {locale === 'tr' ? 'Tamir Rehberi' : 'Repair Guides'}
-        </h1>
-        <p class="text-[#475569] text-base sm:text-lg">
-          {locale === 'tr'
-            ? 'Cihazınızı servise vermeden önce bilmeniz gereken pratik bilgiler.'
-            : 'Practical notes worth reading before dropping off your device.'}
-        </p>
+  <section class="pt-12 md:pt-16 pb-16 md:pb-24 bg-[#F4F7FA]">
+    <div class="max-w-7xl mx-auto px-6">
+      <!-- Flush-Left Header (No Eyebrow Pill) -->
+      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-[#0F172A]">
+        {isTr ? 'Tamir Rehberi' : 'Repair Guides'}
+      </h1>
+      <p class="text-[#475569] text-base sm:text-lg max-w-2xl mt-3 leading-relaxed">
+        {isTr
+          ? 'Cihazınızı servise vermeden önce bilmeniz gereken pratik bilgiler ve arıza tespiti ipuçları.'
+          : 'Practical troubleshooting tips and what to know before bringing your device in for repair.'}
+      </p>
+
+      <!-- Interactive Category Filter Bar -->
+      <div
+        role="group"
+        aria-label={isTr ? 'Kategori filtreleri' : 'Category filters'}
+        class="flex flex-wrap items-center gap-2.5 mt-8 pb-8 border-b border-slate-900/8"
+      >
+        {filters.map((f, idx) => (
+          <button
+            type="button"
+            data-blog-filter={f.key}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class:list={[
+              'px-4 py-2 rounded-full text-sm font-medium border transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                : 'bg-white text-slate-600 border-slate-900/10 hover:border-slate-900/25 hover:text-[#0F172A]',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))}
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Clean Editorial Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">
         {posts.map((post) => {
           const cleanSlug = post.id.replace(/^(tr|en)\//, '').replace(/\.md$/, '');
-          const href = locale === 'tr' ? `/blog/${cleanSlug}` : `/en/blog/${cleanSlug}`;
+          const href = isTr ? `/blog/${cleanSlug}` : `/en/blog/${cleanSlug}`;
           return (
-            <article class="bg-white border border-slate-900/8 hover:border-[#1D5FD6]/40 rounded-3xl p-6 flex flex-col justify-between gap-6 transition-colors">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between text-xs text-[#475569] font-semibold">
-                  <span>{post.data.category}</span>
-                  <span>{post.data.readTime}</span>
-                </div>
-                <h2 class="font-display font-bold text-xl leading-snug text-[#0F172A]">
-                  <a href={href} class="hover:text-[#1D5FD6] transition-colors">{post.data.title}</a>
-                </h2>
-                <p class="text-sm text-[#475569]">{post.data.description}</p>
+            <a
+              href={href}
+              data-blog-card
+              data-category={post.data.categoryKey}
+              class="group flex flex-col bg-white rounded-2xl border border-slate-900/8 overflow-hidden hover:border-[#1D5FD6]/35 hover:shadow-[0_12px_32px_-12px_rgba(15,23,42,0.1)] transition-all"
+            >
+              <!-- 1. Cover Image -->
+              <div class="aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  src={post.data.coverImage}
+                  alt={post.data.coverAlt}
+                  width="960"
+                  height="600"
+                  loading="eager"
+                  decoding="async"
+                  class="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                />
               </div>
-              <a href={href} class="text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] transition-colors">
-                {locale === 'tr' ? 'Yazıyı Oku →' : 'Read Guide →'}
-              </a>
-            </article>
+
+              <!-- 2. Content Container -->
+              <div class="p-6 flex flex-col flex-1">
+                <!-- Meta Row -->
+                <div class="flex items-center justify-between gap-3">
+                  <span class="bg-[#F4F7FA] text-slate-700 text-xs font-medium px-2.5 py-1 rounded-md">
+                    {post.data.category}
+                  </span>
+                  <span class="text-xs text-slate-500 inline-flex items-center gap-1.5 shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" />
+                      <polyline points="12 6 12 12 16 14" />
+                    </svg>
+                    {post.data.readTime}
+                  </span>
+                </div>
+
+                <!-- Title -->
+                <h2 class="mt-4 font-display text-lg font-bold text-[#0F172A] leading-snug tracking-[-0.015em] group-hover:text-[#1D5FD6] transition-colors">
+                  {post.data.title}
+                </h2>
+
+                <!-- Excerpt -->
+                <p class="mt-2.5 text-sm text-[#475569] leading-relaxed line-clamp-3">
+                  {post.data.description}
+                </p>
+
+                <!-- Footer Row -->
+                <div class="mt-auto pt-5 mt-6 border-t border-slate-900/6 flex items-center justify-between gap-3">
+                  <span class="text-xs text-slate-400">{formatDate(post.data.pubDate)}</span>
+                  <span class="text-sm font-semibold text-[#1D5FD6] inline-flex items-center gap-1 group-hover:gap-1.5 transition-all">
+                    <span>{isTr ? 'Yazıyı Oku' : 'Read Guide'}</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </div>
+            </a>
           );
         })}
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    const buttons = document.querySelectorAll('[data-blog-filter]');
+    const cards = document.querySelectorAll('[data-blog-card]');
+    if (!buttons.length || !cards.length) return;
+
+    const activeClasses = ['bg-[#0F172A]', 'text-white', 'border-[#0F172A]'];
+    const inactiveClasses = ['bg-white', 'text-slate-600', 'border-slate-900/10', 'hover:border-slate-900/25', 'hover:text-[#0F172A]'];
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-blog-filter');
+        buttons.forEach((b) => {
+          const isSelected = b === btn;
+          b.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            b.classList.remove(...inactiveClasses);
+            b.classList.add(...activeClasses);
+          } else {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          }
+        });
+
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category');
+          const show = key === 'all' || cardCat === key;
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  })();
+</script>

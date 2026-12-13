@@ -9,8 +9,11 @@ const blog = defineCollection({
     pubDate: z.string(),
     lang: z.enum(['tr', 'en']),
     category: z.string(),
+    categoryKey: z.enum(['phone', 'laptop', 'appliance']),
     readTime: z.string(),
     translationSlug: z.string(),
+    coverImage: z.string(),
+    coverAlt: z.string(),
   }),
 });
 

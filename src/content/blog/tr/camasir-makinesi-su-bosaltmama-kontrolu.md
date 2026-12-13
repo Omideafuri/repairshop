@@ -1,11 +1,14 @@
 ---
-title: "Çamaşır Makinesi Su Boşaltmıyorsa Servis Çağırmadan Önce Bakmanız Gereken 3 Şey"
+title: "Çamaşır Makinesi Su Boşaltmıyorsa Kontrol Etmeniz Gereken 3 Şey"
 description: "E18 veya OE hatası aldığınızda evde güvenle kontrol edebileceğiniz basit adımlar."
 pubDate: "2026-11-09"
 lang: "tr"
 category: "Beyaz Eşya"
+categoryKey: "appliance"
 readTime: "3 dk okuma"
 translationSlug: "washing-machine-not-draining-3-checks"
+coverImage: "/images/blog/washing-machine-drain.webp"
+coverAlt: "Önden yüklemeli beyaz çamaşır makinesinin alt tahliye pompa filtresini temizleyen teknisyen elleri"
 ---
 
 Makinenin kapağı kilitli kaldı ve tambur su doluysa panik yapmayın. Bazen arıza tek bir bozuk paradan ibarettir.

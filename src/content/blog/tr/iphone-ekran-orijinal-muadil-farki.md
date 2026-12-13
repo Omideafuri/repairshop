@@ -4,8 +4,11 @@ description: "Kırık ekran sonrası doğru panel seçimi: parlaklık, True Tone
 pubDate: "2026-10-12"
 lang: "tr"
 category: "Telefon Tamiri"
+categoryKey: "phone"
 readTime: "3 dk okuma"
 translationSlug: "oled-vs-oem-iphone-screen-guide"
+coverImage: "/images/blog/iphone-oled-repair.webp"
+coverAlt: "Kobalt mavi ESD tamir matı üzerinde iPhone kasasına OLED ekranı hassas cımbızla hizalayan teknisyen"
 ---
 
 Telefon ekranı kırıldığında karşınıza genelde iki seçenek çıkar: **Orijinal / OEM servis ekranı** ve **A+ kalite Soft OLED muadil**. Peki aradaki fiyat farkına değer mi?

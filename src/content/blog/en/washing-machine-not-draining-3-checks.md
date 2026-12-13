@@ -1,11 +1,14 @@
 ---
-title: "Washing Machine Won't Drain? 3 Quick Checks Before Calling a Technician"
+title: "3 Things to Check Before Calling Repair for a Non-Draining Washer"
 description: "Simple steps you can safely check at home when you see an E18 or drain error."
 pubDate: "2026-11-09"
 lang: "en"
-category: "Home Appliances"
+category: "Appliances"
+categoryKey: "appliance"
 readTime: "3 min read"
 translationSlug: "camasir-makinesi-su-bosaltmama-kontrolu"
+coverImage: "/images/blog/washing-machine-drain.webp"
+coverAlt: "Technician hands cleaning the lower front drain pump filter of a clean white front-load washing machine"
 ---
 
 If the door stays locked with water still inside the drum, don't panic—sometimes the culprit is a single coin.
