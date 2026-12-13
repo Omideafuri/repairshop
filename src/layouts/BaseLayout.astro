@@ -43,6 +43,7 @@ const enUrl = new URL(enPath, siteConfig.SITE_URL).toString();
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script is:inline>document.documentElement.classList.add('js-motion');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
@@ -93,29 +94,12 @@ const enUrl = new URL(enPath, siteConfig.SITE_URL).toString();
     <StickyMobileBar locale={locale} />
     <CookieBanner locale={locale} />
 
+    <script>
+      import { initScrollReveal } from '../scripts/scrollReveal';
+      initScrollReveal();
+    </script>
     <script is:inline>
       (function () {
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const els = document.querySelectorAll('.reveal-up');
-        if (reduced || !('IntersectionObserver' in window)) {
-          els.forEach((el) => el.classList.add('is-visible'));
-        } else {
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  requestAnimationFrame(() => {
-                    entry.target.classList.add('is-visible');
-                  });
-                  io.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
-          );
-          els.forEach((el) => io.observe(el));
-        }
-
         document.addEventListener('click', (e) => {
           const trackEl = e.target.closest('[data-track]');
           if (trackEl) {

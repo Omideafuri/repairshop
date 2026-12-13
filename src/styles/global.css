@@ -29,6 +29,7 @@
   --radius-card: 1.25rem;
   --radius-pill: 9999px;
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-precision: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -99,16 +100,52 @@
   }
 }
 
-/* Reveal animations using IntersectionObserver */
-.reveal-up {
+/* Reveal animations using IntersectionObserver (progressive enhancement via html.js-motion) */
+html.js-motion [data-reveal="up"],
+html.js-motion .reveal-up {
   opacity: 0;
-  transform: translate3d(0, 28px, 0);
-  transition: opacity 0.7s var(--ease-editorial), transform 0.7s var(--ease-editorial);
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 620ms var(--ease-precision), transform 620ms var(--ease-precision);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.reveal-up.is-visible {
+html.js-motion [data-reveal="up"].is-visible,
+html.js-motion .reveal-up.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+html.js-motion [data-reveal="fade"] {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-precision);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal="fade"].is-visible {
+  opacity: 1;
+}
+
+html.js-motion [data-reveal="scale-img"] {
+  opacity: 0.01;
+  transform: scale(1.06);
+  transition: opacity 750ms var(--ease-precision), transform 750ms var(--ease-precision);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal="scale-img"].is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+html.js-motion [data-reveal="line"] {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-precision);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.js-motion [data-reveal="line"].is-visible {
+  transform: scaleX(1);
 }
 
 /* Hero line reveal */
@@ -139,11 +176,12 @@
   html {
     scroll-behavior: auto;
   }
+  [data-reveal],
   .reveal-up,
   .hero-reveal {
-    opacity: 1;
-    transform: none;
-    animation: none;
-    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

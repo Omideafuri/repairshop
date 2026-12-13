@@ -21,7 +21,9 @@ const t = getTranslations(locale);
       {t.services.items.map((service, idx) => (
         <a
           href={service.slug}
-          class="group bg-white border border-slate-900/8 hover:border-[#1D5FD6]/40 rounded-3xl p-7 md:p-8 flex flex-col justify-between gap-8 transition-colors duration-200 reveal-up"
+          data-reveal="up"
+          style={`--reveal-delay: ${idx * 75}ms`}
+          class="group bg-white border border-slate-900/8 hover:border-[#1D5FD6]/40 rounded-3xl p-7 md:p-8 flex flex-col justify-between gap-8 transition-colors duration-200"
         >
           <div class="space-y-5">
             <span class="w-11 h-11 rounded-xl bg-[#F4F7FA] border border-slate-900/8 flex items-center justify-center text-[#0F172A] group-hover:text-[#1D5FD6] transition-colors" aria-hidden="true">
