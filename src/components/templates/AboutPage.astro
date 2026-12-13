@@ -20,43 +20,69 @@ const isTr = locale === 'tr';
   description={t.about.headline}
   locale={locale}
 >
-  <section class="page-hero-pad bg-[#F4F7FA] pb-0 md:pb-0">
-    <div class="container-editorial max-w-4xl space-y-3">
-      <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] text-[#0F172A]">
-        {isTr ? 'Kadıköy Atölyemiz' : 'Our Kadıköy Workshop'}
-      </h1>
-      <p class="text-base sm:text-lg text-[#475569] max-w-2xl">
-        {isTr
-          ? `${siteConfig.YEARS_IN_BUSINESS} yılı aşkın süredir aynı adreste telefon, laptop ve beyaz eşya onarımı yapıyoruz.`
-          : `Over ${siteConfig.YEARS_IN_BUSINESS} years repairing phones, laptops, and home appliances at the same Kadıköy workbench.`}
-      </p>
+  <!-- Flush-left header matching navbar max-w-7xl mx-auto px-6 -->
+  <section class="pt-12 md:pt-16 bg-[#F4F7FA]">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="border-b border-slate-900/8 pb-10 space-y-3">
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.03em] text-[#0F172A]">
+          {isTr ? 'Kadıköy Atölyemiz' : 'Our Kadıköy Workshop'}
+        </h1>
+        <p class="text-base sm:text-lg text-[#475569] max-w-2xl leading-relaxed">
+          {isTr
+            ? `${siteConfig.YEARS_IN_BUSINESS} yılı aşkın süredir Kadıköy’de telefon, laptop ve beyaz eşyaları atölyemizde ve yerinde onarıyoruz.`
+            : `Over ${siteConfig.YEARS_IN_BUSINESS} years repairing phones, laptops, and home appliances across Kadıköy—in our workshop and at your door.`}
+        </p>
+      </div>
     </div>
   </section>
 
-  <AboutCollage locale={locale} />
+  <AboutCollage locale={locale} variant="about" />
 
-  <!-- Transparent Parts & 180-Day Warranty Breakdown -->
-  <section class="section-pad bg-white border-t border-slate-900/8">
-    <div class="container-editorial grid grid-cols-1 md:grid-cols-2 gap-6">
-      <article class="bg-[#F4F7FA] border border-slate-900/8 rounded-3xl p-7 space-y-3">
-        <h2 class="font-display font-bold text-2xl text-[#0F172A]">
-          {isTr ? 'Orijinal / OEM vs. A+ Kalite Muadil' : 'Original / OEM vs. A+ Grade Replacement'}
-        </h2>
-        <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-          {isTr
-            ? 'Her işlem öncesinde iki seçeneği de açıkça sunuyoruz. Orijinal/OEM parçalar fabrika çıkışı panel ve pil hücrelerini kullanır; A+ muadil parçalar ise bütçe dostu, renk ve dokunmatik testinden geçmiş alternatiflerdir. Hangisinin takıldığı faturanızda net olarak yazar.'
-            : 'Before every job we present both options clearly. Original/OEM parts match factory display and cell specifications, while A+ replacements offer a tested, budget-friendly alternative. The exact grade installed is always stated on your invoice.'}
+  <!-- Transparent Parts & 180-Day Warranty Policy Cards -->
+  <section class="section-pad bg-[#F4F7FA] border-t border-slate-900/8">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <article class="bg-white border border-slate-900/8 rounded-3xl p-7 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <span class="inline-flex text-[#1D5FD6]" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+          </span>
+          <h2 class="font-display font-bold text-2xl text-[#0F172A]">
+            {isTr ? 'Orijinal / OEM vs. A+ Kalite Muadil' : 'Original / OEM vs. A+ Grade Replacement'}
+          </h2>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {isTr
+              ? 'Her işlem öncesinde iki seçeneği de açıkça sunuyoruz. Orijinal/OEM parçalar fabrika çıkışı panel ve pil hücrelerini kullanır; A+ muadil parçalar ise bütçe dostu, renk ve dokunmatik testinden geçmiş alternatiflerdir.'
+              : 'Before every job we present both options clearly. Original/OEM parts match factory display and cell specifications, while A+ replacements offer a tested, budget-friendly alternative.'}
+          </p>
+        </div>
+        <p class="pt-4 border-t border-slate-900/8 text-xs sm:text-sm font-semibold text-[#0F172A]">
+          {isTr ? 'Takılan parça sınıfı faturanızda açıkça yazar' : 'Exact part grade stated on every invoice'}
         </p>
       </article>
 
-      <article class="bg-[#F4F7FA] border border-slate-900/8 rounded-3xl p-7 space-y-3">
-        <h2 class="font-display font-bold text-2xl text-[#0F172A]">
-          {isTr ? `${siteConfig.WARRANTY_DAYS} Gün Parça & İşçilik Garantisi` : `${siteConfig.WARRANTY_DAYS}-Day Parts & Labor Warranty`}
-        </h2>
-        <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
-          {isTr
-            ? `Değiştirdiğimiz parça ve yaptığımız işçilik ${siteConfig.WARRANTY_DAYS} gün boyunca garanti altındadır. Aynı arıza tekrarlarsa ek ücret almadan onarıyoruz. Garanti dışı kalan tek durum fiziksel kırılma ve yeni sıvı temasıdır — malum, yer çekimine karşı garantimiz yok.`
-            : `Every replacement part and repair is covered for ${siteConfig.WARRANTY_DAYS} days. If the same fault returns, we fix it at zero extra cost. Only fresh drops or new liquid spills fall outside coverage — we still can't warranty against gravity.`}
+      <article class="bg-white border border-slate-900/8 rounded-3xl p-7 flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <span class="inline-flex text-[#1D5FD6]" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </span>
+          <h2 class="font-display font-bold text-2xl text-[#0F172A]">
+            {isTr ? `${siteConfig.WARRANTY_DAYS} Gün Parça & İşçilik Garantisi` : `${siteConfig.WARRANTY_DAYS}-Day Parts & Labor Warranty`}
+          </h2>
+          <p class="text-sm sm:text-base text-[#475569] leading-relaxed">
+            {isTr
+              ? `Değiştirdiğimiz parça ve yaptığımız işçilik ${siteConfig.WARRANTY_DAYS} gün boyunca garanti altındadır. Garanti dışı kalan tek durum fiziksel kırılma ve yeni sıvı temasıdır — malum, yer çekimine karşı garantimiz yok.`
+              : `Every replacement part and repair is covered for ${siteConfig.WARRANTY_DAYS} days. Only fresh drops or new liquid spills fall outside coverage — we still can't warranty against gravity.`}
+          </p>
+        </div>
+        <p class="pt-4 border-t border-slate-900/8 text-xs sm:text-sm font-semibold text-[#0F172A]">
+          {isTr ? 'Aynı arıza tekrarlarsa ücretsiz onarım' : 'Same fault returns? Fixed at zero extra cost'}
         </p>
       </article>
     </div>

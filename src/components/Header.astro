@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import brandLogo from '../assets/images/brand-logo-clean.png';
 import { siteConfig } from '../config/site';
-import { getTranslations, routeMap, type Locale } from '../i18n/utils';
+import { buildWhatsAppUrl, getTranslations, routeMap, type Locale } from '../i18n/utils';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 
 export interface Props {
@@ -15,7 +15,11 @@ const { locale, trUrl, enUrl } = Astro.props;
 const t = getTranslations(locale);
 const homeHref = routeMap.home[locale];
 const servicesHref = `${homeHref}#services`;
-const estimatorHref = `${homeHref}#fiyat-hesaplayici`;
+const whatsappQuoteHref = buildWhatsAppUrl(
+  locale === 'tr'
+    ? 'Merhaba, cihaz onarımı için fiyat bilgisi alabilir miyim?'
+    : 'Hello, could I get a price quote for a device repair?'
+);
 const blogHref = routeMap.blog[locale];
 const aboutHref = routeMap.about[locale];
 const contactHref = routeMap.contact[locale];
@@ -83,7 +87,10 @@ const navLinks = [
       <LanguageSwitcher locale={locale} trUrl={trUrl} enUrl={enUrl} />
 
       <a
-        href={estimatorHref}
+        href={whatsappQuoteHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="whatsapp_click_header"
         class="hidden sm:inline-flex items-center justify-center bg-[#0F172A] text-white hover:bg-slate-800 px-5 py-2.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap"
       >
         {t.nav.getQuote}
@@ -124,7 +131,10 @@ const navLinks = [
     </div>
     <div class="pt-2 border-t border-slate-900/10">
       <a
-        href={estimatorHref}
+        href={whatsappQuoteHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="whatsapp_click_header_mobile"
         class="w-full min-h-[46px] inline-flex items-center justify-center rounded-full bg-[#0F172A] hover:bg-slate-800 text-white font-medium text-sm transition-colors"
       >
         {t.nav.getQuote}

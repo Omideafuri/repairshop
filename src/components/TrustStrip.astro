@@ -8,6 +8,7 @@ export interface Props {
 
 const { locale } = Astro.props;
 const t = getTranslations(locale);
+const devicesRepaired = locale === 'en' ? '14,500+' : siteConfig.DEVICES_REPAIRED;
 ---
 
 <section class="bg-white border-y border-slate-900/8">
@@ -29,12 +30,12 @@ const t = getTranslations(locale);
       </div>
       <div class="space-y-1">
         <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
-          {siteConfig.DEVICES_REPAIRED}
+          {devicesRepaired}
         </p>
         <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.repairedLabel}</p>
       </div>
       <div class="space-y-1">
-        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#1D5FD6] tabular-nums">
+        <p class="font-display font-extrabold text-3xl md:text-4xl text-[#0F172A] tabular-nums">
           {siteConfig.WARRANTY_DAYS} {t.trust.days}
         </p>
         <p class="text-xs md:text-sm text-[#475569] font-medium">{t.trust.warrantyLabel}</p>

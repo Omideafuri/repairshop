@@ -19,7 +19,7 @@ const avatarMap: Record<string, ImageMetadata> = {
 };
 ---
 
-<section class="section-pad bg-white border-y border-[var(--border-subtle)]">
+<section class="section-pad bg-[#F4F7FA]">
   <div class="container-editorial space-y-6 md:space-y-8">
     <div class="max-w-2xl reveal-up">
       <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
@@ -29,7 +29,7 @@ const avatarMap: Record<string, ImageMetadata> = {
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {reviewsData.map((rev) => (
-        <article class="bg-[var(--bg-primary)] border border-[var(--border-subtle)] rounded-3xl p-6 md:p-8 flex flex-col justify-between gap-6 reveal-up">
+        <article class="bg-white border border-slate-900/8 rounded-3xl p-6 md:p-8 flex flex-col justify-between gap-6 reveal-up">
           <div class="space-y-3">
             <div class="text-[#1D5FD6] text-sm font-bold" aria-label={`${rev.rating} / 5`}>
               ★★★★★

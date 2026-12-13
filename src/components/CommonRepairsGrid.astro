@@ -1,6 +1,6 @@
 ---
 import { getFeaturedRepairs } from '../data/pricing';
-import { formatTL, getTranslations, type Locale } from '../i18n/utils';
+import { buildWhatsAppUrl, formatTL, getTranslations, tFormat, type Locale } from '../i18n/utils';
 
 export interface Props {
   locale: Locale;
@@ -26,6 +26,7 @@ const featured = getFeaturedRepairs();
         const issue = locale === 'tr' ? item.issueTr : item.issueEn;
         const duration = locale === 'tr' ? item.durationTr : item.durationEn;
         const detailHref = locale === 'tr' ? `/tamir/${item.slugTr}` : `/en/repair/${item.slugEn}`;
+        const waHref = buildWhatsAppUrl(tFormat(t.commonRepairs.whatsappPrefill, { title }));
         return (
           <article class="bg-white border border-slate-900/8 hover:border-[#1D5FD6]/40 rounded-3xl p-6 flex flex-col justify-between gap-6 transition-colors duration-200 reveal-up">
             <div class="space-y-3">
@@ -49,10 +50,10 @@ const featured = getFeaturedRepairs();
                 </span>
               </div>
               <a
-                href="#fiyat-hesaplayici"
-                data-estimator-select
-                data-category={item.category}
-                data-issue-id={item.estimatorIssueId}
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="whatsapp_click_repair_card"
                 class="inline-flex items-center gap-1 text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] transition-colors py-1"
               >
                 <span>{t.commonRepairs.getQuote}</span>
@@ -65,20 +66,3 @@ const featured = getFeaturedRepairs();
     </div>
   </div>
 </section>
-
-<script is:inline>
-  document.querySelectorAll('[data-estimator-select]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const target = document.getElementById('fiyat-hesaplayici');
-      const category = link.getAttribute('data-category');
-      const issueId = link.getAttribute('data-issue-id');
-      if (category) {
-        window.dispatchEvent(new CustomEvent('select-estimator-repair', { detail: { category, issueId } }));
-      }
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-</script>

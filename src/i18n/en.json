@@ -130,19 +130,6 @@
     "after": "After",
     "duration": "Turnaround"
   },
-  "estimator": {
-    "headline": "Instant Price Estimator",
-    "subline": "Final pricing is confirmed after our free inspection, but you deserve a realistic range upfront.",
-    "categoryLabel": "Device Type",
-    "issueLabel": "What's the Issue?",
-    "tierLabel": "Part Quality",
-    "tierStandard": "A+ Grade Replacement",
-    "tierOriginal": "Original / OEM",
-    "estimatedRange": "Estimated Price Range",
-    "estimatedTime": "Estimated Time",
-    "warrantyIncluded": "{WARRANTY_DAYS}-day warranty included",
-    "bookWhatsapp": "Book This Repair on WhatsApp"
-  },
   "reviews": {
     "headline": "Customer Reviews"
   },

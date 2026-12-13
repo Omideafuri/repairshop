@@ -13,7 +13,7 @@ const { locale, post } = Astro.props;
 const { Content } = await render(post);
 const alternateUrl = locale === 'tr' ? `/en/blog/${post.data.translationSlug}` : `/blog/${post.data.translationSlug}`;
 const isTr = locale === 'tr';
-const estimatorHref = `${routeMap.home[locale]}#fiyat-hesaplayici`;
+const contactHref = routeMap.contact[locale];
 ---
 
 <BaseLayout
@@ -40,7 +40,7 @@ const estimatorHref = `${routeMap.home[locale]}#fiyat-hesaplayici`;
       <aside class="rounded-2xl bg-white border border-slate-900/8 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div class="space-y-1">
           <p class="font-display font-bold text-base text-[#0F172A]">
-            {isTr ? 'Cihazınız için tahmini fiyat mı bakıyorsunuz?' : 'Checking an estimate for your device?'}
+            {isTr ? 'Cihazınız için fiyat mı soracaksınız?' : 'Have a question about your device?'}
           </p>
           <p class="text-sm text-[#475569]">
             {isTr
@@ -49,10 +49,10 @@ const estimatorHref = `${routeMap.home[locale]}#fiyat-hesaplayici`;
           </p>
         </div>
         <a
-          href={estimatorHref}
+          href={contactHref}
           class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D5FD6] hover:text-[#174EB5] whitespace-nowrap shrink-0"
         >
-          <span>{isTr ? 'Tahmini Fiyat Hesaplayıcı →' : 'Open Price Estimator →'}</span>
+          <span>{isTr ? 'İletişime Geç →' : 'Contact Workshop →'}</span>
         </a>
       </aside>
     </div>

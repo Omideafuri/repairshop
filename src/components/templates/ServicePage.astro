@@ -5,7 +5,6 @@ import laptopImg from '../../assets/images/laptop-repair.jpg';
 import applianceImg from '../../assets/images/appliance-repair.jpg';
 import beforeAfterPhone from '../../assets/images/before-after-phone.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PriceEstimator from '../islands/PriceEstimator';
 import FaqAccordion from '../islands/FaqAccordion';
 import repairsData from '../../data/repairs.json';
 import faqsData from '../../data/faqs.json';
@@ -319,27 +318,7 @@ const serviceSchema = {
     </div>
   </section>
 
-  <!-- 4. Embedded Price Estimator (Pre-filtered to this category) -->
-  <section id="fiyat-hesaplayici" class="section-pad bg-[#0F172A] text-white">
-    <div class="container-editorial space-y-6">
-      <div class="max-w-2xl space-y-2">
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white">
-          {t.estimator.headline}
-        </h2>
-        <p class="text-slate-400">{t.estimator.subline}</p>
-      </div>
-      <PriceEstimator
-        client:visible
-        locale={locale}
-        t={{ estimator: t.estimator }}
-        whatsappNumber={siteConfig.WHATSAPP_NUMBER}
-        warrantyDays={siteConfig.WARRANTY_DAYS}
-        initialCategory={category}
-      />
-    </div>
-  </section>
-
-  <section class="section-pad bg-[#F4F7FA]">
+  <section class="section-pad bg-white border-t border-slate-900/8">
     <div class="container-editorial max-w-4xl space-y-6">
       <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A]">{t.faq.headline}</h2>
       <FaqAccordion client:visible items={faqItems} />

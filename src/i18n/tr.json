@@ -130,19 +130,6 @@
     "after": "Sonra",
     "duration": "Süre"
   },
-  "estimator": {
-    "headline": "Tahmini Fiyat Hesaplayıcı",
-    "subline": "Kesin fiyat ücretsiz arıza tespiti sonrası netleşir, ama sürpriz yaşamamanız için aralığı şimdiden görün.",
-    "categoryLabel": "Cihaz Türü",
-    "issueLabel": "Sorun Nedir?",
-    "tierLabel": "Parça Tercihi",
-    "tierStandard": "A+ Kalite Muadil",
-    "tierOriginal": "Orijinal / OEM",
-    "estimatedRange": "Tahmini Fiyat Aralığı",
-    "estimatedTime": "Tahmini Süre",
-    "warrantyIncluded": "{WARRANTY_DAYS} gün garanti dahil",
-    "bookWhatsapp": "Bu Fiyatla WhatsApp'tan Randevu Al"
-  },
   "reviews": {
     "headline": "Müşteri Yorumları"
   },

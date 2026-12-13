@@ -2,7 +2,7 @@ import repairsData from './repairs.json';
 
 export type RepairCategory = 'phone' | 'laptop' | 'appliance';
 
-export interface EstimatorIssue {
+export interface RepairPriceItem {
   id: string;
   repairId?: string;
   labelTr: string;
@@ -18,11 +18,11 @@ export interface EstimatorIssue {
 export interface CategoryCatalog {
   labelTr: string;
   labelEn: string;
-  issues: EstimatorIssue[];
+  issues: RepairPriceItem[];
 }
 
 /**
- * Single source of truth for pricing across Sık Yapılan İşlemler and Hızlı Fiyat Hesaplayıcı.
+ * Single source of truth for pricing across Sık Yapılan İşlemler and service-page price lists.
  * Original/OEM min/max values are synchronized with repairs.json starting prices.
  */
 export const PRICING_CATALOG: Record<RepairCategory, CategoryCatalog> = {
@@ -169,7 +169,6 @@ export const PRICING_CATALOG: Record<RepairCategory, CategoryCatalog> = {
 export interface FeaturedRepairCard {
   id: string;
   category: RepairCategory;
-  estimatorIssueId: string;
   brand: string;
   slugTr: string;
   slugEn: string;
@@ -202,13 +201,11 @@ export function getFeaturedRepairs(): FeaturedRepairCard[] {
       ? PRICING_CATALOG[mapping.category].issues.find((iss) => iss.id === mapping.issueId)
       : undefined;
 
-    // For samsung-s23-screen, use its own specific priceMin/Max from repairsData since it's a flagship service pack
     const useIssuePrice = matchedIssue && item.id !== 'samsung-s23-screen';
 
     return {
       id: item.id,
       category: (item.category as RepairCategory) || 'phone',
-      estimatorIssueId: mapping?.issueId || 'screen',
       brand: item.brand,
       slugTr: item.slugTr,
       slugEn: item.slugEn,

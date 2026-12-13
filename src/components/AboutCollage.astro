@@ -7,10 +7,18 @@ import { getTranslations, routeMap, tFormat, type Locale } from '../i18n/utils';
 
 export interface Props {
   locale: Locale;
+  variant?: 'home' | 'about';
 }
 
-const { locale } = Astro.props;
+const { locale, variant = 'home' } = Astro.props;
 const t = getTranslations(locale);
+const isAbout = variant === 'about';
+const ctaHref = isAbout ? `${routeMap.home[locale]}#services` : routeMap.about[locale];
+const ctaLabel = isAbout
+  ? locale === 'tr'
+    ? 'Hizmetlerimizi inceleyin'
+    : 'Explore our services'
+  : t.about.moreLink;
 ---
 
 <section class="section-pad">
@@ -18,7 +26,14 @@ const t = getTranslations(locale);
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
       <!-- Left Copy + 3 Quirky Traits -->
       <div class="lg:col-span-6 space-y-4 reveal-up">
-        <h2 class="font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05] text-[#0F172A]">
+        <h2
+          class:list={[
+            'font-display text-[#0F172A]',
+            isAbout
+              ? 'font-bold text-2xl sm:text-3xl tracking-[-0.02em] leading-[1.12]'
+              : 'font-extrabold text-3xl sm:text-4xl md:text-5xl leading-[1.05]',
+          ]}
+        >
           {t.about.headline}
         </h2>
         <p class="text-[var(--text-muted)] text-base md:text-lg leading-relaxed">
@@ -40,10 +55,10 @@ const t = getTranslations(locale);
 
         <div class="pt-3">
           <a
-            href={routeMap.about[locale]}
+            href={ctaHref}
             class="inline-flex items-center gap-2 font-semibold text-sm text-[#0F172A] underline underline-offset-4 hover:text-[#1D5FD6] transition-colors"
           >
-            {t.about.moreLink} →
+            {ctaLabel} →
           </a>
         </div>
       </div>
